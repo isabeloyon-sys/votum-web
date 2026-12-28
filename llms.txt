@@ -1,13 +1,13 @@
 # Votum Store & Sport — Moda Femenina · Votum Sport · Pijamas & Loungewear
 
-> Boutique femenina de dos salones en C.C. Mykonos, San Cristóbal. Moda atemporal, pijamas Piel de Durazno y ropa deportiva de alta compresión Votum Sport, con pagos en cuotas Cashea y envíos a toda Venezuela.
+> Votum fue creado para que sientas que entras a un hogar: un lugar seguro donde te atendemos con amor para que salgas sintiéndote especial, segura de ti misma y hermosa.
 
-- **Actualizado:** 2026-12-28 | **Catálogo activo:** 125 productos en 8 categorías (precios en USD).
-- **Boutique física:** Barrio Obrero, Carrera 23 entre calle 12 y Pasaje Pirineos, C.C. Mykonos (2do piso, frente a Kakao 40, al lado de spinning), San Cristóbal, Táchira.
-- **Horario:** Lun - Sáb: 10:00 a.m. – 7:00 p.m. | Dom: 10:30 a.m. – 5:00 p.m.
+- **Actualizado:** 2026-12-28 | **Catálogo activo:** 125 productos en 8 categorías (**Precio Especial Divisas** USD).
+- **Ubicación:** Barrio Obrero, frente a KAKAO 40, C.C. (entras por MYKONOS, subes al segundo piso, al lado de la sala de spinning), San Cristóbal.
+- **Horario:** Lunes a Sábado: 10:00 a.m. a 7:00 p.m. | Domingo: 10:30 a.m. a 5:00 p.m.
 - **WhatsApp Oficial (Apartados y Asesoría):** +58 422-1755223 (https://wa.me/584221755223)
 - **Instagram:** @votum.store (https://www.instagram.com/votum.store/) | @votumsport (https://www.instagram.com/votumsport/)
-- **Envíos:** Retiro en Boutique C.C. Mykonos — Gratis | Delivery local San Cristóbal $3 | Envíos nacionales (MRW, Zoom, Tealca) | Envío GRATIS desde $60 USD.
+- **Entregas:** Concreta tu compra por WhatsApp para **Retiro en Tienda**, **Delivery en la ciudad** (según zona) o **Envío Nacional por MRW o Zoom** a toda Venezuela.
 
 ## Métodos de Pago en Venezuela
 - **Cashea:** Compra en cuotas sin interés en boutique C.C. Mykonos o Cashea Online vía WhatsApp (IVA 16% incluido · Tasa Euro BCV del día)
@@ -34,8 +34,8 @@
 - [Feed JSON Oficial del Catálogo](https://votum.pages.dev/data/catalog.json): Datos estructurados con categorías, tallas, guía de medidas y preguntas frecuentes.
 
 ## Preguntas Frecuentes (FAQ)
-- **¿Cómo funciona la compra por WhatsApp y el apartado?** Agrega tus piezas favoritas a la bolsa y envía tu selección en un clic a nuestro WhatsApp oficial (+58 422-1755223). Confirmamos disponibilidad inmediata en boutique C.C. Mykonos y coordinamos tu pago, retiro gratis en tienda, delivery el mismo día en San Cristóbal o envío nacional.
+- **¿Cómo funciona la compra por WhatsApp y el apartado?** Agrega tus piezas favoritas a Tu Bolsa y envía tu selección en un clic a nuestro WhatsApp oficial (+58 422-1755223). Confirmamos disponibilidad inmediata y coordinamos tu pago y entrega: Retiro en Tienda, Delivery en la ciudad (según zona) o Envío Nacional por MRW o Zoom.
 - **¿Aceptan Cashea y pagos en Bolívares o divisas?** Sí. Aceptamos Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance Pay USDT, Mercantil Panamá y Bancolombia), Pago Móvil a tasa oficial de Euro BCV del día y Cashea en cuotas (tienda física y Cashea Online, IVA 16% incluido).
-- **¿Hacen delivery en San Cristóbal y envíos a toda Venezuela?** Retiro en C.C. Mykonos es gratis. Ofrecemos delivery el mismo día en San Cristóbal ($3 USD) y envíos nacionales por MRW, Zoom y Tealca ($5 USD estimado o cobro en destino). Envíos GRATIS a partir de $60 USD.
+- **¿Cómo funcionan el Retiro en Tienda, Delivery y Envíos Nacionales?** Concreta tu compra por WhatsApp para Retiro en Tienda, Delivery en la ciudad (según zona) o Envío Nacional por MRW o Zoom a toda Venezuela.
 - **¿Cómo elijo mi talla en ropa deportiva y pijamas?** En Votum Sport (alta compresión): elige la menor si prefieres mayor soporte moldeador, o la mayor para ajuste más relajado. En pijamas de satín recomendamos subir una talla si dudas entre dos; en algodón/Piel de Durazno pide tu talla habitual.
 - **¿Cuál es la política de cambios y cuidado de telas?** Aceptamos cambios de talla o modelo en tienda sin costo con prenda sin uso, sin lavar y etiqueta intacta (excepto accesorios/zarcillos por higiene). Lava ropa deportiva y pijamas en agua fría sin suavizante y seca a la sombra.

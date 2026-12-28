@@ -448,13 +448,17 @@
     renderBag();
   };
 
+  const MUJER_SLUGS = new Set(['blusas-tops-bodys', 'conjuntos-sets', 'vestidos-enterizos', 'jeans-pantalones']);
+
   /* -------------------- Filtering & Sorting -------------------- */
   const applyFilters = (resetPage = true) => {
     if (resetPage) state.visibleCount = PAGE_SIZE;
 
     const q = norm(state.searchQuery);
     let list = state.products.filter((p) => {
-      if (state.activeCategory !== 'all' && p.category_slug !== state.activeCategory) {
+      if (state.activeCategory === 'mujer') {
+        if (!MUJER_SLUGS.has(p.category_slug)) return false;
+      } else if (state.activeCategory !== 'all' && p.category_slug !== state.activeCategory) {
         return false;
       }
       if (state.activeSize !== 'ALL') {
@@ -491,28 +495,43 @@
     syncNavActiveState();
   };
 
-  /* -------------------- Rendering: Category Tabs -------------------- */
+  /* -------------------- Rendering: Concise Mobile-First Category Tabs -------------------- */
+  const SHORT_CAT_LABELS = {
+    'votum-sport': 'Deportiva',
+    'pijamas-homewear': 'Pijamas',
+    'accesorios-belleza': 'Accesorios',
+    'bolsos-carteras': 'Bolsos',
+    'calzado-adidas': 'Calzado',
+    'linea-caballero': 'Caballero'
+  };
+
   const renderCategories = () => {
     const wrap = $('#categoryTabs');
     if (!wrap) return;
 
     const counts = new Map();
+    let mujerCount = 0;
     for (const p of state.products) {
       counts.set(p.category_slug, (counts.get(p.category_slug) || 0) + 1);
+      if (MUJER_SLUGS.has(p.category_slug)) mujerCount++;
     }
 
     const tabs = [
-      { slug: 'all', name: 'Todas', count: state.products.length },
-      ...state.categories
-        .filter((c) => (counts.get(c.slug) || 0) > 0)
-        .map((c) => ({ slug: c.slug, name: c.name, count: counts.get(c.slug) || 0 }))
-    ];
+      { slug: 'all', name: 'Todo', count: state.products.length },
+      { slug: 'votum-sport', name: 'Deportiva', count: counts.get('votum-sport') || 0 },
+      { slug: 'pijamas-homewear', name: 'Pijamas', count: counts.get('pijamas-homewear') || 0 },
+      { slug: 'mujer', name: 'Mujer', count: mujerCount },
+      { slug: 'accesorios-belleza', name: 'Accesorios', count: counts.get('accesorios-belleza') || 0 },
+      { slug: 'bolsos-carteras', name: 'Bolsos', count: counts.get('bolsos-carteras') || 0 },
+      { slug: 'calzado-adidas', name: 'Calzado', count: counts.get('calzado-adidas') || 0 },
+      { slug: 'linea-caballero', name: 'Caballero', count: counts.get('linea-caballero') || 0 }
+    ].filter((t) => t.slug === 'all' || t.count > 0);
 
     wrap.innerHTML = tabs.map((t) => `
       <button type="button" role="tab" aria-selected="${state.activeCategory === t.slug}"
         class="cat-pill ${state.activeCategory === t.slug ? 'is-active' : ''}"
         data-cat="${esc(t.slug)}">
-        ${esc(t.name)}<span class="cat-pill-count tnum">${t.count}</span>
+        ${esc(SHORT_CAT_LABELS[t.slug] || t.name)}<span class="cat-pill-count tnum">${t.count}</span>
       </button>
     `).join('');
   };
@@ -529,28 +548,18 @@
     });
   };
 
-  /* -------------------- Rendering: Product Grid -------------------- */
+  /* -------------------- Rendering: Ultra-Clean Zara Product Grid -------------------- */
   const buildProductCard = (p) => {
     const avail = isAvailable(p);
     const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
+    const title = formatDisplayTitle(p.name);
 
-    let badgeHtml = '';
-    if (!avail) {
-      badgeHtml = `<span class="product-badge badge-soldout">Agotado</span>`;
-    } else if (p.badge && norm(p.badge).includes('off')) {
-      badgeHtml = `<span class="product-badge badge-sale">${esc(p.badge)}</span>`;
-    } else if (p.category_slug === 'votum-sport') {
-      badgeHtml = `<span class="product-badge badge-sport">Votum Sport</span>`;
-    }
-
-    const compareHtml = p.compare_price_usd && p.compare_price_usd > p.price_usd
-      ? `<span class="product-compare">${fmtUSD(p.compare_price_usd)}</span>`
+    const badgeHtml = !avail
+      ? `<span class="product-badge-soldout">Agotado</span>`
       : '';
 
     const quickSizesHtml = avail ? `
-      <button type="button" class="mobile-quick-trigger" data-mobile-quick="${p.id}" aria-label="Elegir talla rápida">+</button>
       <div class="quick-add-bar" aria-label="Agregar talla rápida">
-        <span class="quick-add-label">Agregar talla</span>
         <div class="quick-sizes">
           ${sizes.map((sz) => `
             <button type="button" class="quick-size-btn" data-quick-add="${p.id}" data-size="${esc(sz)}">${esc(sz)}</button>
@@ -560,19 +569,15 @@
     ` : '';
 
     return `
-      <article class="product-card ${avail ? '' : 'is-soldout'}" data-product-id="${p.id}">
-        <div class="product-media" data-open-modal="${p.id}">
+      <article class="product-card ${avail ? '' : 'is-soldout'}" data-product-id="${p.id}" data-open-modal="${p.id}">
+        <div class="product-media">
           ${badgeHtml}
-          <img src="${esc(p.image)}" alt="${esc(formatDisplayTitle(p.name))} — ${esc(p.category_name)}" class="product-img" loading="lazy" decoding="async" />
+          <img src="${esc(p.image)}" alt="${esc(title)}" class="product-img" loading="lazy" decoding="async" />
           ${quickSizesHtml}
         </div>
         <div class="product-info">
-          <span class="product-cat">${esc(p.category_name)}</span>
-          <h3 class="product-name" data-open-modal="${p.id}">${esc(formatDisplayTitle(p.name))}</h3>
-          <div class="product-price-row">
-            <span class="product-price tnum">${fmtUSD(p.price_usd)}<span class="price-tag-divisas">Precio Especial Divisas</span>${compareHtml}</span>
-            <span class="product-sizes-hint">${esc(sizes.join(' · '))}</span>
-          </div>
+          <h3 class="product-name">${esc(title)}</h3>
+          <span class="product-price tnum">${fmtUSD(p.price_usd)}<span class="price-tag-divisas">Divisas</span></span>
         </div>
       </article>
     `;
@@ -855,10 +860,8 @@
 
     $('#modalImg').src = p.image;
     $('#modalImg').alt = formatDisplayTitle(p.name);
-    $('#modalCategory').textContent = p.category_name || 'Votum Store & Sport';
     $('#modalTitle').textContent = formatDisplayTitle(p.name);
-    $('#modalPrice').innerHTML = `${fmtUSD(p.price_usd)} <span class="price-tag-divisas" style="font-size:10px;">&middot; Precio Especial Divisas</span>`;
-    $('#modalDesc').textContent = getEditorialDescription(p);
+    $('#modalPrice').innerHTML = `${fmtUSD(p.price_usd)} <span class="price-tag-divisas" style="font-size:10px;">Precio Especial Divisas</span>`;
 
     const sizesWrap = $('#modalSizes');
     sizesWrap.innerHTML = sizes.map((sz) => `
@@ -912,60 +915,8 @@
     if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  /* -------------------- FAQ & Size Guide from Catalog -------------------- */
-  const hydrateEditorialData = () => {
-    if (state.catalog?.faq?.length) {
-      const faqList = $('#faqAccordion');
-      if (faqList) {
-        const items = state.catalog.faq.map((item) => {
-          const qn = norm(item.q);
-          if (qn.includes('cashea') || qn.includes('bolivares')) {
-            return {
-              q: '¿Cómo funcionan el Precio Especial en Divisas, Cashea Online y Pago Móvil?',
-              a: 'Precio Especial en Divisas cancelando con Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia. Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día).'
-            };
-          }
-          if (qn.includes('delivery') || qn.includes('envios')) {
-            return {
-              q: '¿Cómo funcionan el Retiro en Tienda, Delivery y Envíos Nacionales?',
-              a: 'Concreta tu compra por WhatsApp para Retiro en Tienda (Barrio Obrero, frente a KAKAO 40, C.C., entras por MYKONOS, segundo piso, al lado de la sala de spinning, San Cristóbal), Delivery en la ciudad (calculado según tu zona) o Envío Nacional por MRW o Zoom a toda Venezuela.'
-            };
-          }
-          if (qn.includes('apartado') || qn.includes('whatsapp')) {
-            return {
-              q: '¿Cómo funciona la compra por WhatsApp y el apartado?',
-              a: 'Agrega tus piezas favoritas a Tu Bolsa y envía tu selección en un clic a nuestro WhatsApp oficial (+58 422-1755223). Confirmamos disponibilidad inmediata y coordinamos tu pago y entrega: Retiro en Tienda, Delivery en la ciudad (según zona) o Envío Nacional por MRW o Zoom.'
-            };
-          }
-          return item;
-        });
-        faqList.innerHTML = items.map((item, idx) => `
-          <div class="faq-item ${idx === 0 ? 'is-open' : ''}">
-            <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
-              <span>${esc(item.q)}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">${esc(item.a)}</div>
-          </div>
-        `).join('');
-      }
-    }
-
-    if (state.catalog?.size_guide?.length) {
-      const tbody = $('#sizeGuideBody');
-      if (tbody) {
-        tbody.innerHTML = state.catalog.size_guide.map((r) => `
-          <tr>
-            <td><strong>${esc(r.size)}</strong></td>
-            <td>${esc(r.bust_cm)}</td>
-            <td>${esc(r.waist_cm)}</td>
-            <td>${esc(r.hip_cm)}</td>
-            <td>${esc(r.ve_us)}</td>
-          </tr>
-        `).join('');
-      }
-    }
-  };
+  /* Keep compact 4-question collapsed FAQ from index.html untouched */
+  const hydrateEditorialData = () => {};
 
   /* -------------------- Event Delegation -------------------- */
   const bindEvents = () => {
