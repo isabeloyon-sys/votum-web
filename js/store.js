@@ -101,18 +101,48 @@
     return `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
   };
 
-  const calcOption3Pricing = (divisasTotalUsd) => {
-    const base = Number(divisasTotalUsd || 0);
+  const calcCartOption3Pricing = (cartItems, shippingCostUsd = 0) => {
     const euroRate = Number(state.pricing?.euro_bcv_rate || DEFAULT_PRICING.euro_bcv_rate);
     const pmPct = Number(state.pricing?.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
     const casheaBasePct = Number(state.pricing?.cashea_base_factor_pct ?? DEFAULT_PRICING.cashea_base_factor_pct);
     const ivaPct = Number(state.pricing?.iva_pct ?? DEFAULT_PRICING.iva_pct);
 
-    const pmRef = round2(base * (1 + pmPct / 100));
-    const pmBs = round2(pmRef * euroRate);
+    let pmRefExact = 0;
+    let casheaRefExact = 0;
 
-    const casheaRef = round2(base * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
-    const casheaBs = round2(casheaRef * euroRate);
+    for (const item of cartItems) {
+      const liveProd = findProductByRef(item.sku || item.id) || item;
+      const qty = Number(item.qty || 1);
+      const unitDivisas = Number(item.price_usd || liveProd.price_usd || 0);
+
+      // Pago Móvil per-product override or global factor
+      const unitPmRef = (liveProd.pago_movil_usd != null && Number(liveProd.pago_movil_usd) > 0)
+        ? Number(liveProd.pago_movil_usd)
+        : round2(unitDivisas * (1 + pmPct / 100));
+      pmRefExact += unitPmRef * qty;
+
+      // Cashea per-product exact FINA base (× 1 + IVA) -> cashea_usd -> global formula fallback
+      let unitCasheaExact;
+      if (liveProd.cashea_base_usd != null && Number(liveProd.cashea_base_usd) > 0) {
+        unitCasheaExact = Number(liveProd.cashea_base_usd) * (1 + ivaPct / 100);
+      } else if (liveProd.cashea_usd != null && Number(liveProd.cashea_usd) > 0) {
+        unitCasheaExact = Number(liveProd.cashea_usd);
+      } else {
+        unitCasheaExact = round2(unitDivisas * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
+      }
+      casheaRefExact += unitCasheaExact * qty;
+    }
+
+    const ship = Number(shippingCostUsd || 0);
+    if (ship > 0) {
+      pmRefExact += round2(ship * (1 + pmPct / 100));
+      casheaRefExact += round2(ship * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
+    }
+
+    const pmRef = round2(pmRefExact);
+    const pmBs = round2(pmRefExact * euroRate);
+    const casheaRef = round2(casheaRefExact);
+    const casheaBs = round2(casheaRefExact * euroRate);
 
     return {
       euroRate,
@@ -653,7 +683,7 @@
     const crossBlock = $('#crossSellBlock');
     const crossList = $('#crossSellList');
 
-    const { subtotal, freeMin, isFree, shippingLabel, total } = computeTotals();
+    const { subtotal, freeMin, isFree, shippingCost, shippingLabel, total } = computeTotals();
 
     // Free Shipping Meter
     const pct = Math.min(100, Math.round((subtotal / freeMin) * 100));
@@ -740,7 +770,7 @@
     const secVal = $('#bagSecondaryVal');
     const noteEl = $('#paymentMethodNote');
 
-    const p3 = calcOption3Pricing(total);
+    const p3 = calcCartOption3Pricing(state.cart, shippingCost);
     const methodsList = (state.pricing?.divisas_methods || DEFAULT_PRICING.divisas_methods).join(', ');
 
     if (subEl) subEl.textContent = fmtUSD(subtotal);
@@ -789,8 +819,8 @@
   const openWhatsAppCheckout = () => {
     if (!state.cart.length) return;
     const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
-    const { subtotal, shippingLabel, total } = computeTotals();
-    const p3 = calcOption3Pricing(total);
+    const { subtotal, shippingCost, shippingLabel, total } = computeTotals();
+    const p3 = calcCartOption3Pricing(state.cart, shippingCost);
     const methodsList = (state.pricing?.divisas_methods || DEFAULT_PRICING.divisas_methods).join(', ');
 
     const deliveryNames = {

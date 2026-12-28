@@ -608,13 +608,18 @@
 
           <div class="form-grid">
             <div class="form-field">
-              <label for="addPrice">Precio USD *</label>
+              <label for="addPrice">Precio Divisas USD *</label>
               <input type="number" id="addPrice" class="field-input" step="0.5" min="1" placeholder="32.00" required />
             </div>
             <div class="form-field">
-              <label for="addComparePrice">Precio anterior USD (opcional)</label>
-              <input type="number" id="addComparePrice" class="field-input" step="0.5" min="0" placeholder="Ej: 40.00" />
+              <label for="addCasheaPrice">Precio Cashea / FINA Ref. (opcional)</label>
+              <input type="number" id="addCasheaPrice" class="field-input" step="0.01" min="0" placeholder="Vacío = fórmula general" />
             </div>
+          </div>
+
+          <div class="form-field">
+            <label for="addComparePrice">Precio anterior USD (opcional, para tachado)</label>
+            <input type="number" id="addComparePrice" class="field-input" step="0.5" min="0" placeholder="Ej: 40.00" />
           </div>
 
           <div class="form-field">
@@ -660,9 +665,21 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn btn-primary" id="saveSheetsBtn">Conectar y Probar Google Sheets</button>
-            <button type="button" class="btn btn-outline" id="downloadCsvTemplateBtn">Descargar Plantilla CSV (212 productos)</button>
+            <button type="button" class="btn btn-outline" id="downloadCsvTemplateBtn">Descargar Plantilla CSV (125 productos)</button>
             <button type="button" class="btn btn-ghost" id="clearSheetsBtn">Desconectar</button>
           </div>
+        </div>
+
+        <div class="form-card">
+          <span class="eyebrow">Sincronización Masiva en 5 Segundos</span>
+          <h2>Importar Exportación CSV de FINA</h2>
+          <p class="form-card-sub">Sube tu archivo CSV exportado desde FINA o Excel para actualizar precios exactos de Cashea/FINA, precios Divisas y stock de todo el catálogo al instante.</p>
+          <p style="font-size:12px;color:var(--ink-muted);margin-bottom:14px;">Columnas reconocidas: <code>SKU</code> o <code>Nombre</code>, <code>Precio Divisas</code>, <code>Precio FINA Cashea</code> (o <code>Cashea Base</code>), <code>Stock</code>.</p>
+          <div class="form-field">
+            <label for="finaCsvFile">Seleccionar archivo CSV de FINA / Excel</label>
+            <input type="file" id="finaCsvFile" accept=".csv,text/csv" class="field-input" style="padding-top:9px;" />
+          </div>
+          <div id="finaImportStatus" class="status-banner" hidden></div>
         </div>
       </section>
 
@@ -736,13 +753,17 @@
         </div>
         <div class="form-grid">
           <div class="form-field">
-            <label for="editPrice">Precio USD</label>
+            <label for="editPrice">Precio Divisas USD</label>
             <input type="number" id="editPrice" class="field-input" step="0.5" min="0.5" required />
           </div>
           <div class="form-field">
-            <label for="editCategory">Categoría</label>
-            <select id="editCategory" class="field-select"></select>
+            <label for="editCasheaPrice">Precio Cashea / FINA Ref. (opcional)</label>
+            <input type="number" id="editCasheaPrice" class="field-input" step="0.01" min="0" placeholder="Vacío = fórmula general" />
           </div>
+        </div>
+        <div class="form-field">
+          <label for="editCategory">Categoría</label>
+          <select id="editCategory" class="field-select"></select>
         </div>
         <div class="form-field">
           <label>Tallas disponibles</label>

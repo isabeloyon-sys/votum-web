@@ -183,6 +183,10 @@
                 <span>$</span>
                 <input type="number" step="0.5" min="0.5" class="inline-price-input tnum" data-inline-price="${p.id}" value="${Number(p.price_usd || 0).toFixed(2)}" aria-label="Precio USD de ${esc(p.name)}" />
               </label>
+              <label class="inline-price-wrap" title="Precio Cashea / FINA Ref. (vacío = fórmula general)">
+                <span>FINA:</span>
+                <input type="number" step="0.01" min="0" class="inline-price-input tnum" data-inline-cashea="${p.id}" value="${p.cashea_usd != null ? Number(p.cashea_usd).toFixed(2) : ''}" placeholder="Auto" aria-label="Precio Cashea FINA de ${esc(p.name)}" />
+              </label>
               <label class="inline-price-wrap" title="Editar tallas separadas por coma">
                 <span>Tallas:</span>
                 <input type="text" class="inline-sizes-input" data-inline-sizes="${p.id}" value="${esc(sizesTxt)}" placeholder="S, M, L" aria-label="Tallas de ${esc(p.name)}" />
@@ -222,6 +226,7 @@
     const name = $('#addName').value.trim();
     const catSlug = $('#addCategory').value;
     const price = parseFloat($('#addPrice').value);
+    const casheaVal = parseFloat($('#addCasheaPrice')?.value);
     const compare = parseFloat($('#addComparePrice').value);
     const desc = $('#addDesc').value.trim();
     const photoUrl = $('#addPhotoUrl').value.trim();
@@ -248,6 +253,7 @@
       category_slug: catObj ? catObj.slug : 'blusas-tops-bodys',
       brand_line: catObj && catObj.brand_line === 'sport' ? 'sport' : 'store',
       price_usd: price,
+      cashea_usd: (!Number.isNaN(casheaVal) && casheaVal > 0) ? casheaVal : null,
       compare_price_usd: (!Number.isNaN(compare) && compare > price) ? compare : null,
       currency: 'USD',
       badge: (!Number.isNaN(compare) && compare > price) ? `${Math.round((1 - price / compare) * 100)}% OFF` : null,
@@ -281,6 +287,9 @@
     $('#editId').value = p.id;
     $('#editName').value = p.name;
     $('#editPrice').value = Number(p.price_usd || 0).toFixed(2);
+    if ($('#editCasheaPrice')) {
+      $('#editCasheaPrice').value = p.cashea_usd != null ? Number(p.cashea_usd).toFixed(2) : '';
+    }
     $('#editCategory').value = p.category_slug;
     $('#editDesc').value = p.description || '';
     $('#editPhotoFile').value = '';
@@ -302,9 +311,18 @@
     const catSlug = $('#editCategory').value;
     const catObj = state.categories.find((c) => c.slug === catSlug);
     const price = parseFloat($('#editPrice').value);
+    const casheaRaw = $('#editCasheaPrice')?.value.trim();
+    const casheaVal = casheaRaw ? parseFloat(casheaRaw) : NaN;
 
     p.name = $('#editName').value.trim() || p.name;
     if (!Number.isNaN(price) && price > 0) p.price_usd = price;
+    if (!Number.isNaN(casheaVal) && casheaVal > 0) {
+      p.cashea_usd = casheaVal;
+      delete p.cashea_base_usd;
+    } else if (casheaRaw === '') {
+      delete p.cashea_usd;
+      delete p.cashea_base_usd;
+    }
     if (catObj) {
       p.category_id = catObj.id;
       p.category_name = catObj.name;
@@ -500,19 +518,140 @@
 
   const downloadCsvTemplate = () => {
     const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const header = ['sku', 'nombre', 'precio_usd', 'categoria', 'tallas', 'disponible', 'imagen', 'descripcion'].join(',');
+    const header = ['sku', 'nombre', 'precio_divisas', 'precio_fina_cashea', 'categoria', 'tallas', 'disponible', 'imagen', 'descripcion'].join(',');
     const rows = state.products.map((p) => [
       csvEsc(p.sku),
       csvEsc(p.name),
       csvEsc(Number(p.price_usd || 0).toFixed(2)),
+      csvEsc(p.cashea_usd != null ? Number(p.cashea_usd).toFixed(2) : ''),
       csvEsc(p.category_slug),
       csvEsc((p.sizes || ['Única']).join('|')),
       csvEsc(isAvailable(p) ? 'SI' : 'NO'),
       csvEsc(p.image),
       csvEsc(p.description || '')
     ].join(','));
-    triggerDownload('votum_inventario_google_sheets.csv', `\uFEFF${header}\n${rows.join('\n')}`, 'text/csv;charset=utf-8');
-    showToast('Plantilla CSV con 212 prendas descargada');
+    triggerDownload('votum_inventario_fina.csv', `\uFEFF${header}\n${rows.join('\n')}`, 'text/csv;charset=utf-8');
+    showToast(`Plantilla CSV con ${state.products.length} prendas descargada`);
+  };
+
+  /* -------------------- FINA CSV / Excel Bulk Import -------------------- */
+  const parseCsvRows = (text) => {
+    const sep = (text.split(/\r?\n/)[0] || '').includes(';') && !(text.split(/\r?\n/)[0] || '').includes(',') ? ';' : ',';
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      const next = text[i + 1];
+      if (inQ) {
+        if (c === '"' && next === '"') { field += '"'; i++; }
+        else if (c === '"') inQ = false;
+        else field += c;
+      } else if (c === '"') inQ = true;
+      else if (c === sep) { row.push(field.trim()); field = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && next === '\n') i++;
+        row.push(field.trim());
+        if (row.some((v) => v !== '')) rows.push(row);
+        row = []; field = '';
+      } else field += c;
+    }
+    if (field !== '' || row.length > 0) {
+      row.push(field.trim());
+      if (row.some((v) => v !== '')) rows.push(row);
+    }
+    return rows;
+  };
+
+  const handleFinaCsvImport = async (file) => {
+    const box = $('#finaImportStatus');
+    if (box) { box.hidden = false; box.className = 'status-banner'; box.textContent = 'Procesando archivo CSV de FINA...'; }
+    try {
+      const text = (await file.text()).replace(/^\uFEFF/, '');
+      const rows = parseCsvRows(text);
+      if (rows.length < 2) throw new Error('El CSV debe tener encabezados y al menos 1 producto');
+
+      const hdr = rows[0].map((h) => norm(h));
+      const findCol = (aliases) => {
+        for (const a of aliases) {
+          const i = hdr.findIndex((h) => h === norm(a) || h.includes(norm(a)));
+          if (i !== -1) return i;
+        }
+        return -1;
+      };
+
+      const iSku = findCol(['sku', 'codigo', 'cod']);
+      const iName = findCol(['nombre', 'producto', 'prenda', 'descripcion', 'articulo']);
+      const iDiv = findCol(['precio divisas', 'precio_divisas', 'divisas', 'precio_usd', 'precio usd']);
+      const iCashea = findCol(['precio fina cashea', 'precio_fina_cashea', 'cashea_usd', 'precio cashea', 'fina']);
+      const iCasheaBase = findCol(['cashea base', 'cashea_base', 'base imponible']);
+      const iStock = findCol(['stock', 'cantidad', 'existencia', 'disponible']);
+
+      const bySku = new Map(state.products.map((p) => [String(p.sku || '').toUpperCase(), p]));
+      const byName = new Map(state.products.map((p) => [norm(p.name), p]));
+      const parseNum = (v) => {
+        if (!v) return NaN;
+        const clean = String(v).replace(/[^0-9.,]/g, '');
+        if (clean.includes(',') && clean.includes('.')) {
+          return parseFloat(clean.replace(/\./g, '').replace(',', '.'));
+        }
+        return parseFloat(clean.replace(',', '.'));
+      };
+
+      let matched = 0;
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const skuVal = iSku >= 0 ? String(cols[iSku] || '').trim().toUpperCase() : '';
+        const nameVal = iName >= 0 ? String(cols[iName] || '').trim() : '';
+        const target = (skuVal && bySku.get(skuVal)) || (nameVal && byName.get(norm(nameVal)));
+        if (!target) continue;
+
+        if (iDiv >= 0) {
+          const d = parseNum(cols[iDiv]);
+          if (!Number.isNaN(d) && d > 0) target.price_usd = d;
+        }
+        if (iCasheaBase >= 0) {
+          const cb = parseNum(cols[iCasheaBase]);
+          if (!Number.isNaN(cb) && cb > 0) {
+            target.cashea_base_usd = cb;
+            target.cashea_usd = round2(cb * (1 + Number(state.pricing.iva_pct || 16) / 100));
+          }
+        }
+        if (iCashea >= 0) {
+          const c = parseNum(cols[iCashea]);
+          if (!Number.isNaN(c) && c > 0) {
+            target.cashea_usd = c;
+            delete target.cashea_base_usd;
+          }
+        }
+        if (iStock >= 0 && cols[iStock] !== '') {
+          const rawS = norm(cols[iStock]);
+          if (['no', '0', 'agotado', 'false'].includes(rawS)) {
+            target.available = false;
+            target.total_stock = 0;
+          } else {
+            const n = parseInt(rawS, 10);
+            target.available = Number.isNaN(n) ? true : n > 0;
+            target.total_stock = Number.isNaN(n) ? Math.max(1, target.total_stock || 5) : Math.max(0, n);
+          }
+        }
+        matched++;
+      }
+
+      persistCatalog();
+      renderInventory();
+      if (box) {
+        box.className = 'status-banner is-ok';
+        box.textContent = `¡Listo! Se actualizaron ${matched} prendas desde tu archivo FINA. Recuerda descargar el Paquete Cloudflare (ZIP) al terminar.`;
+      }
+      showToast(`${matched} prendas sincronizadas desde FINA`);
+    } catch (err) {
+      if (box) {
+        box.className = 'status-banner is-err';
+        box.textContent = `Error leyendo CSV de FINA: ${err.message}`;
+      }
+    }
   };
 
   /* -------------------- Google Sheets Live Validator -------------------- */
@@ -722,6 +861,29 @@
         return;
       }
 
+      const casheaInput = e.target.closest('[data-inline-cashea]');
+      if (casheaInput) {
+        const id = Number(casheaInput.dataset.inlineCashea);
+        const p = state.products.find((x) => Number(x.id) === id);
+        if (!p) return;
+        const raw = casheaInput.value.trim();
+        if (raw === '') {
+          delete p.cashea_usd;
+          delete p.cashea_base_usd;
+          persistCatalog();
+          showToast(`Cashea FINA en modo automático: ${p.name}`);
+        } else {
+          const val = parseFloat(raw);
+          if (!Number.isNaN(val) && val > 0) {
+            p.cashea_usd = val;
+            delete p.cashea_base_usd;
+            persistCatalog();
+            showToast(`Precio FINA Cashea actualizado: Ref. ${val.toFixed(2)}`);
+          }
+        }
+        return;
+      }
+
       const sizesInput = e.target.closest('[data-inline-sizes]');
       if (sizesInput) {
         const id = Number(sizesInput.dataset.inlineSizes);
@@ -807,9 +969,14 @@
     $('#closeEditModal')?.addEventListener('click', () => $('#editModal').classList.remove('is-open'));
     $('#cancelEditBtn')?.addEventListener('click', () => $('#editModal').classList.remove('is-open'));
 
-    // Google Sheets
+    // Google Sheets & FINA CSV Import
     $('#saveSheetsBtn')?.addEventListener('click', testAndSaveSheets);
     $('#downloadCsvTemplateBtn')?.addEventListener('click', downloadCsvTemplate);
+    $('#finaCsvFile')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) handleFinaCsvImport(f);
+      e.target.value = '';
+    });
     $('#clearSheetsBtn')?.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_SHEETS_URL);
       $('#sheetsUrlInput').value = '';

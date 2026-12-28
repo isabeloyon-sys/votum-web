@@ -2412,7 +2412,8 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_usd": 40.0
     },
     {
       "id": 41,
@@ -3138,7 +3139,9 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 57.76,
+      "cashea_usd": 67.0016
     },
     {
       "id": 55,
