@@ -11,6 +11,7 @@
   const STORAGE_OVERRIDE = 'votum_catalog_override_v1';
   const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
   const STORAGE_PRICING = 'votum_pricing_config_v3';
+  const PUBLIC_SITE_BASE = 'https://votum.pages.dev';
   const PAGE_SIZE = 24;
 
   const DEFAULT_PRICING = {
@@ -71,6 +72,34 @@
   const fmtBs = (n) => `Bs. ${fmtVENum(n)}`;
 
   const fmtRef = (n) => `Ref. ${fmtVENum(n)}`;
+
+  const getProductCode = (p) => {
+    if (p && p.sku) return String(p.sku).trim();
+    const num = Number(p?.id || 0);
+    return `VTM-${String(num).padStart(4, '0')}`;
+  };
+
+  const getProductShareUrl = (p) => `${PUBLIC_SITE_BASE}/p/${encodeURIComponent(getProductCode(p))}.html`;
+
+  const findProductByRef = (ref) => {
+    if (ref === null || ref === undefined) return null;
+    const raw = String(ref).trim();
+    if (!raw) return null;
+    const upper = raw.toUpperCase();
+    const lower = raw.toLowerCase();
+    return state.products.find((x) =>
+      String(x.sku || '').toUpperCase() === upper ||
+      String(x.id) === raw ||
+      String(x.slug || '').toLowerCase() === lower
+    ) || null;
+  };
+
+  const buildSingleProductWaUrl = (p, size) => {
+    const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
+    const title = formatDisplayTitle(p.name);
+    const msg = `Hola Votum, quisiera consultar disponibilidad de *${title}* en talla ${size} (${fmtUSD(p.price_usd)} Divisas):\n${getProductShareUrl(p)}`;
+    return `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+  };
 
   const calcOption3Pricing = (divisasTotalUsd) => {
     const base = Number(divisasTotalUsd || 0);
@@ -667,7 +696,7 @@
             <span class="bag-item-name">${esc(item.name)}</span>
             <button type="button" class="bag-item-remove" data-remove-key="${esc(item.key)}" aria-label="Quitar prenda">&times;</button>
           </div>
-          <div class="bag-item-meta">Talla: ${esc(item.size)} &middot; ${esc(item.sku)}</div>
+          <div class="bag-item-meta">Talla: ${esc(item.size)}</div>
           <div class="bag-item-bottom">
             <div class="qty-control">
               <button type="button" class="qty-btn" data-qty-key="${esc(item.key)}" data-delta="-1" aria-label="Disminuir cantidad">&minus;</button>
@@ -777,7 +806,8 @@
 
     state.cart.forEach((item, idx) => {
       lines.push(`${idx + 1}. *${formatDisplayTitle(item.name)}*`);
-      lines.push(`   Talla: ${item.size} | Cant: ${item.qty} | SKU: ${item.sku} — ${fmtUSD(item.price_usd * item.qty)} (Divisas)`);
+      lines.push(`   Talla: ${item.size} | Cant: ${item.qty} — ${fmtUSD(item.price_usd * item.qty)} (Divisas)`);
+      lines.push(`   ${getProductShareUrl(item)}`);
     });
 
     lines.push('');
@@ -805,8 +835,8 @@
   };
 
   /* -------------------- Product Detail Modal -------------------- */
-  const openProductModal = (productId) => {
-    const p = state.products.find((x) => Number(x.id) === Number(productId));
+  const openProductModal = (productRef) => {
+    const p = findProductByRef(productRef);
     if (!p) return;
 
     state.modalProduct = p;
@@ -815,7 +845,7 @@
 
     $('#modalImg').src = p.image;
     $('#modalImg').alt = formatDisplayTitle(p.name);
-    $('#modalCategory').textContent = `${p.category_name} · ${p.sku || ''}`;
+    $('#modalCategory').textContent = p.category_name || 'Votum Store & Sport';
     $('#modalTitle').textContent = formatDisplayTitle(p.name);
     $('#modalPrice').innerHTML = `${fmtUSD(p.price_usd)} <span class="price-tag-divisas" style="font-size:10px;">&middot; Precio Especial Divisas</span>`;
     $('#modalDesc').textContent = getEditorialDescription(p);
@@ -831,9 +861,7 @@
     addBtn.textContent = avail ? 'Agregar a Tu Bolsa' : 'Prenda Agotada';
     addBtn.style.opacity = avail ? '1' : '0.5';
 
-    const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
-    const waText = `Hola Votum, quisiera consultar medidas y disponibilidad de *${p.name}* (${p.sku || ''}) en talla *${state.modalSize}* (${fmtUSD(p.price_usd)}).`;
-    $('#modalWaBtn').href = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+    $('#modalWaBtn').href = buildSingleProductWaUrl(p, state.modalSize);
 
     $('#productModal').classList.add('is-open');
     $('#drawerBackdrop').classList.add('is-open');
@@ -1054,11 +1082,7 @@
       if (!btn || !state.modalProduct) return;
       state.modalSize = btn.dataset.modalSize;
       $$('#modalSizes .modal-size-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
-
-      const p = state.modalProduct;
-      const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
-      const waText = `Hola Votum, quisiera consultar medidas y disponibilidad de *${p.name}* (${p.sku || ''}) en talla *${state.modalSize}* (${fmtUSD(p.price_usd)}).`;
-      $('#modalWaBtn').href = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+      $('#modalWaBtn').href = buildSingleProductWaUrl(state.modalProduct, state.modalSize);
     });
 
     $('#modalAddBtn')?.addEventListener('click', () => {
@@ -1173,6 +1197,13 @@
       renderCategories();
       applyFilters(true);
       renderBag();
+
+      // Deep-link support: /?prenda=VTM-0035 opens the exact product modal automatically
+      const prendaParam = new URLSearchParams(window.location.search).get('prenda');
+      if (prendaParam) {
+        const linkedProd = findProductByRef(prendaParam);
+        if (linkedProd) openProductModal(linkedProd.sku || linkedProd.id);
+      }
     } catch (err) {
       console.error('Error loading Votum catalog:', err);
       const grid = $('#productGrid');

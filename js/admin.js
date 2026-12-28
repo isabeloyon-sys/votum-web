@@ -34,6 +34,7 @@
     visibleCount: ADMIN_PAGE_SIZE,
     pendingAddImageDataUrl: '',
     pendingEditImageDataUrl: '',
+    replacedPhotos: {},
     toastTimer: null
   };
 
@@ -67,8 +68,8 @@
     return Number(p.total_stock ?? 1) > 0;
   };
 
-  /* -------------------- Image Compression Helper (Mobile Camera Friendly) -------------------- */
-  const compressImageFile = (file, maxWidth = 840, quality = 0.82) => new Promise((resolve, reject) => {
+  /* -------------------- Image Compression Helper (max 900px, JPEG 0.86) -------------------- */
+  const compressImageFile = (file, maxWidth = 900, quality = 0.86) => new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('No se pudo leer la foto'));
     reader.onload = () => {
@@ -85,9 +86,10 @@
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        const out = canvas.toDataURL('image/webp', quality);
-        resolve(out.startsWith('data:image/webp') ? out : canvas.toDataURL('image/jpeg', quality));
+        resolve(canvas.toDataURL('image/jpeg', quality));
       };
       img.src = reader.result;
     };
@@ -166,16 +168,25 @@
       const sizesTxt = (p.sizes && p.sizes.length) ? p.sizes.join(', ') : 'Única';
       return `
         <article class="inv-row ${avail ? '' : 'is-soldout'}" data-id="${p.id}">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" class="inv-thumb" loading="lazy" />
+          <div class="inv-thumb-col">
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="inv-thumb" id="thumb-${p.id}" loading="lazy" />
+            <label class="photo-replace-btn" title="Reemplazar foto desde galería">
+              Cambiar Foto
+              <input type="file" accept="image/*" data-replace-photo="${p.id}" style="display:none;" />
+            </label>
+          </div>
           <div>
             <div class="inv-meta-top">${esc(p.sku || '')} &middot; ${esc(p.category_name)}</div>
             <div class="inv-name">${esc(p.name)}</div>
             <div class="inv-inline-controls">
-              <label class="inline-price-wrap" title="Editar precio USD">
+              <label class="inline-price-wrap" title="Editar Precio Divisas (USD)">
                 <span>$</span>
                 <input type="number" step="0.5" min="0.5" class="inline-price-input tnum" data-inline-price="${p.id}" value="${Number(p.price_usd || 0).toFixed(2)}" aria-label="Precio USD de ${esc(p.name)}" />
               </label>
-              <span class="inv-sizes-text">Tallas: ${esc(sizesTxt)}</span>
+              <label class="inline-price-wrap" title="Editar tallas separadas por coma">
+                <span>Tallas:</span>
+                <input type="text" class="inline-sizes-input" data-inline-sizes="${p.id}" value="${esc(sizesTxt)}" placeholder="S, M, L" aria-label="Tallas de ${esc(p.name)}" />
+              </label>
             </div>
           </div>
           <div class="inv-actions">
@@ -304,12 +315,84 @@
     p.description = $('#editDesc').value.trim();
     if (state.pendingEditImageDataUrl) {
       p.image = state.pendingEditImageDataUrl;
+      state.replacedPhotos[p.sku || `VTM-${String(p.id).padStart(4, '0')}`] = {
+        relPath: `assets/products_updated/${p.slug || `prenda-${p.id}`}.jpg`,
+        dataUrl: state.pendingEditImageDataUrl
+      };
     }
 
     persistCatalog();
     renderInventory();
     $('#editModal').classList.remove('is-open');
     showToast(`Actualizada: ${p.name}`);
+  };
+
+  /* -------------------- Cloudflare Ready ZIP Package Export -------------------- */
+  const buildProductOgHtml = (p, relImgPath) => {
+    const code = p.sku || `VTM-${String(p.id).padStart(4, '0')}`;
+    const price = Number(p.price_usd || 0);
+    const priceStr = Number.isInteger(price) ? String(price) : price.toFixed(2);
+    const title = `${p.name} — $${priceStr} | Votum`;
+    const desc = 'Precio Especial Divisas · Disponible con Cashea y Pago Móvil';
+    const imgUrl = `https://votum.pages.dev/${String(relImgPath || p.image).replace(/^\/+/, '')}`;
+    const target = `../?prenda=${encodeURIComponent(code)}`;
+    return `<!DOCTYPE html><html lang="es-VE"><head><meta charset="UTF-8" /><title>${esc(title)}</title><meta property="og:type" content="product" /><meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(desc)}" /><meta property="og:image" content="${esc(imgUrl)}" /><meta property="og:url" content="https://votum.pages.dev/p/${encodeURIComponent(code)}.html" /><meta name="twitter:card" content="summary_large_image" /><meta http-equiv="refresh" content="0;url=${esc(target)}" /><script>window.location.replace(${JSON.stringify(target)});</script></head><body><a href="${esc(target)}">Ver ${esc(p.name)}</a></body></html>`;
+  };
+
+  const downloadCloudflareZip = async () => {
+    persistCatalog();
+    persistPricing(true);
+
+    if (typeof window.JSZip === 'undefined') {
+      downloadCatalogJson();
+      downloadPricingJson();
+      showToast('Modo sin internet: se descargaron catalog.json y pricing_config.json');
+      return;
+    }
+
+    try {
+      const zip = new window.JSZip();
+      const exportCatalog = JSON.parse(JSON.stringify(state.catalog));
+
+      for (const p of exportCatalog.products) {
+        const code = p.sku || `VTM-${String(p.id).padStart(4, '0')}`;
+        const slug = p.slug || `prenda-${p.id}`;
+        const isDataUrl = typeof p.image === 'string' && p.image.startsWith('data:image/');
+        if (isDataUrl) {
+          const relPath = `assets/products_updated/${slug}.jpg`;
+          const base64Data = p.image.split(',')[1];
+          zip.file(relPath, base64Data, { base64: true });
+          p.image = relPath;
+          zip.file(`p/${code}.html`, buildProductOgHtml(p, relPath));
+        } else if (state.replacedPhotos[code]) {
+          zip.file(`p/${code}.html`, buildProductOgHtml(p, p.image));
+        }
+      }
+
+      zip.file('data/catalog.json', JSON.stringify(exportCatalog, null, 2) + '\n');
+      zip.file('data/pricing_config.json', JSON.stringify(state.pricing, null, 2) + '\n');
+      zip.file('LEEME_COMO_PUBLICAR.txt', [
+        'VOTUM STORE & SPORT — ACTUALIZACIÓN RÁPIDA CLOUDFLARE PAGES',
+        '1. Descomprime este ZIP dentro de tu carpeta web_votum/ (reemplazando archivos existentes).',
+        '2. Arrastra la carpeta web_votum/ a Cloudflare Pages o sube los archivos a GitHub.',
+        '3. Listo: tus fotos nuevas, precios, tallas y tasa Euro BCV quedan publicados en 15 segundos.'
+      ].join('\n'));
+
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `votum_cloudflare_${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('Paquete listo para Cloudflare (ZIP) descargado');
+    } catch (err) {
+      console.error(err);
+      downloadCatalogJson();
+      showToast('Se descargó catalog.json actualizado');
+    }
   };
 
   /* -------------------- Export JSON & CSV Template -------------------- */
@@ -626,16 +709,55 @@
       }
     });
 
-    $('#adminInventoryList')?.addEventListener('change', (e) => {
+    $('#adminInventoryList')?.addEventListener('change', async (e) => {
       const priceInput = e.target.closest('[data-inline-price]');
-      if (!priceInput) return;
-      const id = Number(priceInput.dataset.inlinePrice);
-      const val = parseFloat(priceInput.value);
-      const p = state.products.find((x) => Number(x.id) === id);
-      if (!p || Number.isNaN(val) || val <= 0) return;
-      p.price_usd = val;
-      persistCatalog();
-      showToast(`Precio actualizado: $${val.toFixed(2)}`);
+      if (priceInput) {
+        const id = Number(priceInput.dataset.inlinePrice);
+        const val = parseFloat(priceInput.value);
+        const p = state.products.find((x) => Number(x.id) === id);
+        if (!p || Number.isNaN(val) || val <= 0) return;
+        p.price_usd = val;
+        persistCatalog();
+        showToast(`Precio actualizado: $${val.toFixed(2)}`);
+        return;
+      }
+
+      const sizesInput = e.target.closest('[data-inline-sizes]');
+      if (sizesInput) {
+        const id = Number(sizesInput.dataset.inlineSizes);
+        const p = state.products.find((x) => Number(x.id) === id);
+        if (!p) return;
+        const parsed = sizesInput.value.split(/[,|/;]+/).map((s) => s.trim()).filter(Boolean);
+        p.sizes = parsed.length ? parsed : ['Única'];
+        sizesInput.value = p.sizes.join(', ');
+        persistCatalog();
+        showToast(`Tallas actualizadas: ${p.sizes.join(', ')}`);
+        return;
+      }
+
+      const photoInput = e.target.closest('[data-replace-photo]');
+      if (photoInput) {
+        const file = photoInput.files?.[0];
+        if (!file) return;
+        const id = Number(photoInput.dataset.replacePhoto);
+        const p = state.products.find((x) => Number(x.id) === id);
+        if (!p) return;
+        try {
+          const dataUrl = await compressImageFile(file, 900, 0.86);
+          p.image = dataUrl;
+          const code = p.sku || `VTM-${String(p.id).padStart(4, '0')}`;
+          state.replacedPhotos[code] = {
+            relPath: `assets/products_updated/${p.slug || `prenda-${p.id}`}.jpg`,
+            dataUrl
+          };
+          const thumbEl = $(`#thumb-${p.id}`);
+          if (thumbEl) thumbEl.src = dataUrl;
+          persistCatalog();
+          showToast(`Foto reemplazada: ${p.name}`);
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
     });
 
     // Size picker toggles (Add & Edit)
@@ -707,6 +829,8 @@
     $('#downloadPricingBtn')?.addEventListener('click', downloadPricingJson);
 
     // Publish & Settings
+    $('#downloadZipBtn')?.addEventListener('click', downloadCloudflareZip);
+    $('#quickZipExportBtn')?.addEventListener('click', downloadCloudflareZip);
     $('#downloadJsonBtn')?.addEventListener('click', downloadCatalogJson);
     $('#ghPublishBtn')?.addEventListener('click', publishToGitHub);
 
