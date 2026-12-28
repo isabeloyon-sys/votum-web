@@ -11,5 +11,201 @@
     "Mercantil Panamá",
     "Bancolombia"
   ],
-  "updated_at": "2026-12-28"
+  "updated_at": "2026-12-28",
+  "currency_basis": "Tasa oficial de Euro del día según el BCV",
+  "source_document": "Tarifario de Facturación - VOTUM (Fina Business · Cierre exacto sin céntimos con IVA 16%)",
+  "tarifario_fina": {
+    "160": {
+      "subtotal_fina": 183.62,
+      "total_iva": 213.0
+    },
+    "150": {
+      "subtotal_fina": 172.41,
+      "total_iva": 200.0
+    },
+    "138": {
+      "subtotal_fina": 158.62,
+      "total_iva": 184.0
+    },
+    "115": {
+      "subtotal_fina": 131.9,
+      "total_iva": 153.0
+    },
+    "65": {
+      "subtotal_fina": 75.0,
+      "total_iva": 87.0
+    },
+    "60": {
+      "subtotal_fina": 68.1,
+      "total_iva": 79.0
+    },
+    "55": {
+      "subtotal_fina": 62.93,
+      "total_iva": 73.0
+    },
+    "54": {
+      "subtotal_fina": 62.07,
+      "total_iva": 72.0
+    },
+    "52": {
+      "subtotal_fina": 59.48,
+      "total_iva": 69.0
+    },
+    "50": {
+      "subtotal_fina": 57.76,
+      "total_iva": 67.0
+    },
+    "46": {
+      "subtotal_fina": 52.59,
+      "total_iva": 61.0
+    },
+    "45": {
+      "subtotal_fina": 51.72,
+      "total_iva": 60.0
+    },
+    "42": {
+      "subtotal_fina": 48.28,
+      "total_iva": 56.0
+    },
+    "40": {
+      "subtotal_fina": 45.69,
+      "total_iva": 53.0
+    },
+    "38": {
+      "subtotal_fina": 43.1,
+      "total_iva": 50.0
+    },
+    "37": {
+      "subtotal_fina": 42.24,
+      "total_iva": 49.0
+    },
+    "36": {
+      "subtotal_fina": 41.38,
+      "total_iva": 48.0
+    },
+    "35": {
+      "subtotal_fina": 40.52,
+      "total_iva": 47.0
+    },
+    "34": {
+      "subtotal_fina": 38.79,
+      "total_iva": 45.0
+    },
+    "32": {
+      "subtotal_fina": 37.07,
+      "total_iva": 43.0
+    },
+    "31": {
+      "subtotal_fina": 34.48,
+      "total_iva": 40.0
+    },
+    "30": {
+      "subtotal_fina": 34.48,
+      "total_iva": 40.0
+    },
+    "28": {
+      "subtotal_fina": 31.9,
+      "total_iva": 37.0
+    },
+    "27": {
+      "subtotal_fina": 30.17,
+      "total_iva": 35.0
+    },
+    "26": {
+      "subtotal_fina": 30.17,
+      "total_iva": 35.0
+    },
+    "25": {
+      "subtotal_fina": 28.45,
+      "total_iva": 33.0
+    },
+    "24": {
+      "subtotal_fina": 27.59,
+      "total_iva": 32.0
+    },
+    "23": {
+      "subtotal_fina": 26.72,
+      "total_iva": 31.0
+    },
+    "22": {
+      "subtotal_fina": 25.0,
+      "total_iva": 29.0
+    },
+    "20": {
+      "subtotal_fina": 23.28,
+      "total_iva": 27.0
+    },
+    "19": {
+      "subtotal_fina": 21.55,
+      "total_iva": 25.0
+    },
+    "18": {
+      "subtotal_fina": 20.69,
+      "total_iva": 24.0
+    },
+    "17": {
+      "subtotal_fina": 19.83,
+      "total_iva": 23.0
+    },
+    "16": {
+      "subtotal_fina": 18.1,
+      "total_iva": 21.0
+    },
+    "15": {
+      "subtotal_fina": 17.24,
+      "total_iva": 20.0
+    },
+    "14": {
+      "subtotal_fina": 16.38,
+      "total_iva": 19.0
+    },
+    "13": {
+      "subtotal_fina": 13.79,
+      "total_iva": 16.0
+    },
+    "12": {
+      "subtotal_fina": 13.79,
+      "total_iva": 16.0
+    },
+    "11": {
+      "subtotal_fina": 12.93,
+      "total_iva": 15.0
+    },
+    "10": {
+      "subtotal_fina": 11.21,
+      "total_iva": 13.0
+    },
+    "9": {
+      "subtotal_fina": 9.48,
+      "total_iva": 11.0
+    },
+    "8": {
+      "subtotal_fina": 9.48,
+      "total_iva": 11.0
+    },
+    "6": {
+      "subtotal_fina": 6.9,
+      "total_iva": 8.0
+    },
+    "5": {
+      "subtotal_fina": 5.17,
+      "total_iva": 6.0
+    },
+    "4": {
+      "subtotal_fina": 4.31,
+      "total_iva": 5.0
+    },
+    "3": {
+      "subtotal_fina": 3.45,
+      "total_iva": 4.0
+    },
+    "2": {
+      "subtotal_fina": 2.59,
+      "total_iva": 3.0
+    },
+    "1": {
+      "subtotal_fina": 0.86,
+      "total_iva": 1.0
+    }
+  }
 }

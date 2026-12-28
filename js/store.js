@@ -121,10 +121,17 @@
         : round2(unitDivisas * (1 + pmPct / 100));
       pmRefExact += unitPmRef * qty;
 
-      // Cashea per-product exact FINA base (× 1 + IVA) -> cashea_usd -> global formula fallback
+      // Cashea per-product exact official Fina Business total (zero-centimo closing at 16% IVA) -> tarifario lookup -> fallback
       let unitCasheaExact;
-      if (liveProd.cashea_base_usd != null && Number(liveProd.cashea_base_usd) > 0) {
-        unitCasheaExact = Number(liveProd.cashea_base_usd) * (1 + ivaPct / 100);
+      const tarifarioRow = state.pricing?.tarifario_fina?.[String(Math.round(unitDivisas))];
+      if (liveProd.cashea_usd != null && Number(liveProd.cashea_usd) > 0 && Math.abs(ivaPct - 16) < 0.001) {
+        unitCasheaExact = Number(liveProd.cashea_usd);
+      } else if (liveProd.cashea_base_usd != null && Number(liveProd.cashea_base_usd) > 0) {
+        unitCasheaExact = round2(Number(liveProd.cashea_base_usd) * (1 + ivaPct / 100));
+      } else if (tarifarioRow && Number(tarifarioRow.total_iva) > 0) {
+        unitCasheaExact = Math.abs(ivaPct - 16) < 0.001
+          ? Number(tarifarioRow.total_iva)
+          : round2(Number(tarifarioRow.subtotal_fina) * (1 + ivaPct / 100));
       } else if (liveProd.cashea_usd != null && Number(liveProd.cashea_usd) > 0) {
         unitCasheaExact = Number(liveProd.cashea_usd);
       } else {
@@ -647,27 +654,18 @@
 
   const computeTotals = () => {
     const subtotal = state.cart.reduce((sum, i) => sum + i.price_usd * i.qty, 0);
-    const freeMin = state.brand?.shipping?.free_shipping_usd ?? 60;
-    const isFree = subtotal >= freeMin;
 
-    let shippingCost = 0;
-    let shippingLabel = 'Gratis';
-
-    if (state.delivery === 'delivery') {
-      shippingCost = isFree ? 0 : (state.brand?.shipping?.delivery_san_cristobal_usd ?? 3);
-      shippingLabel = isFree ? 'Gratis (Meta $60)' : fmtUSD(shippingCost);
-    } else if (state.delivery === 'nacional') {
-      shippingCost = isFree ? 0 : (state.brand?.shipping?.national_mrw_usd ?? 5);
-      shippingLabel = isFree ? 'Gratis (Meta $60)' : `${fmtUSD(shippingCost)} est. / Cobro destino`;
-    }
+    const shippingLabels = {
+      pickup: 'Retiro en Tienda',
+      delivery: 'A coordinar según zona',
+      nacional: 'Cobro a destino (MRW / Zoom)'
+    };
 
     return {
       subtotal,
-      freeMin,
-      isFree,
-      shippingCost,
-      shippingLabel,
-      total: subtotal + shippingCost
+      shippingCost: 0,
+      shippingLabel: shippingLabels[state.delivery] || 'A coordinar según zona',
+      total: subtotal
     };
   };
 
@@ -683,25 +681,7 @@
     const crossBlock = $('#crossSellBlock');
     const crossList = $('#crossSellList');
 
-    const { subtotal, freeMin, isFree, shippingCost, shippingLabel, total } = computeTotals();
-
-    // Free Shipping Meter
-    const pct = Math.min(100, Math.round((subtotal / freeMin) * 100));
-    const meterText = $('#shippingMeterText');
-    const meterPct = $('#shippingMeterPct');
-    const meterFill = $('#shippingBarFill');
-    if (meterText && meterFill) {
-      if (subtotal === 0) {
-        meterText.textContent = `Envío gratis en compras desde ${fmtUSD(freeMin)}`;
-      } else if (isFree) {
-        meterText.textContent = '¡Envío gratis activado en tu pedido!';
-      } else {
-        meterText.textContent = `Te faltan ${fmtUSD(freeMin - subtotal)} para envío gratis`;
-      }
-      if (meterPct) meterPct.textContent = `${pct}%`;
-      meterFill.style.width = `${pct}%`;
-      meterFill.classList.toggle('is-complete', isFree);
-    }
+    const { subtotal, shippingCost, shippingLabel, total } = computeTotals();
 
     if (!itemsWrap) return;
 
@@ -824,9 +804,9 @@
     const methodsList = (state.pricing?.divisas_methods || DEFAULT_PRICING.divisas_methods).join(', ');
 
     const deliveryNames = {
-      pickup: 'Pick-Up en Boutique C.C. Mykonos (Gratis)',
-      delivery: 'Delivery mismo día en San Cristóbal',
-      nacional: 'Envío Nacional (MRW / Zoom / Tealca)'
+      pickup: 'Retiro en Tienda',
+      delivery: 'Delivery en la ciudad (según zona)',
+      nacional: 'Envío Nacional por MRW o Zoom'
     };
 
     const lines = [
@@ -841,7 +821,7 @@
     });
 
     lines.push('');
-    lines.push(`Entrega: ${deliveryNames[state.delivery] || state.delivery} (${shippingLabel})`);
+    lines.push(`Entrega elegida: *${deliveryNames[state.delivery] || state.delivery}*`);
 
     if (state.paymentMode === 'divisas') {
       lines.push(`Método de pago: *Divisas — Precio Especial* (${methodsList})`);
@@ -938,10 +918,23 @@
       const faqList = $('#faqAccordion');
       if (faqList) {
         const items = state.catalog.faq.map((item) => {
-          if (norm(item.q).includes('cashea') || norm(item.q).includes('bolivares')) {
+          const qn = norm(item.q);
+          if (qn.includes('cashea') || qn.includes('bolivares')) {
             return {
               q: '¿Cómo funcionan el Precio Especial en Divisas, Cashea Online y Pago Móvil?',
               a: 'Precio Especial en Divisas cancelando con Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia. Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día).'
+            };
+          }
+          if (qn.includes('delivery') || qn.includes('envios')) {
+            return {
+              q: '¿Cómo funcionan el Retiro en Tienda, Delivery y Envíos Nacionales?',
+              a: 'Concreta tu compra por WhatsApp para Retiro en Tienda (Barrio Obrero, frente a KAKAO 40, C.C., entras por MYKONOS, segundo piso, al lado de la sala de spinning, San Cristóbal), Delivery en la ciudad (calculado según tu zona) o Envío Nacional por MRW o Zoom a toda Venezuela.'
+            };
+          }
+          if (qn.includes('apartado') || qn.includes('whatsapp')) {
+            return {
+              q: '¿Cómo funciona la compra por WhatsApp y el apartado?',
+              a: 'Agrega tus piezas favoritas a Tu Bolsa y envía tu selección en un clic a nuestro WhatsApp oficial (+58 422-1755223). Confirmamos disponibilidad inmediata y coordinamos tu pago y entrega: Retiro en Tienda, Delivery en la ciudad (según zona) o Envío Nacional por MRW o Zoom.'
             };
           }
           return item;

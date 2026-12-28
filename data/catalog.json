@@ -4,7 +4,11 @@
     "source": "Votum Store & Sport — Catálogo Oficial Actualizado de WhatsApp Business (ScreenRecording_12-28-2026, 100% verificado visualmente, cero hotlinks)",
     "total_products": 125,
     "total_categories": 8,
-    "currency": "USD"
+    "currency": "USD",
+    "fina_last_sync_utc": "2026-12-28T20:33:42.803023+00:00",
+    "fina_source_file": "fina_live_inventory.json",
+    "fina_products_matched": 113,
+    "pricing_source": "Tarifario Oficial de Facturación Fina Business (48 tramos, IVA 16%, Tasa Euro BCV)"
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -53,15 +57,15 @@
     },
     "payments": {
       "cashea_enabled": true,
-      "note_exchange_rate": "Pago Móvil en Bolívares calculado a la tasa oficial BCV del día.",
+      "note_exchange_rate": "Precios expresados en USD (Precio Especial Divisas). Pagos en Bolívares (Pago Móvil y Cashea) calculados a la tasa oficial de Euro del día según el BCV; facturación Cashea incluye IVA (16%) con cierre exacto sin céntimos según tarifario oficial Fina Business.",
       "methods": [
         {
           "name": "Cashea",
-          "detail": "Compra hoy en cuotas sin interés (disponible en boutique C.C. Mykonos y asesoría por WhatsApp)"
+          "detail": "Compra en cuotas sin interés en boutique C.C. Mykonos o Cashea Online vía WhatsApp (IVA 16% incluido · Tasa Euro BCV del día)"
         },
         {
           "name": "Pago Móvil (Bs.)",
-          "detail": "Banesco / Mercantil • RIF V-24781422-8 • Tel: 0424-7808870"
+          "detail": "Banesco / Mercantil • RIF V-24781422-8 • Tel: 0424-7808870 · Calculado a tasa oficial de Euro BCV del día"
         },
         {
           "name": "Zelle",
@@ -322,7 +326,7 @@
     },
     {
       "q": "¿Aceptan Cashea y pagos en Bolívares o divisas?",
-      "a": "Sí. Aceptamos Cashea en cuotas, Pago Móvil a tasa oficial BCV del día, Zelle, Binance Pay (USDT), Bancolombia (COP), Zinli, efectivo USD/COP y punto de venta en nuestra boutique de C.C. Mykonos."
+      "a": "Sí. Aceptamos Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance Pay USDT, Mercantil Panamá y Bancolombia), Pago Móvil a tasa oficial de Euro BCV del día y Cashea en cuotas (tienda física y Cashea Online, IVA 16% incluido)."
     },
     {
       "q": "¿Hacen delivery en San Cristóbal y envíos a toda Venezuela?",
@@ -367,7 +371,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 41,
       "variants": [
         {
           "id": 1,
@@ -396,7 +400,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 25.0,
+      "cashea_usd": 29.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 24.2
     },
     {
       "id": 2,
@@ -427,7 +436,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 41,
       "variants": [
         {
           "id": 4,
@@ -456,7 +465,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 25.0,
+      "cashea_usd": 29.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 24.2
     },
     {
       "id": 3,
@@ -491,7 +505,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 30,
+      "total_stock": 2,
       "variants": [
         {
           "id": 7,
@@ -547,7 +561,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 31.9,
+      "cashea_usd": 37.0,
+      "pago_movil_usd": 30.8
     },
     {
       "id": 4,
@@ -578,7 +597,7 @@
           "hex": "#1E2A45"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 41,
       "variants": [
         {
           "id": 13,
@@ -607,7 +626,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 25.0,
+      "cashea_usd": 29.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 24.2
     },
     {
       "id": 5,
@@ -638,7 +662,7 @@
           "hex": "#55613B"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 1,
       "variants": [
         {
           "id": 16,
@@ -667,7 +691,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 40.52,
+      "cashea_usd": 47.0,
+      "pago_movil_usd": 38.5
     },
     {
       "id": 6,
@@ -679,7 +708,7 @@
       "category_slug": "accesorios-belleza",
       "brand_line": "both",
       "whatsapp_collection": "Accesorios Y Mas",
-      "price_usd": 8.0,
+      "price_usd": 2.0,
       "compare_price_usd": null,
       "currency": "USD",
       "badge": null,
@@ -704,7 +733,7 @@
           "hex": "#55613B"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 2,
       "variants": [
         {
           "id": 19,
@@ -733,7 +762,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 2.59,
+      "cashea_usd": 3.0,
+      "pago_movil_usd": 2.2
     },
     {
       "id": 7,
@@ -786,7 +820,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 21.55,
+      "cashea_usd": 25.0,
+      "pago_movil_usd": 20.9
     },
     {
       "id": 8,
@@ -815,7 +852,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 3,
       "variants": [
         {
           "id": 24,
@@ -826,7 +863,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 9,
@@ -855,7 +897,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 2,
       "variants": [
         {
           "id": 25,
@@ -866,7 +908,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 68.1,
+      "cashea_usd": 79.0,
+      "pago_movil_usd": 66.0
     },
     {
       "id": 10,
@@ -899,7 +946,7 @@
           "hex": "#8D7B6D"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 2,
       "variants": [
         {
           "id": 26,
@@ -919,7 +966,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 11,
@@ -948,7 +1000,7 @@
           "hex": "#EFE9DF"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 3,
       "variants": [
         {
           "id": 28,
@@ -959,7 +1011,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 11.21,
+      "cashea_usd": 13.0,
+      "pago_movil_usd": 11.0
     },
     {
       "id": 12,
@@ -992,7 +1049,7 @@
           "hex": "#D8C7B2"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 1,
       "variants": [
         {
           "id": 29,
@@ -1012,7 +1069,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 9.48,
+      "cashea_usd": 11.0,
+      "pago_movil_usd": 8.8
     },
     {
       "id": 13,
@@ -1052,7 +1114,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 16.38,
+      "cashea_usd": 19.0,
+      "pago_movil_usd": 15.4
     },
     {
       "id": 14,
@@ -1064,7 +1129,7 @@
       "category_slug": "accesorios-belleza",
       "brand_line": "both",
       "whatsapp_collection": "Accesorios Y Mas",
-      "price_usd": 18.0,
+      "price_usd": 15.0,
       "compare_price_usd": null,
       "currency": "USD",
       "badge": null,
@@ -1081,7 +1146,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 7,
       "variants": [
         {
           "id": 32,
@@ -1092,7 +1157,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 17.24,
+      "cashea_usd": 20.0,
+      "pago_movil_usd": 16.5
     },
     {
       "id": 15,
@@ -1104,7 +1174,7 @@
       "category_slug": "accesorios-belleza",
       "brand_line": "both",
       "whatsapp_collection": "Accesorios Y Mas",
-      "price_usd": 18.0,
+      "price_usd": 15.0,
       "compare_price_usd": null,
       "currency": "USD",
       "badge": null,
@@ -1121,7 +1191,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 33,
@@ -1132,7 +1202,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 17.24,
+      "cashea_usd": 20.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 16.5
     },
     {
       "id": 16,
@@ -1161,7 +1236,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 14,
       "variants": [
         {
           "id": 34,
@@ -1172,7 +1247,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 4.31,
+      "cashea_usd": 5.0,
+      "pago_movil_usd": 4.4
     },
     {
       "id": 17,
@@ -1201,7 +1281,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 35,
@@ -1212,7 +1292,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 18,
@@ -1242,7 +1327,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 36,
@@ -1262,7 +1347,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 19,
@@ -1292,7 +1382,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 38,
@@ -1312,7 +1402,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 20,
@@ -1341,7 +1436,7 @@
           "hex": "#3B6E4C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 40,
@@ -1352,7 +1447,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 21,
@@ -1383,7 +1483,7 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 26,
       "variants": [
         {
           "id": 41,
@@ -1412,7 +1512,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 22,
@@ -1441,7 +1546,7 @@
           "hex": "#4A4D52"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 44,
@@ -1452,7 +1557,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 25.0,
+      "cashea_usd": 29.0,
+      "pago_movil_usd": 24.2
     },
     {
       "id": 23,
@@ -1486,7 +1596,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 11,
       "variants": [
         {
           "id": 45,
@@ -1524,7 +1634,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 24,
@@ -1558,7 +1673,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 26,
       "variants": [
         {
           "id": 49,
@@ -1596,7 +1711,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 25,
@@ -1633,7 +1753,7 @@
           "hex": "#2D527C"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 17,
       "variants": [
         {
           "id": 53,
@@ -1662,7 +1782,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 0.86,
+      "cashea_usd": 1.0,
+      "pago_movil_usd": 1.1
     },
     {
       "id": 26,
@@ -1691,7 +1816,7 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 56,
@@ -1702,7 +1827,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 27,
@@ -1732,7 +1862,7 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 6,
       "variants": [
         {
           "id": 57,
@@ -1752,7 +1882,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 28,
@@ -1764,7 +1899,7 @@
       "category_slug": "pijamas-homewear",
       "brand_line": "store",
       "whatsapp_collection": "Pijamas",
-      "price_usd": 16.0,
+      "price_usd": 15.0,
       "compare_price_usd": null,
       "currency": "USD",
       "badge": null,
@@ -1785,7 +1920,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 2,
       "variants": [
         {
           "id": 59,
@@ -1805,7 +1940,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 17.24,
+      "cashea_usd": 20.0,
+      "pago_movil_usd": 16.5
     },
     {
       "id": 29,
@@ -1834,7 +1974,7 @@
           "hex": "#F7F5F2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 61,
@@ -1845,7 +1985,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 30,
@@ -1879,7 +2024,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 1,
       "variants": [
         {
           "id": 62,
@@ -1917,7 +2062,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 31,
@@ -1950,7 +2100,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 1,
       "variants": [
         {
           "id": 66,
@@ -1970,7 +2120,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 2.59,
+      "cashea_usd": 3.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 2.2
     },
     {
       "id": 32,
@@ -1999,7 +2154,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 68,
@@ -2010,7 +2165,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 33,
@@ -2040,7 +2200,7 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 69,
@@ -2060,7 +2220,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 34,
@@ -2090,7 +2255,7 @@
           "hex": "#A8D1B8"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 6,
       "variants": [
         {
           "id": 71,
@@ -2110,7 +2275,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 35,
@@ -2139,7 +2309,7 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 73,
@@ -2150,7 +2320,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 36,
@@ -2191,7 +2366,7 @@
           "hex": "#A8D1B8"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 1,
       "variants": [
         {
           "id": 74,
@@ -2229,7 +2404,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 4.31,
+      "cashea_usd": 5.0,
+      "pago_movil_usd": 4.4
     },
     {
       "id": 37,
@@ -2262,7 +2442,7 @@
           "hex": "#F7F5F2"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 78,
@@ -2282,7 +2462,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 38,
@@ -2312,7 +2497,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 80,
@@ -2332,7 +2517,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 39,
@@ -2361,7 +2551,7 @@
           "hex": "#4E3428"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 82,
@@ -2372,7 +2562,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 40,
@@ -2401,7 +2596,7 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 26,
       "variants": [
         {
           "id": 83,
@@ -2413,7 +2608,11 @@
           "price_override_usd": null
         }
       ],
-      "cashea_usd": 40.0
+      "cashea_usd": 40.0,
+      "cashea_base_usd": 34.48,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 41,
@@ -2446,7 +2645,7 @@
           "hex": "#8E9196"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 3,
       "variants": [
         {
           "id": 84,
@@ -2466,7 +2665,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 5.17,
+      "cashea_usd": 6.0,
+      "pago_movil_usd": 5.5
     },
     {
       "id": 42,
@@ -2496,7 +2700,7 @@
           "hex": "#3B6E4C"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 86,
@@ -2516,7 +2720,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 43,
@@ -2545,7 +2754,7 @@
           "hex": "#C5A8D9"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 88,
@@ -2556,7 +2765,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 44,
@@ -2585,7 +2799,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 11,
       "variants": [
         {
           "id": 89,
@@ -2596,7 +2810,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 45,
@@ -2629,7 +2848,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 1,
       "variants": [
         {
           "id": 90,
@@ -2649,7 +2868,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 31.9,
+      "cashea_usd": 37.0,
+      "pago_movil_usd": 30.8
     },
     {
       "id": 46,
@@ -2679,7 +2903,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 92,
@@ -2699,7 +2923,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 47,
@@ -2729,7 +2958,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 26,
       "variants": [
         {
           "id": 94,
@@ -2749,7 +2978,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 48,
@@ -2782,7 +3016,7 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 7,
       "variants": [
         {
           "id": 96,
@@ -2802,7 +3036,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 49,
@@ -2835,7 +3074,7 @@
           "hex": "#D8C7B2"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 3,
       "variants": [
         {
           "id": 98,
@@ -2855,7 +3094,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 17.24,
+      "cashea_usd": 20.0,
+      "pago_movil_usd": 16.5
     },
     {
       "id": 50,
@@ -2884,7 +3128,7 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 7,
       "variants": [
         {
           "id": 100,
@@ -2895,7 +3139,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 51,
@@ -2932,7 +3181,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 8,
       "variants": [
         {
           "id": 101,
@@ -2961,7 +3210,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 3.45,
+      "cashea_usd": 4.0,
+      "pago_movil_usd": 3.3
     },
     {
       "id": 52,
@@ -2994,7 +3248,7 @@
           "hex": "#E3C354"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 7,
       "variants": [
         {
           "id": 104,
@@ -3014,7 +3268,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 53,
@@ -3047,7 +3306,7 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 7,
       "variants": [
         {
           "id": 106,
@@ -3067,7 +3326,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 54,
@@ -3101,7 +3365,7 @@
           "hex": "#6B8299"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 6,
       "variants": [
         {
           "id": 108,
@@ -3140,8 +3404,11 @@
           "price_override_usd": null
         }
       ],
-      "cashea_base_usd": 57.76,
-      "cashea_usd": 67.0016
+      "cashea_base_usd": 62.93,
+      "cashea_usd": 73.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 60.5
     },
     {
       "id": 55,
@@ -3178,7 +3445,7 @@
           "hex": "#2D527C"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 8,
       "variants": [
         {
           "id": 112,
@@ -3207,7 +3474,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 37.07,
+      "cashea_usd": 43.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 35.2
     },
     {
       "id": 56,
@@ -3241,7 +3513,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 7,
       "variants": [
         {
           "id": 115,
@@ -3279,7 +3551,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 48.28,
+      "cashea_usd": 56.0,
+      "pago_movil_usd": 46.2
     },
     {
       "id": 57,
@@ -3312,7 +3589,7 @@
           "hex": "#F7F5F2"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 3,
       "variants": [
         {
           "id": 119,
@@ -3332,7 +3609,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 51.72,
+      "cashea_usd": 60.0,
+      "pago_movil_usd": 49.5
     },
     {
       "id": 58,
@@ -3363,7 +3645,7 @@
           "hex": "#C7A693"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 3,
       "variants": [
         {
           "id": 121,
@@ -3392,7 +3674,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 75.0,
+      "cashea_usd": 87.0,
+      "pago_movil_usd": 71.5
     },
     {
       "id": 59,
@@ -3421,7 +3708,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 2,
       "variants": [
         {
           "id": 124,
@@ -3432,7 +3719,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 51.72,
+      "cashea_usd": 60.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 49.5
     },
     {
       "id": 60,
@@ -3471,7 +3763,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 45,
+      "total_stock": 7,
       "variants": [
         {
           "id": 125,
@@ -3554,7 +3846,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 62.93,
+      "cashea_usd": 73.0,
+      "pago_movil_usd": 60.5
     },
     {
       "id": 61,
@@ -3583,7 +3880,7 @@
           "hex": "#D8C7B2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 134,
@@ -3594,7 +3891,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 57.76,
+      "cashea_usd": 67.0,
+      "pago_movil_usd": 55.0
     },
     {
       "id": 62,
@@ -3628,7 +3930,7 @@
           "hex": "#6B8299"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 2,
       "variants": [
         {
           "id": 135,
@@ -3666,7 +3968,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 45.69,
+      "cashea_usd": 53.0,
+      "pago_movil_usd": 44.0
     },
     {
       "id": 63,
@@ -3703,7 +4010,7 @@
           "hex": "#A7C6DC"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 12,
       "variants": [
         {
           "id": 139,
@@ -3732,7 +4039,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 28.45,
+      "cashea_usd": 33.0,
+      "pago_movil_usd": 27.5
     },
     {
       "id": 64,
@@ -3761,7 +4073,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 7,
       "variants": [
         {
           "id": 142,
@@ -3772,7 +4084,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 11.21,
+      "cashea_usd": 13.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 11.0
     },
     {
       "id": 65,
@@ -3811,7 +4128,7 @@
           "hex": "#1F2D4A"
         }
       ],
-      "total_stock": 45,
+      "total_stock": 11,
       "variants": [
         {
           "id": 143,
@@ -3894,7 +4211,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 57.76,
+      "cashea_usd": 67.0,
+      "pago_movil_usd": 55.0
     },
     {
       "id": 66,
@@ -3928,7 +4250,7 @@
           "hex": "#EFE9DF"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 4,
       "variants": [
         {
           "id": 152,
@@ -3966,7 +4288,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 51.72,
+      "cashea_usd": 60.0,
+      "pago_movil_usd": 49.5
     },
     {
       "id": 67,
@@ -4005,7 +4332,7 @@
           "hex": "#8B1A2B"
         }
       ],
-      "total_stock": 45,
+      "total_stock": 8,
       "variants": [
         {
           "id": 156,
@@ -4088,7 +4415,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 57.76,
+      "cashea_usd": 67.0,
+      "pago_movil_usd": 55.0
     },
     {
       "id": 68,
@@ -4122,7 +4454,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 6,
       "variants": [
         {
           "id": 165,
@@ -4160,7 +4492,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 43.1,
+      "cashea_usd": 50.0,
+      "pago_movil_usd": 41.8
     },
     {
       "id": 69,
@@ -4194,7 +4531,7 @@
           "hex": "#6B8299"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 5,
       "variants": [
         {
           "id": 169,
@@ -4232,7 +4569,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 45.69,
+      "cashea_usd": 53.0,
+      "pago_movil_usd": 44.0
     },
     {
       "id": 70,
@@ -4350,7 +4692,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 9.48,
+      "cashea_usd": 11.0,
+      "pago_movil_usd": 8.8
     },
     {
       "id": 71,
@@ -4391,7 +4736,7 @@
           "hex": "#8E9196"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 30,
       "variants": [
         {
           "id": 180,
@@ -4429,7 +4774,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 5.17,
+      "cashea_usd": 6.0,
+      "pago_movil_usd": 5.5
     },
     {
       "id": 72,
@@ -4458,7 +4808,7 @@
           "hex": "#8B1A2B"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 184,
@@ -4469,7 +4819,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 51.72,
+      "cashea_usd": 60.0,
+      "pago_movil_usd": 49.5
     },
     {
       "id": 73,
@@ -4509,7 +4864,7 @@
           "hex": "#2D527C"
         }
       ],
-      "total_stock": 60,
+      "total_stock": 38,
       "variants": [
         {
           "id": 185,
@@ -4619,7 +4974,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 28.45,
+      "cashea_usd": 33.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 27.5
     },
     {
       "id": 74,
@@ -4654,7 +5014,7 @@
           "hex": "#F7F5F2"
         }
       ],
-      "total_stock": 30,
+      "total_stock": 17,
       "variants": [
         {
           "id": 197,
@@ -4710,7 +5070,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 28.45,
+      "cashea_usd": 33.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 27.5
     },
     {
       "id": 75,
@@ -4739,7 +5104,7 @@
           "hex": "#EFE9DF"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 203,
@@ -4750,7 +5115,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 76,
@@ -4779,7 +5149,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 204,
@@ -4790,7 +5160,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 31.9,
+      "cashea_usd": 37.0,
+      "pago_movil_usd": 30.8
     },
     {
       "id": 77,
@@ -4819,7 +5194,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 205,
@@ -4830,7 +5205,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 41.38,
+      "cashea_usd": 48.0,
+      "pago_movil_usd": 39.6
     },
     {
       "id": 78,
@@ -4859,7 +5239,7 @@
           "hex": "#2B2B2B"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 2,
       "variants": [
         {
           "id": 206,
@@ -4870,7 +5250,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 19.83,
+      "cashea_usd": 23.0,
+      "pago_movil_usd": 18.7
     },
     {
       "id": 79,
@@ -4919,7 +5304,7 @@
           "hex": "#C5A8D9"
         }
       ],
-      "total_stock": 30,
+      "total_stock": 7,
       "variants": [
         {
           "id": 207,
@@ -4975,7 +5360,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 11.21,
+      "cashea_usd": 13.0,
+      "pago_movil_usd": 11.0
     },
     {
       "id": 80,
@@ -5005,7 +5395,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 4,
       "variants": [
         {
           "id": 213,
@@ -5025,7 +5415,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 25.0,
+      "cashea_usd": 29.0,
+      "pago_movil_usd": 24.2
     },
     {
       "id": 81,
@@ -5054,7 +5449,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 215,
@@ -5065,7 +5460,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 68.1,
+      "cashea_usd": 79.0,
+      "pago_movil_usd": 66.0
     },
     {
       "id": 82,
@@ -5077,7 +5477,7 @@
       "category_slug": "accesorios-belleza",
       "brand_line": "both",
       "whatsapp_collection": "Votum Sport",
-      "price_usd": 27.0,
+      "price_usd": 25.0,
       "compare_price_usd": null,
       "currency": "USD",
       "badge": null,
@@ -5094,7 +5494,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 3,
       "variants": [
         {
           "id": 216,
@@ -5105,7 +5505,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 28.45,
+      "cashea_usd": 33.0,
+      "pago_movil_usd": 27.5
     },
     {
       "id": 83,
@@ -5135,7 +5540,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 2,
       "variants": [
         {
           "id": 217,
@@ -5155,7 +5560,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 84,
@@ -5195,7 +5605,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 26.72,
+      "cashea_usd": 31.0,
+      "pago_movil_usd": 25.3
     },
     {
       "id": 85,
@@ -5245,7 +5658,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "pago_movil_usd": 34.1
     },
     {
       "id": 86,
@@ -5285,7 +5701,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 87,
@@ -5325,7 +5744,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 26.72,
+      "cashea_usd": 31.0,
+      "pago_movil_usd": 25.3
     },
     {
       "id": 88,
@@ -5378,7 +5800,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 18.1,
+      "cashea_usd": 21.0,
+      "pago_movil_usd": 17.6
     },
     {
       "id": 89,
@@ -5423,7 +5848,7 @@
           "hex": "#D8C7B2"
         }
       ],
-      "total_stock": 25,
+      "total_stock": 13,
       "variants": [
         {
           "id": 226,
@@ -5470,7 +5895,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "in_stock": true,
+      "available": true,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 90,
@@ -5511,7 +5941,7 @@
           "hex": "#D8C7B2"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 4,
       "variants": [
         {
           "id": 231,
@@ -5549,7 +5979,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 91,
@@ -5615,7 +6050,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 92,
@@ -5650,7 +6088,7 @@
           "hex": "#A7C6DC"
         }
       ],
-      "total_stock": 30,
+      "total_stock": 16,
       "variants": [
         {
           "id": 238,
@@ -5706,7 +6144,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 93,
@@ -5740,7 +6183,7 @@
           "hex": "#D8C7B2"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 2,
       "variants": [
         {
           "id": 244,
@@ -5778,7 +6221,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 62.93,
+      "cashea_usd": 73.0,
+      "pago_movil_usd": 60.5
     },
     {
       "id": 94,
@@ -5807,7 +6255,7 @@
           "hex": "#FF5C8D"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 0,
       "variants": [
         {
           "id": 248,
@@ -5818,7 +6266,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": false,
+      "available": false,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 95,
@@ -5855,7 +6308,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 1,
       "variants": [
         {
           "id": 249,
@@ -5884,7 +6337,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 96,
@@ -5913,7 +6371,7 @@
           "hex": "#1E2A45"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 252,
@@ -5924,7 +6382,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 97,
@@ -5954,7 +6417,7 @@
           "hex": "#A7C6DC"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 1,
       "variants": [
         {
           "id": 253,
@@ -5974,7 +6437,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 45.69,
+      "cashea_usd": 53.0,
+      "pago_movil_usd": 44.0
     },
     {
       "id": 98,
@@ -6008,7 +6476,7 @@
           "hex": "#A8D1B8"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 2,
       "variants": [
         {
           "id": 255,
@@ -6046,7 +6514,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 34.48,
+      "cashea_usd": 40.0,
+      "pago_movil_usd": 33.0
     },
     {
       "id": 99,
@@ -6075,7 +6548,7 @@
           "hex": "#7B5E63"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 259,
@@ -6086,7 +6559,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 40.52,
+      "cashea_usd": 47.0,
+      "pago_movil_usd": 38.5
     },
     {
       "id": 100,
@@ -6115,7 +6593,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 2,
       "variants": [
         {
           "id": 260,
@@ -6126,7 +6604,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 27.59,
+      "cashea_usd": 32.0,
+      "pago_movil_usd": 26.4
     },
     {
       "id": 101,
@@ -6161,7 +6644,7 @@
           "hex": "#6B3D5E"
         }
       ],
-      "total_stock": 30,
+      "total_stock": 3,
       "variants": [
         {
           "id": 261,
@@ -6217,7 +6700,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 41.38,
+      "cashea_usd": 48.0,
+      "pago_movil_usd": 39.6
     },
     {
       "id": 102,
@@ -6247,7 +6735,7 @@
           "hex": "#6B3D5E"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 1,
       "variants": [
         {
           "id": 267,
@@ -6267,7 +6755,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "pago_movil_usd": 29.7
     },
     {
       "id": 103,
@@ -6297,7 +6790,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 1,
       "variants": [
         {
           "id": 269,
@@ -6317,7 +6810,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 37.07,
+      "cashea_usd": 43.0,
+      "pago_movil_usd": 35.2
     },
     {
       "id": 104,
@@ -6346,7 +6844,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 271,
@@ -6357,7 +6855,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 28.45,
+      "cashea_usd": 33.0,
+      "pago_movil_usd": 27.5
     },
     {
       "id": 105,
@@ -6386,7 +6889,7 @@
           "hex": "#7B2F8E"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 272,
@@ -6397,7 +6900,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 106,
@@ -6469,7 +6977,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 28.45,
+      "cashea_usd": 33.0,
+      "pago_movil_usd": 27.5
     },
     {
       "id": 107,
@@ -6535,7 +7046,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 20.69,
+      "cashea_usd": 24.0,
+      "pago_movil_usd": 19.8
     },
     {
       "id": 108,
@@ -6569,7 +7083,7 @@
           "hex": "#55613B"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 2,
       "variants": [
         {
           "id": 280,
@@ -6607,7 +7121,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 109,
@@ -6679,7 +7198,10 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "cashea_base_usd": 18.1,
+      "cashea_usd": 21.0,
+      "pago_movil_usd": 17.6
     },
     {
       "id": 110,
@@ -6718,7 +7240,7 @@
           "hex": "#8E9196"
         }
       ],
-      "total_stock": 45,
+      "total_stock": 3,
       "variants": [
         {
           "id": 288,
@@ -6801,7 +7323,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 111,
@@ -6835,7 +7362,7 @@
           "hex": "#6E1824"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 2,
       "variants": [
         {
           "id": 297,
@@ -6873,7 +7400,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 23.28,
+      "cashea_usd": 27.0,
+      "pago_movil_usd": 22.0
     },
     {
       "id": 112,
@@ -6911,7 +7443,7 @@
           "hex": "#6E1824"
         }
       ],
-      "total_stock": 30,
+      "total_stock": 4,
       "variants": [
         {
           "id": 301,
@@ -6967,7 +7499,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 18.1,
+      "cashea_usd": 21.0,
+      "pago_movil_usd": 17.6
     },
     {
       "id": 113,
@@ -6997,7 +7534,7 @@
           "hex": "#8E9196"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 1,
       "variants": [
         {
           "id": 307,
@@ -7017,7 +7554,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 38.79,
+      "cashea_usd": 45.0,
+      "pago_movil_usd": 37.4
     },
     {
       "id": 114,
@@ -7046,7 +7588,7 @@
           "hex": "#D8C7B2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 2,
       "variants": [
         {
           "id": 309,
@@ -7057,7 +7599,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 51.72,
+      "cashea_usd": 60.0,
+      "pago_movil_usd": 49.5
     },
     {
       "id": 115,
@@ -7086,7 +7633,7 @@
           "hex": "#2D527C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 2,
       "variants": [
         {
           "id": 310,
@@ -7097,7 +7644,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 51.72,
+      "cashea_usd": 60.0,
+      "pago_movil_usd": 49.5
     },
     {
       "id": 116,
@@ -7142,7 +7694,7 @@
           "hex": "#72202E"
         }
       ],
-      "total_stock": 25,
+      "total_stock": 6,
       "variants": [
         {
           "id": 311,
@@ -7189,7 +7741,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 28.45,
+      "cashea_usd": 33.0,
+      "pago_movil_usd": 27.5
     },
     {
       "id": 117,
@@ -7218,7 +7775,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 316,
@@ -7229,7 +7786,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 118,
@@ -7263,7 +7825,7 @@
           "hex": "#1C4DA1"
         }
       ],
-      "total_stock": 20,
+      "total_stock": 3,
       "variants": [
         {
           "id": 317,
@@ -7301,7 +7863,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 37.07,
+      "cashea_usd": 43.0,
+      "pago_movil_usd": 35.2
     },
     {
       "id": 119,
@@ -7343,7 +7910,7 @@
           "hex": "#6A493A"
         }
       ],
-      "total_stock": 40,
+      "total_stock": 5,
       "variants": [
         {
           "id": 321,
@@ -7417,7 +7984,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 27.59,
+      "cashea_usd": 32.0,
+      "pago_movil_usd": 26.4
     },
     {
       "id": 120,
@@ -7446,7 +8018,7 @@
           "hex": "#F7F5F2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 329,
@@ -7457,7 +8029,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 30.17,
+      "cashea_usd": 35.0,
+      "pago_movil_usd": 28.6
     },
     {
       "id": 121,
@@ -7486,7 +8063,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 330,
@@ -7497,7 +8074,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 45.69,
+      "cashea_usd": 53.0,
+      "pago_movil_usd": 44.0
     },
     {
       "id": 122,
@@ -7530,7 +8112,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 2,
       "variants": [
         {
           "id": 331,
@@ -7550,7 +8132,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 31.9,
+      "cashea_usd": 37.0,
+      "pago_movil_usd": 30.8
     },
     {
       "id": 123,
@@ -7587,7 +8174,7 @@
           "hex": "#6B3D5E"
         }
       ],
-      "total_stock": 15,
+      "total_stock": 3,
       "variants": [
         {
           "id": 333,
@@ -7616,7 +8203,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 62.07,
+      "cashea_usd": 72.0,
+      "pago_movil_usd": 59.4
     },
     {
       "id": 124,
@@ -7645,7 +8237,7 @@
           "hex": "#1D1B1C"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 336,
@@ -7656,7 +8248,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 40.52,
+      "cashea_usd": 47.0,
+      "pago_movil_usd": 38.5
     },
     {
       "id": 125,
@@ -7685,7 +8282,7 @@
           "hex": "#8E9196"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 1,
       "variants": [
         {
           "id": 337,
@@ -7696,7 +8293,12 @@
           "stock": 5,
           "price_override_usd": null
         }
-      ]
+      ],
+      "in_stock": true,
+      "available": true,
+      "cashea_base_usd": 40.52,
+      "cashea_usd": 47.0,
+      "pago_movil_usd": 38.5
     }
   ]
 }
