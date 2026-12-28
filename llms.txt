@@ -1,0 +1,37 @@
+# Votum Store & Sport — Moda Femenina · Votum Sport · Pijamas & Loungewear
+
+> Boutique femenina de dos salones en C.C. Mykonos, San Cristóbal. Moda atemporal, pijamas Piel de Durazno y ropa deportiva de alta compresión Votum Sport, con pagos en cuotas Cashea y envíos a toda Venezuela.
+
+- **Actualizado:** 2026-12-28 | **Catálogo activo:** 125 productos en 8 categorías (**Precio Especial en Divisas** USD).
+- **Boutique física:** Barrio Obrero, Carrera 23 entre calle 12 y Pasaje Pirineos, C.C. Mykonos (2do piso, frente a Kakao 40, al lado de spinning), San Cristóbal, Táchira.
+- **Horario:** Lun - Sáb: 10:00 a.m. – 7:00 p.m. | Dom: 10:30 a.m. – 5:00 p.m.
+- **WhatsApp Oficial (Apartados y Asesoría):** +58 422-1755223 (https://wa.me/584221755223)
+- **Instagram:** @votum.store (https://www.instagram.com/votum.store/) | @votumsport (https://www.instagram.com/votumsport/)
+- **Envíos:** Retiro en Boutique C.C. Mykonos — Gratis | Delivery local San Cristóbal $3 | Envíos nacionales (MRW, Zoom, Tealca) | Envío GRATIS desde $60 USD.
+
+## Métodos de Pago en Venezuela
+- **Precio Especial en Divisas:** Efectivo USD, Zelle (`pagos@votumstore.com`), Zinli (`votumstore@gmail.com`), Binance (`votumstore@gmail.com`), Mercantil Panamá y Bancolombia.
+- **Cashea (Tienda u Online por Link):** Disponible en boutique C.C. Mykonos y también online por link vía WhatsApp a Precio Regular (Tasa Euro BCV del día).
+- **Pago Móvil (Bs.):** Banesco / Mercantil • RIF V-24781422-8 • Tel: 0424-7808870. Disponible a Precio Regular (Tasa Euro BCV del día).
+- **Punto de Venta:** Disponible directamente en Boutique C.C. Mykonos.
+
+## Categorías del Catálogo
+- [Votum Sport](https://votum.pages.dev/#cat-votum-sport) — 56 productos ($5–$65 USD): Sets deportivos de alta compresión, enterizos fitness, vestidos tenis, shorts y tops para gym y spinning.
+- [Pijamas & Homewear](https://votum.pages.dev/#cat-pijamas-homewear) — 27 productos ($5–$30 USD): Pijamas ultrasuaves Piel de Durazno (short y pantalón), satín, algodón texturizado y packs de descanso.
+- [Accesorios & Belleza](https://votum.pages.dev/#cat-accesorios-belleza) — 19 productos ($1–$60 USD): Termos 900 ml, velas y antibacteriales Bath & Body, Victoria's Secret, viseras, guantes y accesorios.
+- [Línea Caballero](https://votum.pages.dev/#cat-linea-caballero) — 8 productos ($16–$35 USD): Franelas deportivas, shorts 2-en-1, pijamas de algodón y suéteres seleccionados para caballero.
+- [Bolsos & Carteras](https://votum.pages.dev/#cat-bolsos-carteras) — 7 productos ($14–$32 USD): Bolsos deportivos Puffer, Duffle, Tote, Trip Bag, Mini Puffer y monederos boutique.
+- [Calzado & Pantuflas](https://votum.pages.dev/#cat-calzado-adidas) — 5 productos ($20–$20 USD): Pantuflas peludas de temporada y pantuflas tipo zuecos con suela antideslizante.
+- [Blusas, Tops & Bodys](https://votum.pages.dev/#cat-blusas-tops-bodys) — 2 productos ($22–$22 USD): Franelas gráficas de algodón para dama y caballero (Colección Franelas Movie).
+- [Conjuntos & Sets](https://votum.pages.dev/#cat-conjuntos-sets) — 1 productos ($40–$40 USD): Conjuntos comfy y sets relajados de tendencia.
+
+## Catálogo Completo e Integración IA
+- [Catálogo Completo en Texto Estructurado (llms-full.txt)](https://votum.pages.dev/llms-full.txt): Lista íntegra de los 125 productos con SKU, precio USD, tallas y enlace directo de apartado por WhatsApp.
+- [Feed JSON Oficial del Catálogo](https://votum.pages.dev/data/catalog.json): Datos estructurados con categorías, tallas, guía de medidas y preguntas frecuentes.
+
+## Preguntas Frecuentes (FAQ)
+- **¿Cómo funciona la compra por WhatsApp y el apartado?** Agrega tus piezas favoritas a la bolsa y envía tu selección en un clic a nuestro WhatsApp oficial (+58 422-1755223). Confirmamos disponibilidad inmediata en boutique C.C. Mykonos y coordinamos tu pago, retiro gratis en tienda, delivery el mismo día en San Cristóbal o envío nacional.
+- **¿Aceptan Cashea y pagos en Bolívares o divisas?** Sí. Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia). Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día).
+- **¿Hacen delivery en San Cristóbal y envíos a toda Venezuela?** Retiro en C.C. Mykonos es gratis. Ofrecemos delivery el mismo día en San Cristóbal ($3 USD) y envíos nacionales por MRW, Zoom y Tealca ($5 USD estimado o cobro en destino). Envíos GRATIS a partir de $60 USD.
+- **¿Cómo elijo mi talla en ropa deportiva y pijamas?** En Votum Sport (alta compresión): elige la menor si prefieres mayor soporte moldeador, o la mayor para ajuste más relajado. En pijamas de satín recomendamos subir una talla si dudas entre dos; en algodón/Piel de Durazno pide tu talla habitual.
+- **¿Cuál es la política de cambios y cuidado de telas?** Aceptamos cambios de talla o modelo en tienda sin costo con prenda sin uso, sin lavar y etiqueta intacta (excepto accesorios/zarcillos por higiene). Lava ropa deportiva y pijamas en agua fría sin suavizante y seca a la sombra.

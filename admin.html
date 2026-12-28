@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Asesoras — Votum Store &amp; Sport</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/editorial.css" />
+
+  <style>
+    /* Mobile-First Boutique Admin Styles */
+    .admin-body { background: var(--bg-alabaster); min-height: 100svh; }
+
+    /* PIN Gate */
+    .pin-gate {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-cream);
+    }
+    .pin-card {
+      width: min(400px, 100%);
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .pin-logo { height: 34px; margin: 0 auto 20px; }
+    .pin-title { font-family: var(--font-display); font-size: 30px; font-weight: 400; margin-bottom: 6px; }
+    .pin-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 24px; }
+    .pin-input {
+      width: 100%;
+      height: 52px;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 0.45em;
+      border: 1px solid var(--ink-carbon);
+      background: var(--bg-alabaster);
+      margin-bottom: 14px;
+    }
+    .pin-error { color: var(--wine); font-size: 12px; min-height: 18px; margin-bottom: 12px; }
+    .pin-hint { font-size: 11.5px; color: var(--ink-muted); margin-top: 16px; }
+
+    /* Admin App Shell */
+    .admin-shell { display: none; padding-bottom: 72px; }
+    .admin-shell.is-unlocked { display: block; }
+
+    .admin-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .admin-topbar-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .admin-brand { display: flex; align-items: center; gap: 12px; }
+    .admin-brand img { height: 28px; }
+    .admin-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      background: var(--bg-linen);
+      color: var(--mocha);
+    }
+    .admin-top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 10px; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--hairline);
+      background: var(--white);
+    }
+    .stat-box {
+      padding: 16px 14px;
+      border-right: 1px solid var(--hairline);
+      text-align: center;
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-num { font-family: var(--font-display); font-size: 28px; line-height: 1; color: var(--ink-carbon); }
+    .stat-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-muted); margin-top: 4px; display: block; }
+
+    /* Tabs */
+    .admin-tabs {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg-cream);
+    }
+    .admin-tabs::-webkit-scrollbar { display: none; }
+    .admin-tab {
+      flex: 1 0 auto;
+      padding: 15px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .admin-tab.is-active {
+      color: var(--ink-carbon);
+      border-bottom-color: var(--ink-carbon);
+      background: var(--bg-alabaster);
+    }
+
+    .admin-panel { display: none; padding-top: 24px; }
+    .admin-panel.is-active { display: block; }
+
+    /* Inventory Filter & Cards */
+    .inv-filters {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      background: var(--white);
+      border: 1px solid var(--hairline-strong);
+      font-size: 13.5px;
+      color: var(--ink-carbon);
+    }
+    .field-textarea { padding: 10px 12px; min-height: 86px; resize: vertical; }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--ink-carbon);
+    }
+
+    .inv-list { display: flex; flex-direction: column; gap: 10px; }
+    .inv-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      background: var(--white);
+      border: 1px solid var(--hairline);
+    }
+    .inv-row.is-soldout { background: #F5F2EE; opacity: 0.85; }
+    .inv-thumb {
+      width: 64px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: var(--bg-linen);
+    }
+    .inv-meta-top { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
+    .inv-name { font-size: 14px; font-weight: 500; margin: 2px 0 6px; }
+    .inv-inline-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .inline-price-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-alabaster);
+      padding: 0 8px;
+      height: 34px;
+    }
+    .inline-price-input {
+      width: 64px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      padding-left: 4px;
+    }
+    .inline-price-input:focus { outline: none; }
+    .inv-sizes-text { font-size: 11.5px; color: var(--ink-muted); }
+
+    .inv-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .avail-toggle {
+      min-width: 118px;
+      height: 38px;
+      padding: 0 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--success);
+      background: #EAF3EE;
+      color: var(--success);
+      transition: all 0.2s ease;
+    }
+    .avail-toggle.is-off {
+      border-color: var(--wine);
+      background: #FBECEF;
+      color: var(--wine);
+    }
+    .inv-mini-btns { display: flex; gap: 6px; }
+    .mini-btn {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-alabaster);
+    }
+    .mini-btn:hover { border-color: var(--ink-carbon); }
+    .mini-btn-danger { color: var(--wine); }
+
+    /* Form Cards */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      padding: clamp(20px, 3vw, 32px);
+      max-width: 760px;
+      margin-inline: auto;
+      margin-bottom: 20px;
+    }
+    .form-card h2 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+    .form-card-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-field label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha);
+    }
+
+    .photo-picker {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 14px;
+      background: var(--bg-cream);
+      border: 1px dashed var(--sand);
+      margin-bottom: 18px;
+    }
+    .photo-preview {
+      width: 112px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: var(--bg-linen);
+      border: 1px solid var(--hairline);
+    }
+    .size-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-pill-check {
+      min-width: 48px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .size-pill-check.is-selected {
+      background: var(--ink-carbon);
+      color: var(--bg-alabaster);
+      border-color: var(--ink-carbon);
+    }
+
+    .status-banner {
+      padding: 12px 16px;
+      font-size: 12.5px;
+      background: var(--bg-cream);
+      border-left: 3px solid var(--mocha);
+      margin-bottom: 18px;
+    }
+    .status-banner.is-ok { border-left-color: var(--success); background: #EFF7F2; }
+    .status-banner.is-err { border-left-color: var(--wine); background: #FBECEF; }
+
+    .steps-list {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    /* Edit Modal */
+    .edit-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(29, 27, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .edit-modal.is-open { display: flex; }
+    .edit-modal-box {
+      width: min(560px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      padding: 24px;
+    }
+
+    /* Daily BCV & Differential Control Card */
+    .fx-card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      padding: 18px 20px;
+      margin: 18px 0 6px;
+    }
+    .fx-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .fx-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .fx-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .fx-bcv-row {
+      display: flex;
+      gap: 8px;
+    }
+    .fx-bcv-row .field-input { flex: 1 1 auto; }
+    .fx-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-cream);
+      border: 1px solid var(--hairline);
+      margin-bottom: 12px;
+    }
+    .fx-toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .fx-toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ink-carbon);
+      cursor: pointer;
+    }
+    .fx-preview {
+      font-size: 12px;
+      color: var(--mocha);
+      margin-bottom: 12px;
+    }
+    .fx-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-box:nth-child(2) { border-right: none; }
+      .stat-box:nth-child(1), .stat-box:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+      .inv-filters, .form-grid, .fx-grid { grid-template-columns: 1fr; }
+      .fx-bcv-row { flex-direction: column; }
+      .inv-row { grid-template-columns: 56px 1fr; }
+      .inv-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--hairline); }
+      .photo-picker { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .admin-badge { display: none; }
+      .admin-topbar-inner { gap: 8px; height: 58px; }
+      .admin-brand img { height: 24px; }
+      .admin-top-actions { gap: 6px; flex-shrink: 0; }
+      .btn-sm { padding: 0 10px; min-height: 34px; font-size: 9.5px; letter-spacing: 0.1em; }
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- PIN Gate -->
+  <section class="pin-gate" id="pinGate">
+    <div class="pin-card">
+      <img src="assets/brand/logo-dark.webp" alt="Votum Store" class="pin-logo" />
+      <h1 class="pin-title">Panel de Asesoras</h1>
+      <p class="pin-sub">Acceso exclusivo para el equipo Votum Store &amp; Sport. Ingresa tu PIN para gestionar prendas, precios y disponibilidad.</p>
+      <form id="pinForm">
+        <label for="pinInput" class="sr-only">PIN de acceso</label>
+        <input type="password" inputmode="numeric" id="pinInput" class="pin-input" maxlength="8" placeholder="••••" autocomplete="off" required />
+        <div class="pin-error" id="pinError"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar al Panel</button>
+      </form>
+      <p class="pin-hint">Uso exclusivo del equipo autorizado &middot; <a href="index.html" style="text-decoration:underline;">Volver a la tienda</a></p>
+    </div>
+  </section>
+
+  <!-- Unlocked Admin Shell -->
+  <div class="admin-shell" id="adminShell">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="admin-brand">
+          <img src="assets/brand/logo-dark.webp" alt="Votum" />
+          <span class="admin-badge">Panel Asesoras</span>
+        </div>
+        <div class="admin-top-actions">
+          <a href="index.html" class="btn btn-outline btn-sm">Ver Tienda &rarr;</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="lockBtn">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Inventory Stats -->
+    <section class="stats-grid tnum">
+      <div class="stat-box">
+        <div class="stat-num" id="statTotal">0</div>
+        <span class="stat-label">Total prendas</span>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAvail" style="color:var(--success);">0</div>
+        <span class="stat-label">Disponibles</span>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSoldout" style="color:var(--wine);">0</div>
+        <span class="stat-label">Agotadas</span>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAvg">$0</div>
+        <span class="stat-label">Precio promedio</span>
+      </div>
+    </section>
+
+    <!-- Mobile-First Navigation Tabs -->
+    <nav class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab is-active" data-tab="inventory">Inventario</button>
+      <button type="button" class="admin-tab" data-tab="add">+ Agregar Prenda</button>
+      <button type="button" class="admin-tab" data-tab="sheets">Google Sheets</button>
+      <button type="button" class="admin-tab" data-tab="publish">Publicar &amp; Ajustes</button>
+    </nav>
+
+    <main class="container">
+      <!-- Daily Euro BCV Rate & Pricing Configuration Card (PIN-Protected Only) -->
+      <section class="fx-card" aria-labelledby="fxHeading">
+        <div class="fx-header">
+          <div>
+            <span class="eyebrow">Control Privado · Equipo Votum</span>
+            <h2 class="fx-title" id="fxHeading">Configuración de Precios y Tasa Euro BCV</h2>
+          </div>
+          <span class="admin-badge" id="fxStatusPill">Opción 3 Activa</span>
+        </div>
+
+        <div class="fx-grid">
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="euroBcvInput">Tasa Euro BCV (Bs / €)</label>
+            <div class="fx-bcv-row">
+              <input type="number" id="euroBcvInput" class="field-input tnum" step="0.01" min="0" value="1012.83" />
+              <button type="button" class="btn btn-outline btn-sm" id="fetchBcvBtn">Traer Tasa Euro BCV Automática</button>
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="pmFactorInput">% Factor Pago Móvil</label>
+            <input type="number" id="pmFactorInput" class="field-input tnum" step="0.1" min="0" max="100" value="10.0" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="casheaBaseInput">% Factor Base Cashea</label>
+            <input type="number" id="casheaBaseInput" class="field-input tnum" step="0.0001" min="0" max="100" value="14.9425" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="ivaPctInput">% IVA</label>
+            <input type="number" id="ivaPctInput" class="field-input tnum" step="0.5" min="0" max="50" value="16.0" />
+          </div>
+        </div>
+
+        <div class="fx-preview tnum" id="fxPreview">
+          Ejemplo prenda $30 &rarr; Divisas: $30,00 | Pago Móvil: Bs. 33.423,39 | Cashea: Ref. 40,00
+        </div>
+
+        <div class="fx-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="savePricingBtn">Guardar Configuración</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="downloadPricingBtn">Descargar pricing_config.json</button>
+        </div>
+      </section>
+      <!-- TAB 1: INVENTORY MANAGER -->
+      <section class="admin-panel is-active" id="tab-inventory">
+        <div class="status-banner" id="syncNotice">
+          Los cambios se guardan al instante en este navegador y se ven de inmediato al abrir <strong>Ver Tienda</strong>. Cuando termines tu jornada, descarga <code>catalog.json</code> en <strong>Publicar</strong>.
+        </div>
+
+        <div class="inv-filters">
+          <input type="search" id="adminSearch" class="field-input" placeholder="Buscar por nombre o SKU..." />
+          <select id="adminCatFilter" class="field-select">
+            <option value="all">Todas las categorías</option>
+          </select>
+          <select id="adminStatusFilter" class="field-select">
+            <option value="all">Todos los estados</option>
+            <option value="available">Solo Disponibles</option>
+            <option value="soldout">Solo Agotadas</option>
+          </select>
+        </div>
+
+        <div class="inv-list" id="adminInventoryList"></div>
+        <div style="text-align:center;margin-top:20px;">
+          <button type="button" class="btn btn-outline" id="adminLoadMore" hidden>Mostrar más prendas</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: + ADD NEW GARMENT -->
+      <section class="admin-panel" id="tab-add">
+        <form class="form-card" id="addProductForm">
+          <span class="eyebrow">Nueva entrada sin código</span>
+          <h2>Agregar Nueva Prenda</h2>
+          <p class="form-card-sub">Toma la foto desde tu celular o selecciónala de galería. La imagen se optimiza automáticamente.</p>
+
+          <div class="photo-picker">
+            <img src="assets/brand/hero-8.webp" alt="Vista previa de prenda" class="photo-preview" id="addPhotoPreview" />
+            <div>
+              <div class="form-field" style="margin-bottom:10px;">
+                <label for="addPhotoFile">Foto desde cámara o galería</label>
+                <input type="file" id="addPhotoFile" accept="image/*" class="field-input" style="padding-top:9px;" />
+              </div>
+              <div class="form-field" style="margin-bottom:0;">
+                <label for="addPhotoUrl">O pegar URL / ruta de imagen</label>
+                <input type="text" id="addPhotoUrl" class="field-input" placeholder="assets/products/mi-prenda.webp o https://..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="addName">Nombre de la prenda *</label>
+              <input type="text" id="addName" class="field-input" placeholder="Ej: Set Lino Crema Mykonos" required />
+            </div>
+            <div class="form-field">
+              <label for="addCategory">Categoría *</label>
+              <select id="addCategory" class="field-select" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="addPrice">Precio USD *</label>
+              <input type="number" id="addPrice" class="field-input" step="0.5" min="1" placeholder="32.00" required />
+            </div>
+            <div class="form-field">
+              <label for="addComparePrice">Precio anterior USD (opcional)</label>
+              <input type="number" id="addComparePrice" class="field-input" step="0.5" min="0" placeholder="Ej: 40.00" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Tallas disponibles</label>
+            <div class="size-picker" id="addSizePicker">
+              <button type="button" class="size-pill-check" data-sz="XS">XS</button>
+              <button type="button" class="size-pill-check is-selected" data-sz="S">S</button>
+              <button type="button" class="size-pill-check is-selected" data-sz="M">M</button>
+              <button type="button" class="size-pill-check is-selected" data-sz="L">L</button>
+              <button type="button" class="size-pill-check" data-sz="XL">XL</button>
+              <button type="button" class="size-pill-check" data-sz="Única">Única</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="addDesc">Descripción corta (opcional)</label>
+            <textarea id="addDesc" class="field-textarea" placeholder="Tela, caída, colores o recomendación de talla..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Guardar Prenda en Catálogo</button>
+        </form>
+      </section>
+
+      <!-- TAB 3: GOOGLE SHEETS LIVE SYNC -->
+      <section class="admin-panel" id="tab-sheets">
+        <div class="form-card">
+          <span class="eyebrow">Edición desde el celular en tiempo real</span>
+          <h2>Sincronización con Google Sheets</h2>
+          <p class="form-card-sub">Si prefieres cambiar precios o marcar <strong>Agotado</strong> desde la app de Google Sheets en tu teléfono, conecta tu hoja aquí y la tienda se actualizará en vivo.</p>
+
+          <ol class="steps-list">
+            <li>Descarga abajo tu plantilla CSV con los <strong>212 productos reales</strong> e impórtala en Google Sheets.</li>
+            <li>En Google Sheets toca <strong>Archivo &rarr; Compartir &rarr; Publicar en la web</strong>, elige formato <strong>Valores separados por comas (.csv)</strong> y copia el enlace.</li>
+            <li>Pega el enlace CSV aquí abajo y pulsa <strong>Conectar y Probar</strong>.</li>
+          </ol>
+
+          <div class="form-field">
+            <label for="sheetsUrlInput">Enlace CSV publicado de Google Sheets</label>
+            <input type="url" id="sheetsUrlInput" class="field-input" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" />
+          </div>
+
+          <div id="sheetsStatus" class="status-banner" hidden></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-primary" id="saveSheetsBtn">Conectar y Probar Google Sheets</button>
+            <button type="button" class="btn btn-outline" id="downloadCsvTemplateBtn">Descargar Plantilla CSV (212 productos)</button>
+            <button type="button" class="btn btn-ghost" id="clearSheetsBtn">Desconectar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PUBLISH & SETTINGS -->
+      <section class="admin-panel" id="tab-publish">
+        <div class="form-card">
+          <span class="eyebrow">Publicación Permanente · $0/mes</span>
+          <h2>Exportar y Publicar en Cloudflare Pages</h2>
+          <p class="form-card-sub">Descarga el archivo oficial actualizado para subirlo a GitHub o Cloudflare Pages (100% gratis, sin mensualidades).</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">
+            <button type="button" class="btn btn-primary" id="downloadJsonBtn">Descargar catalog.json actualizado</button>
+            <button type="button" class="btn btn-outline" id="resetCatalogBtn">Restaurar catálogo original</button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--hairline);margin:24px 0;" />
+
+          <span class="eyebrow">Opcional · 1-Clic directo a GitHub &rarr; Cloudflare</span>
+          <h3 style="font-family:var(--font-display);font-size:24px;font-weight:400;margin:6px 0 10px;">Publicar Directo a GitHub</h3>
+          <p class="form-card-sub">Si conectaste tu repositorio a Cloudflare Pages, puedes actualizar <code>data/catalog.json</code> en 1 clic sin salir del panel.</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="ghRepo">Repositorio (usuario/repo)</label>
+              <input type="text" id="ghRepo" class="field-input" placeholder="votumstore/web-votum" />
+            </div>
+            <div class="form-field">
+              <label for="ghPath">Ruta en repo</label>
+              <input type="text" id="ghPath" class="field-input" value="data/catalog.json" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="ghToken">GitHub Personal Access Token (solo contenido)</label>
+            <input type="password" id="ghToken" class="field-input" placeholder="ghp_..." autocomplete="off" />
+          </div>
+          <div id="ghPublishStatus" class="status-banner" hidden></div>
+          <button type="button" class="btn btn-outline" id="ghPublishBtn">Publicar catalog.json en GitHub (1-Clic)</button>
+        </div>
+
+        <div class="form-card">
+          <span class="eyebrow">Seguridad del Equipo</span>
+          <h2>Cambiar PIN de Acceso</h2>
+          <p class="form-card-sub">Actualiza el PIN de 4 a 8 dígitos usado para proteger este panel.</p>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="newPinInput">Nuevo PIN (4–8 dígitos)</label>
+              <input type="password" inputmode="numeric" id="newPinInput" class="field-input" maxlength="8" placeholder="Ej: 4820" />
+            </div>
+            <div class="form-field" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="savePinBtn">Guardar Nuevo PIN</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quick Edit Modal -->
+  <div class="edit-modal" id="editModal" role="dialog" aria-modal="true">
+    <div class="edit-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-family:var(--font-display);font-size:28px;font-weight:400;">Editar Prenda</h2>
+        <button type="button" class="icon-close" id="closeEditModal">&times;</button>
+      </div>
+      <form id="editProductForm">
+        <input type="hidden" id="editId" />
+        <div class="form-field">
+          <label for="editName">Nombre</label>
+          <input type="text" id="editName" class="field-input" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="editPrice">Precio USD</label>
+            <input type="number" id="editPrice" class="field-input" step="0.5" min="0.5" required />
+          </div>
+          <div class="form-field">
+            <label for="editCategory">Categoría</label>
+            <select id="editCategory" class="field-select"></select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Tallas disponibles</label>
+          <div class="size-picker" id="editSizePicker">
+            <button type="button" class="size-pill-check" data-sz="XS">XS</button>
+            <button type="button" class="size-pill-check" data-sz="S">S</button>
+            <button type="button" class="size-pill-check" data-sz="M">M</button>
+            <button type="button" class="size-pill-check" data-sz="L">L</button>
+            <button type="button" class="size-pill-check" data-sz="XL">XL</button>
+            <button type="button" class="size-pill-check" data-sz="Única">Única</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="editPhotoFile">Cambiar foto (opcional)</label>
+          <input type="file" id="editPhotoFile" accept="image/*" class="field-input" style="padding-top:9px;" />
+        </div>
+        <div class="form-field">
+          <label for="editDesc">Descripción</label>
+          <textarea id="editDesc" class="field-textarea"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" id="cancelEditBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

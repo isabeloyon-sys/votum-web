@@ -1,0 +1,1191 @@
+/* ==========================================================================
+   VOTUM STORE & SPORT — Storefront Application (Zero-Dependency ES6)
+   Handles 212-SKU catalog, Google Sheets live sync, local admin overrides,
+   filters, quick-size add, Ticket-Promedio cross-sell & WhatsApp checkout.
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const STORAGE_CART = 'votum_bag_v1';
+  const STORAGE_OVERRIDE = 'votum_catalog_override_v1';
+  const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
+  const STORAGE_PRICING = 'votum_pricing_config_v3';
+  const PAGE_SIZE = 24;
+
+  const DEFAULT_PRICING = {
+    euro_bcv_rate: 1012.83,
+    pago_movil_factor_pct: 10.0,
+    cashea_base_factor_pct: 14.9425,
+    iva_pct: 16.0,
+    divisas_methods: ['Efectivo USD', 'Zelle', 'Zinli', 'Binance', 'Mercantil Panamá', 'Bancolombia']
+  };
+
+  const state = {
+    catalog: null,
+    brand: null,
+    categories: [],
+    products: [],
+    filtered: [],
+    pricing: { ...DEFAULT_PRICING },
+    activeCategory: 'all',
+    activeSize: 'ALL',
+    searchQuery: '',
+    sortBy: 'featured',
+    visibleCount: PAGE_SIZE,
+    cart: [],
+    delivery: 'pickup',
+    paymentMode: 'divisas',
+    modalProduct: null,
+    modalSize: null,
+    toastTimer: null
+  };
+
+  /* -------------------- Utilities -------------------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const esc = (str) => String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const norm = (str) => String(str ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+  const round2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
+
+  const fmtUSD = (n) => `$${round2(n).toFixed(2)}`;
+
+  const fmtVENum = (n) => {
+    const fixed = round2(n).toFixed(2);
+    const [intPart, decPart] = fixed.split('.');
+    return `${intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${decPart}`;
+  };
+
+  const fmtBs = (n) => `Bs. ${fmtVENum(n)}`;
+
+  const fmtRef = (n) => `Ref. ${fmtVENum(n)}`;
+
+  const calcOption3Pricing = (divisasTotalUsd) => {
+    const base = Number(divisasTotalUsd || 0);
+    const euroRate = Number(state.pricing?.euro_bcv_rate || DEFAULT_PRICING.euro_bcv_rate);
+    const pmPct = Number(state.pricing?.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
+    const casheaBasePct = Number(state.pricing?.cashea_base_factor_pct ?? DEFAULT_PRICING.cashea_base_factor_pct);
+    const ivaPct = Number(state.pricing?.iva_pct ?? DEFAULT_PRICING.iva_pct);
+
+    const pmRef = round2(base * (1 + pmPct / 100));
+    const pmBs = round2(pmRef * euroRate);
+
+    const casheaRef = round2(base * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
+    const casheaBs = round2(casheaRef * euroRate);
+
+    return {
+      euroRate,
+      pmRef,
+      pmBs,
+      casheaRef,
+      casheaBs
+    };
+  };
+
+  /* Curated Zara/Massimo Dutti editorial showcase priority for "Destacadas" */
+  const EDITORIAL_PRIORITY = [
+    'set-peplum-lino',
+    'set-mei',
+    'set-indy',
+    'vestido-blazer',
+    'bandolera-mimbre',
+    'set-lauren',
+    'enterizo-rhea',
+    'set-fiore',
+    'piel-de-durazno-l',
+    'piel-de-durazno-talla-l-y-xl',
+    'vestido-tuli',
+    'set-nerina',
+    'set-lino',
+    'vestido-de-lino',
+    'set-cozy',
+    'set-drapeado',
+    'baguette-multiusos',
+    'set-viajero',
+    'vestido-siena',
+    'set-denim'
+  ];
+  const EDITORIAL_DEMOTED = new Set([
+    'franelas-dama-y-caballero',
+    'franelas-dama-y-caballeros',
+    'pijama-caballero',
+    'porta-lentes',
+    'sueter-caballero'
+  ]);
+
+  const formatDisplayTitle = (raw) => {
+    let s = String(raw || '').replace(/🇺🇸/g, '').replace(/\s+/g, ' ').trim();
+    s = s.replace(/\bY Caballeros\b/gi, 'y Caballero');
+    s = s.replace(/\b900Ml\b/gi, '900 ml');
+    s = s.replace(/\bXl\b/g, 'XL').replace(/\bXs\b/g, 'XS');
+    s = s.replace(/,\s*y\b/gi, ' y').replace(/\s+Y\s+/g, ' y ').replace(/\s+De\s+/g, ' de ');
+    return s;
+  };
+
+  const getEditorialRank = (p) => {
+    const slug = String(p.slug || '').toLowerCase();
+    const prioIdx = EDITORIAL_PRIORITY.indexOf(slug);
+    if (prioIdx !== -1) return prioIdx;
+    if (EDITORIAL_DEMOTED.has(slug) || p.category_slug === 'linea-caballero') return 9000 + (p.id || 0);
+    if (['conjuntos-sets', 'vestidos-enterizos', 'votum-sport', 'pijamas-homewear', 'bolsos-carteras'].includes(p.category_slug)) {
+      return 100 + (p.id || 0);
+    }
+    return 500 + (p.id || 0);
+  };
+
+  const showToast = (msg) => {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-visible');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2400);
+  };
+
+  const isAvailable = (p) => {
+    if (typeof p.available === 'boolean') return p.available;
+    return Number(p.total_stock ?? 1) > 0;
+  };
+
+  /* Clean category-specific editorial description (replaces repetitive boilerplate) */
+  const getEditorialDescription = (p) => {
+    const raw = (p.description || '').trim();
+    const isBoilerplate = raw.startsWith('Pieza exclusiva de ') || raw.length < 18;
+    if (!isBoilerplate) return raw;
+
+    const byCat = {
+      'votum-sport': 'Tela deportiva de alta elasticidad y compresión moldeadora (squat-proof). Si dudas entre dos tallas, elige la menor para mayor soporte o la mayor para un ajuste más relajado. Lavar en agua fría sin suavizante.',
+      'pijamas-homewear': 'Diseño de calce relajado y tacto ultra suave ideal para el clima venezolano. En satín sugerimos subir una talla si dudas entre dos; en algodón y Piel de Durazno pide tu talla habitual.',
+      'conjuntos-sets': 'Conjunto atemporal seleccionado en nuestra boutique de C.C. Mykonos. Silueta versátil ideal para el día a día, viajes o eventos casuales.',
+      'jeans-pantalones': 'Corte moderno de caída impecable seleccionado en Votum Store. Si dudas con tu talla de cadera o tiro, medimos la prenda exacta en centímetros por WhatsApp.',
+      'vestidos-enterizos': 'Silueta femenina fluida seleccionada en nuestra curaduría de moda atemporal. Disponible para retiro inmediato en C.C. Mykonos o envío nacional.',
+      'bolsos-carteras': 'Accesorio de tendencia seleccionado para elevar cualquier outfit diario o de viaje. Disponible con pago en cuotas Cashea o Pago Móvil a tasa BCV.',
+      'accesorios-belleza': 'Complemento curado de Votum Store — ideal para completar tu look o armar un detalle de regalo inmediato.',
+      'calzado-adidas': 'Calzado seleccionado con disponibilidad verificada en nuestra boutique de San Cristóbal. Consulta tu talla exacta por WhatsApp antes de apartar.'
+    };
+    return byCat[p.category_slug] || 'Pieza curada de nuestra colección en C.C. Mykonos, San Cristóbal. Consulta medidas exactas con nuestras asesoras por WhatsApp antes de apartar.';
+  };
+
+  /* -------------------- CSV Parser for Google Sheets Live Sync -------------------- */
+  const parseCSV = (text) => {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      const next = text[i + 1];
+      if (inQuotes) {
+        if (c === '"' && next === '"') {
+          field += '"';
+          i++;
+        } else if (c === '"') {
+          inQuotes = false;
+        } else {
+          field += c;
+        }
+      } else if (c === '"') {
+        inQuotes = true;
+      } else if (c === ',') {
+        row.push(field.trim());
+        field = '';
+      } else if (c === '\n' || c === '\r') {
+        if (c === '\r' && next === '\n') i++;
+        row.push(field.trim());
+        if (row.some((v) => v !== '')) rows.push(row);
+        row = [];
+        field = '';
+      } else {
+        field += c;
+      }
+    }
+    if (field !== '' || row.length > 0) {
+      row.push(field.trim());
+      if (row.some((v) => v !== '')) rows.push(row);
+    }
+    return rows;
+  };
+
+  const applySheetsCSV = async (baseProducts, categories) => {
+    const sheetsUrl = localStorage.getItem(STORAGE_SHEETS_URL) || window.VOTUM_SHEETS_CSV_URL || '';
+    if (!sheetsUrl) return baseProducts;
+
+    try {
+      const res = await fetch(sheetsUrl, { cache: 'no-store' });
+      if (!res.ok) return baseProducts;
+      const text = await res.text();
+      const rows = parseCSV(text);
+      if (rows.length < 2) return baseProducts;
+
+      const headers = rows[0].map((h) => norm(h));
+      const idx = (names) => {
+        for (const n of names) {
+          const i = headers.indexOf(norm(n));
+          if (i !== -1) return i;
+        }
+        return -1;
+      };
+
+      const iSku = idx(['sku', 'codigo', 'id']);
+      const iName = idx(['nombre', 'name', 'prenda', 'producto']);
+      const iPrice = idx(['precio', 'price', 'price_usd', 'precio_usd']);
+      const iCat = idx(['categoria', 'category', 'category_slug']);
+      const iSizes = idx(['tallas', 'sizes', 'talla']);
+      const iAvail = idx(['disponible', 'available', 'estado', 'stock']);
+      const iImg = idx(['imagen', 'image', 'foto', 'url_imagen']);
+      const iDesc = idx(['descripcion', 'description']);
+
+      const bySku = new Map(baseProducts.map((p) => [String(p.sku || p.id).toUpperCase(), { ...p }]));
+      const catBySlug = new Map(categories.map((c) => [c.slug, c]));
+      const catByName = new Map(categories.map((c) => [norm(c.name), c]));
+
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const sku = (iSku >= 0 ? cols[iSku] : '').toUpperCase();
+        const name = iName >= 0 ? cols[iName] : '';
+        if (!sku && !name) continue;
+
+        const existing = sku ? bySku.get(sku) : null;
+        const priceVal = iPrice >= 0 ? parseFloat(String(cols[iPrice]).replace(/[^0-9.]/g, '')) : NaN;
+        const rawAvail = iAvail >= 0 ? norm(cols[iAvail]) : '';
+        const availBool = rawAvail === ''
+          ? (existing ? isAvailable(existing) : true)
+          : !['no', 'false', '0', 'agotado', 'inactivo'].includes(rawAvail);
+
+        const sizesArr = iSizes >= 0 && cols[iSizes]
+          ? cols[iSizes].split(/[,|/;]+/).map((s) => s.trim()).filter(Boolean)
+          : (existing ? existing.sizes : ['Única']);
+
+        const rawCat = iCat >= 0 ? cols[iCat] : '';
+        const matchedCat = catBySlug.get(norm(rawCat)) || catByName.get(norm(rawCat));
+
+        if (existing) {
+          if (name) existing.name = name;
+          if (!Number.isNaN(priceVal)) existing.price_usd = priceVal;
+          if (sizesArr.length) existing.sizes = sizesArr;
+          if (matchedCat) {
+            existing.category_slug = matchedCat.slug;
+            existing.category_name = matchedCat.name;
+            existing.brand_line = matchedCat.brand_line === 'sport' ? 'sport' : 'store';
+          }
+          if (iImg >= 0 && cols[iImg]) existing.image = cols[iImg];
+          if (iDesc >= 0 && cols[iDesc]) existing.description = cols[iDesc];
+          existing.available = availBool;
+          existing.total_stock = availBool ? Math.max(1, existing.total_stock || 5) : 0;
+          bySku.set(sku, existing);
+        } else if (name && !Number.isNaN(priceVal)) {
+          const newId = 1000 + r;
+          const catObj = matchedCat || categories[0];
+          const newSku = sku || `VTM-SH-${newId}`;
+          bySku.set(newSku, {
+            id: newId,
+            sku: newSku,
+            name,
+            slug: norm(name).replace(/[^a-z0-9]+/g, '-'),
+            category_id: catObj ? catObj.id : 4,
+            category_name: catObj ? catObj.name : 'Moda Femenina',
+            category_slug: catObj ? catObj.slug : 'blusas-tops-bodys',
+            brand_line: catObj && catObj.brand_line === 'sport' ? 'sport' : 'store',
+            price_usd: priceVal,
+            compare_price_usd: null,
+            currency: 'USD',
+            badge: null,
+            is_featured: false,
+            description: iDesc >= 0 ? cols[iDesc] : '',
+            image: (iImg >= 0 && cols[iImg]) ? cols[iImg] : 'assets/brand/hero-8.webp',
+            sizes: sizesArr.length ? sizesArr : ['Única'],
+            colors: [{ name: 'Único', hex: '#6A493A' }],
+            total_stock: availBool ? 10 : 0,
+            available: availBool
+          });
+        }
+      }
+      return Array.from(bySku.values());
+    } catch (err) {
+      console.warn('Google Sheets live sync fallback to local catalog:', err);
+      return baseProducts;
+    }
+  };
+
+  /* -------------------- Cart Persistence -------------------- */
+  const loadCart = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_CART) || '[]');
+      if (Array.isArray(saved)) state.cart = saved;
+    } catch {
+      state.cart = [];
+    }
+  };
+
+  const saveCart = () => {
+    try {
+      localStorage.setItem(STORAGE_CART, JSON.stringify(state.cart));
+    } catch { /* ignore quota */ }
+  };
+
+  const addToCart = (product, size) => {
+    if (!product || !isAvailable(product)) {
+      showToast('Esta prenda está agotada actualmente');
+      return;
+    }
+    const chosenSize = size || (product.sizes && product.sizes[0]) || 'Única';
+    const key = `${product.id}__${chosenSize}`;
+    const existing = state.cart.find((item) => item.key === key);
+
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.cart.push({
+        key,
+        id: product.id,
+        sku: product.sku || `VTM-${product.id}`,
+        name: product.name,
+        category_slug: product.category_slug,
+        category_name: product.category_name,
+        price_usd: Number(product.price_usd || 0),
+        size: chosenSize,
+        image: product.image,
+        qty: 1
+      });
+    }
+
+    saveCart();
+    renderBag();
+    showToast(`Agregado: ${product.name} (${chosenSize})`);
+  };
+
+  const updateCartQty = (key, delta) => {
+    const idx = state.cart.findIndex((i) => i.key === key);
+    if (idx === -1) return;
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+    saveCart();
+    renderBag();
+  };
+
+  const removeFromCart = (key) => {
+    state.cart = state.cart.filter((i) => i.key !== key);
+    saveCart();
+    renderBag();
+  };
+
+  /* -------------------- Filtering & Sorting -------------------- */
+  const applyFilters = (resetPage = true) => {
+    if (resetPage) state.visibleCount = PAGE_SIZE;
+
+    const q = norm(state.searchQuery);
+    let list = state.products.filter((p) => {
+      if (state.activeCategory !== 'all' && p.category_slug !== state.activeCategory) {
+        return false;
+      }
+      if (state.activeSize !== 'ALL') {
+        const sizes = (p.sizes || []).map((s) => s.toUpperCase());
+        if (!sizes.includes(state.activeSize.toUpperCase())) return false;
+      }
+      if (q) {
+        const hay = norm(`${p.name} ${p.category_name} ${p.sku} ${p.description || ''}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    switch (state.sortBy) {
+      case 'price-asc':
+        list.sort((a, b) => (a.price_usd || 0) - (b.price_usd || 0));
+        break;
+      case 'price-desc':
+        list.sort((a, b) => (b.price_usd || 0) - (a.price_usd || 0));
+        break;
+      case 'name-asc':
+        list.sort((a, b) => String(a.name).localeCompare(String(b.name), 'es'));
+        break;
+      default:
+        list.sort((a, b) => {
+          const avDiff = Number(isAvailable(b)) - Number(isAvailable(a));
+          if (avDiff !== 0) return avDiff;
+          return getEditorialRank(a) - getEditorialRank(b);
+        });
+    }
+
+    state.filtered = list;
+    renderCatalog();
+    syncNavActiveState();
+  };
+
+  /* -------------------- Rendering: Category Tabs -------------------- */
+  const renderCategories = () => {
+    const wrap = $('#categoryTabs');
+    if (!wrap) return;
+
+    const counts = new Map();
+    for (const p of state.products) {
+      counts.set(p.category_slug, (counts.get(p.category_slug) || 0) + 1);
+    }
+
+    const tabs = [
+      { slug: 'all', name: 'Todas', count: state.products.length },
+      ...state.categories
+        .filter((c) => (counts.get(c.slug) || 0) > 0)
+        .map((c) => ({ slug: c.slug, name: c.name, count: counts.get(c.slug) || 0 }))
+    ];
+
+    wrap.innerHTML = tabs.map((t) => `
+      <button type="button" role="tab" aria-selected="${state.activeCategory === t.slug}"
+        class="cat-pill ${state.activeCategory === t.slug ? 'is-active' : ''}"
+        data-cat="${esc(t.slug)}">
+        ${esc(t.name)}<span class="cat-pill-count tnum">${t.count}</span>
+      </button>
+    `).join('');
+  };
+
+  const syncNavActiveState = () => {
+    $$('.nav-link[data-nav-filter]').forEach((el) => {
+      const target = el.dataset.navFilter;
+      el.classList.toggle('is-active', target === state.activeCategory || (target === 'all' && state.activeCategory === 'all'));
+    });
+    $$('#categoryTabs .cat-pill').forEach((el) => {
+      const active = el.dataset.cat === state.activeCategory;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-selected', String(active));
+    });
+  };
+
+  /* -------------------- Rendering: Product Grid -------------------- */
+  const buildProductCard = (p) => {
+    const avail = isAvailable(p);
+    const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
+
+    let badgeHtml = '';
+    if (!avail) {
+      badgeHtml = `<span class="product-badge badge-soldout">Agotado</span>`;
+    } else if (p.badge && norm(p.badge).includes('off')) {
+      badgeHtml = `<span class="product-badge badge-sale">${esc(p.badge)}</span>`;
+    } else if (p.category_slug === 'votum-sport') {
+      badgeHtml = `<span class="product-badge badge-sport">Votum Sport</span>`;
+    }
+
+    const compareHtml = p.compare_price_usd && p.compare_price_usd > p.price_usd
+      ? `<span class="product-compare">${fmtUSD(p.compare_price_usd)}</span>`
+      : '';
+
+    const quickSizesHtml = avail ? `
+      <button type="button" class="mobile-quick-trigger" data-mobile-quick="${p.id}" aria-label="Elegir talla rápida">+</button>
+      <div class="quick-add-bar" aria-label="Agregar talla rápida">
+        <span class="quick-add-label">Agregar talla</span>
+        <div class="quick-sizes">
+          ${sizes.map((sz) => `
+            <button type="button" class="quick-size-btn" data-quick-add="${p.id}" data-size="${esc(sz)}">${esc(sz)}</button>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    return `
+      <article class="product-card ${avail ? '' : 'is-soldout'}" data-product-id="${p.id}">
+        <div class="product-media" data-open-modal="${p.id}">
+          ${badgeHtml}
+          <img src="${esc(p.image)}" alt="${esc(formatDisplayTitle(p.name))} — ${esc(p.category_name)}" class="product-img" loading="lazy" decoding="async" />
+          ${quickSizesHtml}
+        </div>
+        <div class="product-info">
+          <span class="product-cat">${esc(p.category_name)}</span>
+          <h3 class="product-name" data-open-modal="${p.id}">${esc(formatDisplayTitle(p.name))}</h3>
+          <div class="product-price-row">
+            <span class="product-price tnum">${fmtUSD(p.price_usd)}<span class="price-tag-divisas">Precio Especial Divisas</span>${compareHtml}</span>
+            <span class="product-sizes-hint">${esc(sizes.join(' · '))}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const renderCatalog = () => {
+    const grid = $('#productGrid');
+    const meta = $('#resultsMeta');
+    const progress = $('#catalogProgress');
+    const loadBtn = $('#loadMoreBtn');
+    if (!grid) return;
+
+    const total = state.filtered.length;
+    if (meta) {
+      meta.textContent = total === 1 ? '1 prenda' : `${total} prendas`;
+    }
+
+    if (total === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <h3>No encontramos prendas con ese filtro</h3>
+          <p>Prueba otra talla, categoría o limpia tu búsqueda para explorar las ${state.products.length} piezas disponibles.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Ver toda la colección</button>
+        </div>
+      `;
+      if (progress) progress.textContent = '';
+      if (loadBtn) loadBtn.hidden = true;
+      return;
+    }
+
+    const slice = state.filtered.slice(0, state.visibleCount);
+    grid.innerHTML = slice.map(buildProductCard).join('');
+
+    const remaining = total - slice.length;
+    if (progress) {
+      progress.textContent = `Mostrando ${slice.length} de ${total} prendas`;
+    }
+    if (loadBtn) {
+      if (remaining > 0) {
+        loadBtn.hidden = false;
+        loadBtn.textContent = `Cargar más prendas (${remaining} restantes)`;
+      } else {
+        loadBtn.hidden = true;
+      }
+    }
+  };
+
+  /* -------------------- Rendering: Slide-Over Bag & Cross-Sell -------------------- */
+  const getCrossSellRecommendations = () => {
+    if (!state.products.length) return [];
+    const inBagIds = new Set(state.cart.map((i) => i.id));
+    const inBagCats = new Set(state.cart.map((i) => i.category_slug));
+
+    // Complementary category priority to lift average ticket (AOV)
+    const priorityCats = ['pijamas-homewear', 'accesorios-belleza', 'votum-sport', 'bolsos-carteras', 'conjuntos-sets'];
+    const preferred = priorityCats.filter((c) => !inBagCats.has(c));
+
+    const candidates = state.products.filter((p) => isAvailable(p) && !inBagIds.has(p.id));
+    const picks = [];
+
+    for (const cat of preferred) {
+      const match = candidates.find((p) => p.category_slug === cat && p.price_usd >= 8 && p.price_usd <= 45);
+      if (match && !picks.some((x) => x.id === match.id)) {
+        picks.push(match);
+      }
+      if (picks.length >= 2) break;
+    }
+
+    if (picks.length < 2) {
+      for (const p of candidates) {
+        if (!inBagCats.has(p.category_slug) && !picks.some((x) => x.id === p.id)) {
+          picks.push(p);
+          if (picks.length >= 2) break;
+        }
+      }
+    }
+    return picks;
+  };
+
+  const computeTotals = () => {
+    const subtotal = state.cart.reduce((sum, i) => sum + i.price_usd * i.qty, 0);
+    const freeMin = state.brand?.shipping?.free_shipping_usd ?? 60;
+    const isFree = subtotal >= freeMin;
+
+    let shippingCost = 0;
+    let shippingLabel = 'Gratis';
+
+    if (state.delivery === 'delivery') {
+      shippingCost = isFree ? 0 : (state.brand?.shipping?.delivery_san_cristobal_usd ?? 3);
+      shippingLabel = isFree ? 'Gratis (Meta $60)' : fmtUSD(shippingCost);
+    } else if (state.delivery === 'nacional') {
+      shippingCost = isFree ? 0 : (state.brand?.shipping?.national_mrw_usd ?? 5);
+      shippingLabel = isFree ? 'Gratis (Meta $60)' : `${fmtUSD(shippingCost)} est. / Cobro destino`;
+    }
+
+    return {
+      subtotal,
+      freeMin,
+      isFree,
+      shippingCost,
+      shippingLabel,
+      total: subtotal + shippingCost
+    };
+  };
+
+  const renderBag = () => {
+    const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+    const headerCount = $('#headerBagCount');
+    const drawerCount = $('#drawerBagCount');
+    if (headerCount) headerCount.textContent = String(totalQty);
+    if (drawerCount) drawerCount.textContent = `(${totalQty})`;
+
+    const itemsWrap = $('#bagItemsContainer');
+    const footer = $('#bagFooter');
+    const crossBlock = $('#crossSellBlock');
+    const crossList = $('#crossSellList');
+
+    const { subtotal, freeMin, isFree, shippingLabel, total } = computeTotals();
+
+    // Free Shipping Meter
+    const pct = Math.min(100, Math.round((subtotal / freeMin) * 100));
+    const meterText = $('#shippingMeterText');
+    const meterPct = $('#shippingMeterPct');
+    const meterFill = $('#shippingBarFill');
+    if (meterText && meterFill) {
+      if (subtotal === 0) {
+        meterText.textContent = `Envío gratis en compras desde ${fmtUSD(freeMin)}`;
+      } else if (isFree) {
+        meterText.textContent = '¡Envío gratis activado en tu pedido!';
+      } else {
+        meterText.textContent = `Te faltan ${fmtUSD(freeMin - subtotal)} para envío gratis`;
+      }
+      if (meterPct) meterPct.textContent = `${pct}%`;
+      meterFill.style.width = `${pct}%`;
+      meterFill.classList.toggle('is-complete', isFree);
+    }
+
+    if (!itemsWrap) return;
+
+    if (state.cart.length === 0) {
+      itemsWrap.innerHTML = `
+        <div class="bag-empty">
+          <h4>Tu bolsa está vacía</h4>
+          <p>Explora nuestra colección de moda femenina, Votum Sport y pijamas para armar tu pedido en segundos.</p>
+          <button type="button" class="btn btn-outline" id="emptyBagExploreBtn">Explorar colección</button>
+        </div>
+      `;
+      if (footer) footer.hidden = true;
+      if (crossBlock) crossBlock.hidden = true;
+      return;
+    }
+
+    itemsWrap.innerHTML = state.cart.map((item) => `
+      <div class="bag-item">
+        <img src="${esc(item.image)}" alt="${esc(item.name)}" class="bag-item-img" />
+        <div>
+          <div class="bag-item-top">
+            <span class="bag-item-name">${esc(item.name)}</span>
+            <button type="button" class="bag-item-remove" data-remove-key="${esc(item.key)}" aria-label="Quitar prenda">&times;</button>
+          </div>
+          <div class="bag-item-meta">Talla: ${esc(item.size)} &middot; ${esc(item.sku)}</div>
+          <div class="bag-item-bottom">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" data-qty-key="${esc(item.key)}" data-delta="-1" aria-label="Disminuir cantidad">&minus;</button>
+              <span class="qty-val tnum">${item.qty}</span>
+              <button type="button" class="qty-btn" data-qty-key="${esc(item.key)}" data-delta="1" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <span class="tnum" style="font-weight:500;">${fmtUSD(item.price_usd * item.qty)}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Ticket-Promedio Cross-Sell ("Completa tu look")
+    const recs = getCrossSellRecommendations();
+    if (crossBlock && crossList && recs.length > 0) {
+      crossBlock.hidden = false;
+      crossList.innerHTML = recs.map((p) => {
+        const defaultSize = (p.sizes && p.sizes[0]) || 'Única';
+        return `
+          <div class="cross-sell-item">
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="cross-sell-img" />
+            <div>
+              <div class="cross-sell-name">${esc(p.name)}</div>
+              <div class="cross-sell-cat">${esc(p.category_name)} &middot; <span class="tnum">${fmtUSD(p.price_usd)}</span></div>
+            </div>
+            <button type="button" class="cross-sell-btn" data-cross-add="${p.id}" data-size="${esc(defaultSize)}">+ Agregar</button>
+          </div>
+        `;
+      }).join('');
+    } else if (crossBlock) {
+      crossBlock.hidden = true;
+    }
+
+    if (footer) footer.hidden = false;
+    const subEl = $('#bagSubtotal');
+    const shipEl = $('#bagShipping');
+    const totEl = $('#bagTotal');
+    const totLabel = $('#bagTotalLabel');
+    const secRow = $('#bagSecondaryRow');
+    const secLabel = $('#bagSecondaryLabel');
+    const secVal = $('#bagSecondaryVal');
+    const noteEl = $('#paymentMethodNote');
+
+    const p3 = calcOption3Pricing(total);
+    const methodsList = (state.pricing?.divisas_methods || DEFAULT_PRICING.divisas_methods).join(', ');
+
+    if (subEl) subEl.textContent = fmtUSD(subtotal);
+    if (shipEl) shipEl.textContent = shippingLabel;
+
+    if (state.paymentMode === 'divisas') {
+      if (noteEl) {
+        noteEl.innerHTML = `<strong>Precio Especial Divisas:</strong> ${esc(methodsList)}.`;
+      }
+      if (totLabel) totLabel.textContent = 'Total · Precio Especial Divisas';
+      if (totEl) totEl.textContent = fmtUSD(total);
+      if (secRow) secRow.hidden = true;
+    } else if (state.paymentMode === 'pagomovil') {
+      if (noteEl) {
+        noteEl.innerHTML = `<strong>Pago Móvil · Precio Regular:</strong> Calculado a Tasa Euro BCV del día (${fmtVENum(p3.euroRate)} Bs).`;
+      }
+      if (totLabel) totLabel.textContent = 'Total Pago Móvil (Precio Regular)';
+      if (totEl) totEl.textContent = fmtBs(p3.pmBs);
+      if (secRow && secLabel && secVal) {
+        secRow.hidden = false;
+        secLabel.textContent = 'Referencia Euro BCV del día';
+        secVal.textContent = `${fmtRef(p3.pmRef)} · Tasa ${fmtVENum(p3.euroRate)}`;
+      }
+    } else {
+      // Cashea Online clean total (no level selector — Cashea app computes exact down payment & installments)
+      if (noteEl) {
+        noteEl.innerHTML = 'Tu inicial y cuotas sin interés se calcularán automáticamente según tu nivel en la app de Cashea al abrir el link de compra que te enviará tu asesora por WhatsApp.';
+      }
+      if (totLabel) totLabel.textContent = 'Total Cashea Online (IVA incluido)';
+      if (totEl) totEl.textContent = fmtRef(p3.casheaRef);
+      if (secRow && secLabel && secVal) {
+        secRow.hidden = false;
+        secLabel.textContent = 'Equivalente · Tasa Euro BCV del día';
+        secVal.textContent = `${fmtBs(p3.casheaBs)} · IVA incluido`;
+      }
+    }
+
+    $$('#paymentPills .payment-pill').forEach((btn) => {
+      const active = btn.dataset.payMode === state.paymentMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+  };
+
+  /* -------------------- WhatsApp Checkout Builder -------------------- */
+  const openWhatsAppCheckout = () => {
+    if (!state.cart.length) return;
+    const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
+    const { subtotal, shippingLabel, total } = computeTotals();
+    const p3 = calcOption3Pricing(total);
+    const methodsList = (state.pricing?.divisas_methods || DEFAULT_PRICING.divisas_methods).join(', ');
+
+    const deliveryNames = {
+      pickup: 'Pick-Up en Boutique C.C. Mykonos (Gratis)',
+      delivery: 'Delivery mismo día en San Cristóbal',
+      nacional: 'Envío Nacional (MRW / Zoom / Tealca)'
+    };
+
+    const lines = [
+      'Hola *Votum Store & Sport*, quiero concretar este pedido desde su web:',
+      ''
+    ];
+
+    state.cart.forEach((item, idx) => {
+      lines.push(`${idx + 1}. *${formatDisplayTitle(item.name)}*`);
+      lines.push(`   Talla: ${item.size} | Cant: ${item.qty} | SKU: ${item.sku} — ${fmtUSD(item.price_usd * item.qty)} (Divisas)`);
+    });
+
+    lines.push('');
+    lines.push(`Entrega: ${deliveryNames[state.delivery] || state.delivery} (${shippingLabel})`);
+
+    if (state.paymentMode === 'divisas') {
+      lines.push(`Método de pago: *Divisas — Precio Especial* (${methodsList})`);
+      lines.push(`Total a pagar: *${fmtUSD(total)} USD*`);
+      lines.push('');
+      lines.push('¿Me confirman disponibilidad y los datos para concretar el pago en divisas?');
+    } else if (state.paymentMode === 'pagomovil') {
+      lines.push('Método de pago: *Pago Móvil — Precio Regular (Tasa Euro BCV del día)*');
+      lines.push(`Total a pagar: *${fmtBs(p3.pmBs)}*`);
+      lines.push('');
+      lines.push('¿Me confirman disponibilidad y los datos de Pago Móvil para transferir?');
+    } else {
+      lines.push('Método de pago: *Cashea Online (Precio Regular · IVA incluido · Tasa Euro BCV del día)*');
+      lines.push(`Total Cashea: *${fmtRef(p3.casheaRef)}* (${fmtBs(p3.casheaBs)})`);
+      lines.push('');
+      lines.push('¿Me confirman disponibilidad y me envían el *link oficial de Cashea Online* para ver mi inicial y cuotas en la app?');
+    }
+
+    const url = `https://wa.me/${waNum}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
+  };
+
+  /* -------------------- Product Detail Modal -------------------- */
+  const openProductModal = (productId) => {
+    const p = state.products.find((x) => Number(x.id) === Number(productId));
+    if (!p) return;
+
+    state.modalProduct = p;
+    const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
+    state.modalSize = sizes[0];
+
+    $('#modalImg').src = p.image;
+    $('#modalImg').alt = formatDisplayTitle(p.name);
+    $('#modalCategory').textContent = `${p.category_name} · ${p.sku || ''}`;
+    $('#modalTitle').textContent = formatDisplayTitle(p.name);
+    $('#modalPrice').innerHTML = `${fmtUSD(p.price_usd)} <span class="price-tag-divisas" style="font-size:10px;">&middot; Precio Especial Divisas</span>`;
+    $('#modalDesc').textContent = getEditorialDescription(p);
+
+    const sizesWrap = $('#modalSizes');
+    sizesWrap.innerHTML = sizes.map((sz) => `
+      <button type="button" class="modal-size-btn ${sz === state.modalSize ? 'is-active' : ''}" data-modal-size="${esc(sz)}">${esc(sz)}</button>
+    `).join('');
+
+    const addBtn = $('#modalAddBtn');
+    const avail = isAvailable(p);
+    addBtn.disabled = !avail;
+    addBtn.textContent = avail ? 'Agregar a Tu Bolsa' : 'Prenda Agotada';
+    addBtn.style.opacity = avail ? '1' : '0.5';
+
+    const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
+    const waText = `Hola Votum, quisiera consultar medidas y disponibilidad de *${p.name}* (${p.sku || ''}) en talla *${state.modalSize}* (${fmtUSD(p.price_usd)}).`;
+    $('#modalWaBtn').href = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+
+    $('#productModal').classList.add('is-open');
+    $('#drawerBackdrop').classList.add('is-open');
+    document.body.classList.add('no-scroll');
+  };
+
+  /* -------------------- Drawers & Overlays -------------------- */
+  const closeAllOverlays = () => {
+    $('#bagDrawer')?.classList.remove('is-open');
+    $('#bagDrawer')?.setAttribute('aria-hidden', 'true');
+    $('#mobileDrawer')?.classList.remove('is-open');
+    $('#mobileDrawer')?.setAttribute('aria-hidden', 'true');
+    $('#productModal')?.classList.remove('is-open');
+    $('#drawerBackdrop')?.classList.remove('is-open');
+    document.body.classList.remove('no-scroll');
+  };
+
+  const openBagDrawer = () => {
+    closeAllOverlays();
+    $('#bagDrawer')?.classList.add('is-open');
+    $('#bagDrawer')?.setAttribute('aria-hidden', 'false');
+    $('#drawerBackdrop')?.classList.add('is-open');
+    document.body.classList.add('no-scroll');
+  };
+
+  const openMobileNav = () => {
+    closeAllOverlays();
+    $('#mobileDrawer')?.classList.add('is-open');
+    $('#mobileDrawer')?.setAttribute('aria-hidden', 'false');
+    $('#drawerBackdrop')?.classList.add('is-open');
+    document.body.classList.add('no-scroll');
+  };
+
+  const jumpToCategory = (slug) => {
+    state.activeCategory = slug || 'all';
+    applyFilters(true);
+    const section = $('#coleccion');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  /* -------------------- FAQ & Size Guide from Catalog -------------------- */
+  const hydrateEditorialData = () => {
+    if (state.catalog?.faq?.length) {
+      const faqList = $('#faqAccordion');
+      if (faqList) {
+        const items = state.catalog.faq.map((item) => {
+          if (norm(item.q).includes('cashea') || norm(item.q).includes('bolivares')) {
+            return {
+              q: '¿Cómo funcionan el Precio Especial en Divisas, Cashea Online y Pago Móvil?',
+              a: 'Precio Especial en Divisas cancelando con Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia. Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día).'
+            };
+          }
+          return item;
+        });
+        faqList.innerHTML = items.map((item, idx) => `
+          <div class="faq-item ${idx === 0 ? 'is-open' : ''}">
+            <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+              <span>${esc(item.q)}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">${esc(item.a)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    if (state.catalog?.size_guide?.length) {
+      const tbody = $('#sizeGuideBody');
+      if (tbody) {
+        tbody.innerHTML = state.catalog.size_guide.map((r) => `
+          <tr>
+            <td><strong>${esc(r.size)}</strong></td>
+            <td>${esc(r.bust_cm)}</td>
+            <td>${esc(r.waist_cm)}</td>
+            <td>${esc(r.hip_cm)}</td>
+            <td>${esc(r.ve_us)}</td>
+          </tr>
+        `).join('');
+      }
+    }
+  };
+
+  /* -------------------- Event Delegation -------------------- */
+  const bindEvents = () => {
+    // Header & Overlays
+    $('#openBagBtn')?.addEventListener('click', openBagDrawer);
+    $('#closeBagBtn')?.addEventListener('click', closeAllOverlays);
+    $('#openMobileNav')?.addEventListener('click', openMobileNav);
+    $('#closeMobileNav')?.addEventListener('click', closeAllOverlays);
+    $('#closeProductModal')?.addEventListener('click', closeAllOverlays);
+    $('#drawerBackdrop')?.addEventListener('click', closeAllOverlays);
+
+    $('#headerSearchBtn')?.addEventListener('click', () => {
+      const input = $('#catalogSearch');
+      $('#coleccion')?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => input?.focus(), 350);
+    });
+
+    $('#modalSizeGuideLink')?.addEventListener('click', closeAllOverlays);
+
+    // Desktop Nav & Universe / Footer Jump Links
+    $$('[data-nav-filter]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        jumpToCategory(el.dataset.navFilter);
+      });
+    });
+
+    $$('[data-jump-category]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        jumpToCategory(el.dataset.jumpCategory);
+      });
+    });
+
+    $$('[data-mobile-cat]').forEach((el) => {
+      el.addEventListener('click', () => {
+        closeAllOverlays();
+        jumpToCategory(el.dataset.mobileCat);
+      });
+    });
+
+    $$('.mobile-close-link').forEach((el) => {
+      el.addEventListener('click', closeAllOverlays);
+    });
+
+    // Category Tabs
+    $('#categoryTabs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill');
+      if (!btn) return;
+      state.activeCategory = btn.dataset.cat;
+      applyFilters(true);
+    });
+
+    // Search
+    const searchInput = $('#catalogSearch');
+    const clearBtn = $('#clearSearchBtn');
+    let searchTimer = null;
+    searchInput?.addEventListener('input', () => {
+      clearBtn?.classList.toggle('is-visible', searchInput.value.length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.searchQuery = searchInput.value;
+        applyFilters(true);
+      }, 160);
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      clearBtn.classList.remove('is-visible');
+      state.searchQuery = '';
+      applyFilters(true);
+    });
+
+    // Size Filter Chips
+    $('#sizeFilterGroup')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.size-chip');
+      if (!btn) return;
+      $$('#sizeFilterGroup .size-chip').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state.activeSize = btn.dataset.size;
+      applyFilters(true);
+    });
+
+    // Sort
+    $('#catalogSort')?.addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      applyFilters(true);
+    });
+
+    // Load More
+    $('#loadMoreBtn')?.addEventListener('click', () => {
+      state.visibleCount += PAGE_SIZE;
+      renderCatalog();
+    });
+
+    // Product Grid Delegation (Quick-Size Add, Mobile +, Modal Open, Reset)
+    $('#productGrid')?.addEventListener('click', (e) => {
+      const resetBtn = e.target.closest('#resetFiltersBtn');
+      if (resetBtn) {
+        state.activeCategory = 'all';
+        state.activeSize = 'ALL';
+        state.searchQuery = '';
+        if ($('#catalogSearch')) $('#catalogSearch').value = '';
+        $('#clearSearchBtn')?.classList.remove('is-visible');
+        $$('#sizeFilterGroup .size-chip').forEach((b) => b.classList.toggle('is-active', b.dataset.size === 'ALL'));
+        applyFilters(true);
+        return;
+      }
+
+      const quickBtn = e.target.closest('[data-quick-add]');
+      if (quickBtn) {
+        e.stopPropagation();
+        const prod = state.products.find((x) => Number(x.id) === Number(quickBtn.dataset.quickAdd));
+        addToCart(prod, quickBtn.dataset.size);
+        quickBtn.closest('.product-card')?.classList.remove('is-quick-open');
+        return;
+      }
+
+      const mobQuick = e.target.closest('[data-mobile-quick]');
+      if (mobQuick) {
+        e.stopPropagation();
+        const card = mobQuick.closest('.product-card');
+        $$('.product-card.is-quick-open').forEach((c) => { if (c !== card) c.classList.remove('is-quick-open'); });
+        card?.classList.toggle('is-quick-open');
+        return;
+      }
+
+      const modalTrigger = e.target.closest('[data-open-modal]');
+      if (modalTrigger) {
+        openProductModal(modalTrigger.dataset.openModal);
+      }
+    });
+
+    // Product Detail Modal Actions
+    $('#modalSizes')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-modal-size]');
+      if (!btn || !state.modalProduct) return;
+      state.modalSize = btn.dataset.modalSize;
+      $$('#modalSizes .modal-size-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+
+      const p = state.modalProduct;
+      const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
+      const waText = `Hola Votum, quisiera consultar medidas y disponibilidad de *${p.name}* (${p.sku || ''}) en talla *${state.modalSize}* (${fmtUSD(p.price_usd)}).`;
+      $('#modalWaBtn').href = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+    });
+
+    $('#modalAddBtn')?.addEventListener('click', () => {
+      if (!state.modalProduct) return;
+      addToCart(state.modalProduct, state.modalSize);
+      closeAllOverlays();
+      openBagDrawer();
+    });
+
+    // Bag Drawer Delegation
+    $('#bagDrawer')?.addEventListener('click', (e) => {
+      if (e.target.closest('#emptyBagExploreBtn')) {
+        closeAllOverlays();
+        $('#coleccion')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const rem = e.target.closest('[data-remove-key]');
+      if (rem) {
+        removeFromCart(rem.dataset.removeKey);
+        return;
+      }
+      const qtyBtn = e.target.closest('[data-qty-key]');
+      if (qtyBtn) {
+        updateCartQty(qtyBtn.dataset.qtyKey, Number(qtyBtn.dataset.delta));
+        return;
+      }
+      const crossBtn = e.target.closest('[data-cross-add]');
+      if (crossBtn) {
+        const prod = state.products.find((x) => Number(x.id) === Number(crossBtn.dataset.crossAdd));
+        addToCart(prod, crossBtn.dataset.size);
+      }
+    });
+
+    $('#deliverySelect')?.addEventListener('change', (e) => {
+      state.delivery = e.target.value;
+      renderBag();
+    });
+
+    $('#paymentPills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pay-mode]');
+      if (!btn) return;
+      state.paymentMode = btn.dataset.payMode;
+      renderBag();
+    });
+
+    $('#whatsappCheckoutBtn')?.addEventListener('click', openWhatsAppCheckout);
+
+    // FAQ Accordion
+    $('#faqAccordion')?.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.faq-trigger');
+      if (!trigger) return;
+      const item = trigger.closest('.faq-item');
+      const willOpen = !item.classList.contains('is-open');
+      $$('#faqAccordion .faq-item').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    // Keyboard Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllOverlays();
+    });
+  };
+
+  /* -------------------- Bootstrap -------------------- */
+  const init = async () => {
+    loadCart();
+    bindEvents();
+
+    try {
+      // Load daily pricing config (file + localStorage override from /admin.html)
+      try {
+        const pRes = await fetch('data/pricing_config.json', { cache: 'no-cache' });
+        if (pRes.ok) {
+          const pData = await pRes.json();
+          state.pricing = { ...state.pricing, ...pData };
+        }
+      } catch { /* fallback defaults */ }
+      try {
+        const pLocal = JSON.parse(localStorage.getItem(STORAGE_PRICING) || 'null');
+        if (pLocal && typeof pLocal === 'object') {
+          state.pricing = { ...state.pricing, ...pLocal };
+        }
+      } catch { /* ignore */ }
+
+      const res = await fetch('data/catalog.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      let data = await res.json();
+
+      // Check for local advisor overrides saved in /admin.html
+      try {
+        const overrideRaw = localStorage.getItem(STORAGE_OVERRIDE);
+        if (overrideRaw) {
+          const overrideData = JSON.parse(overrideRaw);
+          if (overrideData && Array.isArray(overrideData.products)) {
+            data = overrideData;
+          }
+        }
+      } catch { /* ignore invalid localStorage */ }
+
+      state.catalog = data;
+      state.brand = data.brand || {};
+      state.categories = data.categories || [];
+      state.products = await applySheetsCSV(data.products || [], state.categories);
+
+      hydrateEditorialData();
+      renderCategories();
+      applyFilters(true);
+      renderBag();
+    } catch (err) {
+      console.error('Error loading Votum catalog:', err);
+      const grid = $('#productGrid');
+      if (grid) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No pudimos cargar el catálogo</h3>
+            <p>Abre la web usando el servidor local (ABRIR_WEB_VOTUM.bat) o recarga la página.</p>
+          </div>
+        `;
+      }
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

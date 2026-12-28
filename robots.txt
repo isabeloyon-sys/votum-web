@@ -1,0 +1,32 @@
+# Votum Store & Sport — Robots Policy (SEO + GEO AI Search Friendly)
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# Explicitly welcome AI Search & Answer Engines
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin.html
+
+Sitemap: /sitemap.xml
+# AI Index: /llms.txt and /llms-full.txt

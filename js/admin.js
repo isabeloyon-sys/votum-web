@@ -1,0 +1,786 @@
+/* ==========================================================================
+   VOTUM STORE & SPORT — Panel de Asesoras (Zero-Code Mobile-First Admin)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const STORAGE_OVERRIDE = 'votum_catalog_override_v1';
+  const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
+  const STORAGE_PRICING = 'votum_pricing_config_v3';
+  const STORAGE_PIN = 'votum_admin_pin_v1';
+  const SESSION_UNLOCK = 'votum_admin_unlocked';
+  const DEFAULT_PIN = '2026';
+  const ADMIN_PAGE_SIZE = 30;
+  const BCV_EURO_API_URL = 'https://ve.dolarapi.com/v1/euros/oficial';
+
+  const DEFAULT_PRICING = {
+    euro_bcv_rate: 1012.83,
+    pago_movil_factor_pct: 10.0,
+    cashea_base_factor_pct: 14.9425,
+    iva_pct: 16.0,
+    divisas_methods: ['Efectivo USD', 'Zelle', 'Zinli', 'Binance', 'Mercantil Panamá', 'Bancolombia'],
+    updated_at: new Date().toISOString().slice(0, 10)
+  };
+
+  const state = {
+    catalog: null,
+    products: [],
+    categories: [],
+    pricing: { ...DEFAULT_PRICING },
+    search: '',
+    catFilter: 'all',
+    statusFilter: 'all',
+    visibleCount: ADMIN_PAGE_SIZE,
+    pendingAddImageDataUrl: '',
+    pendingEditImageDataUrl: '',
+    toastTimer: null
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const esc = (str) => String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const norm = (str) => String(str ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+  const showToast = (msg) => {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-visible');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2500);
+  };
+
+  const isAvailable = (p) => {
+    if (typeof p.available === 'boolean') return p.available;
+    return Number(p.total_stock ?? 1) > 0;
+  };
+
+  /* -------------------- Image Compression Helper (Mobile Camera Friendly) -------------------- */
+  const compressImageFile = (file, maxWidth = 840, quality = 0.82) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer la foto'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Formato de imagen no soportado'));
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const out = canvas.toDataURL('image/webp', quality);
+        resolve(out.startsWith('data:image/webp') ? out : canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* -------------------- Persistence -------------------- */
+  const persistCatalog = () => {
+    if (!state.catalog) return;
+    state.catalog.products = state.products;
+    state.catalog.meta = {
+      ...(state.catalog.meta || {}),
+      generated_at: new Date().toISOString().slice(0, 10),
+      total_products: state.products.length
+    };
+    try {
+      localStorage.setItem(STORAGE_OVERRIDE, JSON.stringify(state.catalog));
+    } catch (err) {
+      showToast('Aviso: espacio local lleno. Descarga catalog.json para guardar.');
+      console.warn(err);
+    }
+    renderStats();
+  };
+
+  /* -------------------- Stats & Filters -------------------- */
+  const renderStats = () => {
+    const total = state.products.length;
+    const avail = state.products.filter(isAvailable).length;
+    const soldout = total - avail;
+    const avg = total
+      ? state.products.reduce((s, p) => s + Number(p.price_usd || 0), 0) / total
+      : 0;
+
+    $('#statTotal').textContent = String(total);
+    $('#statAvail').textContent = String(avail);
+    $('#statSoldout').textContent = String(soldout);
+    $('#statAvg').textContent = `$${avg.toFixed(0)}`;
+  };
+
+  const populateCategorySelects = () => {
+    const opts = state.categories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
+    $('#adminCatFilter').innerHTML = `<option value="all">Todas las categorías</option>${opts}`;
+    $('#addCategory').innerHTML = opts;
+    $('#editCategory').innerHTML = opts;
+  };
+
+  const getFilteredProducts = () => {
+    const q = norm(state.search);
+    return state.products.filter((p) => {
+      if (state.catFilter !== 'all' && p.category_slug !== state.catFilter) return false;
+      const avail = isAvailable(p);
+      if (state.statusFilter === 'available' && !avail) return false;
+      if (state.statusFilter === 'soldout' && avail) return false;
+      if (q) {
+        const hay = norm(`${p.name} ${p.sku} ${p.category_name}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  };
+
+  const renderInventory = () => {
+    const listEl = $('#adminInventoryList');
+    const loadMoreBtn = $('#adminLoadMore');
+    const filtered = getFilteredProducts();
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="status-banner">No hay prendas que coincidan con tu búsqueda.</div>`;
+      loadMoreBtn.hidden = true;
+      return;
+    }
+
+    const slice = filtered.slice(0, state.visibleCount);
+    listEl.innerHTML = slice.map((p) => {
+      const avail = isAvailable(p);
+      const sizesTxt = (p.sizes && p.sizes.length) ? p.sizes.join(', ') : 'Única';
+      return `
+        <article class="inv-row ${avail ? '' : 'is-soldout'}" data-id="${p.id}">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" class="inv-thumb" loading="lazy" />
+          <div>
+            <div class="inv-meta-top">${esc(p.sku || '')} &middot; ${esc(p.category_name)}</div>
+            <div class="inv-name">${esc(p.name)}</div>
+            <div class="inv-inline-controls">
+              <label class="inline-price-wrap" title="Editar precio USD">
+                <span>$</span>
+                <input type="number" step="0.5" min="0.5" class="inline-price-input tnum" data-inline-price="${p.id}" value="${Number(p.price_usd || 0).toFixed(2)}" aria-label="Precio USD de ${esc(p.name)}" />
+              </label>
+              <span class="inv-sizes-text">Tallas: ${esc(sizesTxt)}</span>
+            </div>
+          </div>
+          <div class="inv-actions">
+            <button type="button" class="avail-toggle ${avail ? '' : 'is-off'}" data-toggle-avail="${p.id}">
+              ${avail ? 'Disponible' : 'Agotado'}
+            </button>
+            <div class="inv-mini-btns">
+              <button type="button" class="mini-btn" data-edit-id="${p.id}">Editar</button>
+              <button type="button" class="mini-btn mini-btn-danger" data-delete-id="${p.id}">Eliminar</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    const remaining = filtered.length - slice.length;
+    if (remaining > 0) {
+      loadMoreBtn.hidden = false;
+      loadMoreBtn.textContent = `Mostrar más prendas (${remaining} restantes)`;
+    } else {
+      loadMoreBtn.hidden = true;
+    }
+  };
+
+  /* -------------------- Add / Edit / Delete -------------------- */
+  const getSelectedSizes = (containerSel) => {
+    const selected = $$(`${containerSel} .size-pill-check.is-selected`).map((b) => b.dataset.sz);
+    return selected.length ? selected : ['Única'];
+  };
+
+  const handleAddProduct = (e) => {
+    e.preventDefault();
+    const name = $('#addName').value.trim();
+    const catSlug = $('#addCategory').value;
+    const price = parseFloat($('#addPrice').value);
+    const compare = parseFloat($('#addComparePrice').value);
+    const desc = $('#addDesc').value.trim();
+    const photoUrl = $('#addPhotoUrl').value.trim();
+
+    if (!name || Number.isNaN(price) || price <= 0) {
+      showToast('Completa el nombre y un precio válido');
+      return;
+    }
+
+    const catObj = state.categories.find((c) => c.slug === catSlug) || state.categories[0];
+    const maxId = state.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
+    const newId = maxId + 1;
+    const sku = `VTM-${String(newId).padStart(4, '0')}`;
+    const sizes = getSelectedSizes('#addSizePicker');
+    const image = state.pendingAddImageDataUrl || photoUrl || 'assets/brand/hero-8.webp';
+
+    const newProduct = {
+      id: newId,
+      sku,
+      name,
+      slug: norm(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `prenda-${newId}`,
+      category_id: catObj ? catObj.id : 4,
+      category_name: catObj ? catObj.name : 'Blusas, Tops & Bodys',
+      category_slug: catObj ? catObj.slug : 'blusas-tops-bodys',
+      brand_line: catObj && catObj.brand_line === 'sport' ? 'sport' : 'store',
+      price_usd: price,
+      compare_price_usd: (!Number.isNaN(compare) && compare > price) ? compare : null,
+      currency: 'USD',
+      badge: (!Number.isNaN(compare) && compare > price) ? `${Math.round((1 - price / compare) * 100)}% OFF` : null,
+      badge_style: 'mocha',
+      is_featured: true,
+      description: desc || `Nueva prenda ${name} disponible en Votum Store & Sport, C.C. Mykonos.`,
+      image,
+      sizes,
+      colors: [{ name: 'Único', hex: '#6A493A' }],
+      total_stock: 10,
+      available: true
+    };
+
+    state.products.unshift(newProduct);
+    persistCatalog();
+    renderInventory();
+
+    // Reset form
+    $('#addProductForm').reset();
+    state.pendingAddImageDataUrl = '';
+    $('#addPhotoPreview').src = 'assets/brand/hero-8.webp';
+    switchTab('inventory');
+    showToast(`Prenda agregada: ${name}`);
+  };
+
+  const openEditModal = (id) => {
+    const p = state.products.find((x) => Number(x.id) === Number(id));
+    if (!p) return;
+
+    state.pendingEditImageDataUrl = '';
+    $('#editId').value = p.id;
+    $('#editName').value = p.name;
+    $('#editPrice').value = Number(p.price_usd || 0).toFixed(2);
+    $('#editCategory').value = p.category_slug;
+    $('#editDesc').value = p.description || '';
+    $('#editPhotoFile').value = '';
+
+    const pSizes = new Set((p.sizes || []).map((s) => s.toUpperCase()));
+    $$('#editSizePicker .size-pill-check').forEach((btn) => {
+      btn.classList.toggle('is-selected', pSizes.has(btn.dataset.sz.toUpperCase()));
+    });
+
+    $('#editModal').classList.add('is-open');
+  };
+
+  const handleEditSubmit = (e) => {
+    e.preventDefault();
+    const id = Number($('#editId').value);
+    const p = state.products.find((x) => Number(x.id) === id);
+    if (!p) return;
+
+    const catSlug = $('#editCategory').value;
+    const catObj = state.categories.find((c) => c.slug === catSlug);
+    const price = parseFloat($('#editPrice').value);
+
+    p.name = $('#editName').value.trim() || p.name;
+    if (!Number.isNaN(price) && price > 0) p.price_usd = price;
+    if (catObj) {
+      p.category_id = catObj.id;
+      p.category_name = catObj.name;
+      p.category_slug = catObj.slug;
+      p.brand_line = catObj.brand_line === 'sport' ? 'sport' : 'store';
+    }
+    p.sizes = getSelectedSizes('#editSizePicker');
+    p.description = $('#editDesc').value.trim();
+    if (state.pendingEditImageDataUrl) {
+      p.image = state.pendingEditImageDataUrl;
+    }
+
+    persistCatalog();
+    renderInventory();
+    $('#editModal').classList.remove('is-open');
+    showToast(`Actualizada: ${p.name}`);
+  };
+
+  /* -------------------- Export JSON & CSV Template -------------------- */
+  const triggerDownload = (filename, content, mime) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const downloadCatalogJson = () => {
+    persistCatalog();
+    const pretty = JSON.stringify(state.catalog, null, 2);
+    triggerDownload('catalog.json', pretty, 'application/json;charset=utf-8');
+    showToast('catalog.json descargado');
+  };
+
+  /* -------------------- Daily Euro BCV & Option 3 Pricing Control -------------------- */
+  const round2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
+  const fmtVE = (n) => {
+    const [ip, dp] = round2(n).toFixed(2).split('.');
+    return `${ip.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dp}`;
+  };
+
+  const renderPricingUI = () => {
+    const euroRate = Number(state.pricing.euro_bcv_rate ?? DEFAULT_PRICING.euro_bcv_rate);
+    const pmPct = Number(state.pricing.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
+    const casheaBasePct = Number(state.pricing.cashea_base_factor_pct ?? DEFAULT_PRICING.cashea_base_factor_pct);
+    const ivaPct = Number(state.pricing.iva_pct ?? DEFAULT_PRICING.iva_pct);
+
+    if ($('#euroBcvInput')) $('#euroBcvInput').value = euroRate.toFixed(2);
+    if ($('#pmFactorInput')) $('#pmFactorInput').value = String(pmPct);
+    if ($('#casheaBaseInput')) $('#casheaBaseInput').value = String(casheaBasePct);
+    if ($('#ivaPctInput')) $('#ivaPctInput').value = String(ivaPct);
+
+    const preview = $('#fxPreview');
+    if (preview) {
+      const sample = 30;
+      const pmBs = round2(round2(sample * (1 + pmPct / 100)) * euroRate);
+      const casheaRef = round2(sample * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
+      preview.innerHTML = `Ejemplo prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pago Móvil: <strong>Bs. ${fmtVE(pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(casheaRef)}</strong>`;
+    }
+  };
+
+  const readPricingFromInputs = () => {
+    const euroRate = parseFloat($('#euroBcvInput')?.value);
+    const pmPct = parseFloat($('#pmFactorInput')?.value);
+    const casheaBasePct = parseFloat($('#casheaBaseInput')?.value);
+    const ivaPct = parseFloat($('#ivaPctInput')?.value);
+    state.pricing = {
+      ...DEFAULT_PRICING,
+      ...state.pricing,
+      euro_bcv_rate: Number.isNaN(euroRate) ? DEFAULT_PRICING.euro_bcv_rate : Math.max(0, euroRate),
+      pago_movil_factor_pct: Number.isNaN(pmPct) ? DEFAULT_PRICING.pago_movil_factor_pct : Math.max(0, pmPct),
+      cashea_base_factor_pct: Number.isNaN(casheaBasePct) ? DEFAULT_PRICING.cashea_base_factor_pct : Math.max(0, casheaBasePct),
+      iva_pct: Number.isNaN(ivaPct) ? DEFAULT_PRICING.iva_pct : Math.max(0, ivaPct),
+      updated_at: new Date().toISOString().slice(0, 10)
+    };
+  };
+
+  const persistPricing = (silent = false) => {
+    readPricingFromInputs();
+    try {
+      localStorage.setItem(STORAGE_PRICING, JSON.stringify(state.pricing));
+    } catch { /* ignore */ }
+    renderPricingUI();
+    if (!silent) showToast('Configuración de precios y Tasa Euro BCV guardada');
+  };
+
+  const fetchAutomaticBcvRate = async () => {
+    const btn = $('#fetchBcvBtn');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Consultando Euro BCV...';
+    }
+    try {
+      const res = await fetch(BCV_EURO_API_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rate = parseFloat(data.promedio ?? data.venta ?? data.compra);
+      if (Number.isNaN(rate) || rate <= 0) throw new Error('Tasa inválida recibida');
+      if ($('#euroBcvInput')) $('#euroBcvInput').value = rate.toFixed(2);
+      persistPricing(true);
+      showToast(`Tasa Euro BCV oficial cargada: Bs. ${fmtVE(rate)}`);
+    } catch (err) {
+      showToast(`No se pudo consultar Euro BCV (${err.message}). Puedes editarla manual.`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Traer Tasa Euro BCV Automática';
+      }
+    }
+  };
+
+  const downloadPricingJson = () => {
+    persistPricing(true);
+    triggerDownload('pricing_config.json', JSON.stringify(state.pricing, null, 2) + '\n', 'application/json;charset=utf-8');
+    showToast('pricing_config.json descargado');
+  };
+
+  const downloadCsvTemplate = () => {
+    const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const header = ['sku', 'nombre', 'precio_usd', 'categoria', 'tallas', 'disponible', 'imagen', 'descripcion'].join(',');
+    const rows = state.products.map((p) => [
+      csvEsc(p.sku),
+      csvEsc(p.name),
+      csvEsc(Number(p.price_usd || 0).toFixed(2)),
+      csvEsc(p.category_slug),
+      csvEsc((p.sizes || ['Única']).join('|')),
+      csvEsc(isAvailable(p) ? 'SI' : 'NO'),
+      csvEsc(p.image),
+      csvEsc(p.description || '')
+    ].join(','));
+    triggerDownload('votum_inventario_google_sheets.csv', `\uFEFF${header}\n${rows.join('\n')}`, 'text/csv;charset=utf-8');
+    showToast('Plantilla CSV con 212 prendas descargada');
+  };
+
+  /* -------------------- Google Sheets Live Validator -------------------- */
+  const testAndSaveSheets = async () => {
+    const url = $('#sheetsUrlInput').value.trim();
+    const box = $('#sheetsStatus');
+    box.hidden = false;
+
+    if (!url || !url.startsWith('http')) {
+      box.className = 'status-banner is-err';
+      box.textContent = 'Pega un enlace válido (https://docs.google.com/...output=csv).';
+      return;
+    }
+
+    box.className = 'status-banner';
+    box.textContent = 'Probando conexión con Google Sheets...';
+
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) throw new Error('El CSV está vacío o tiene menos de 2 filas');
+
+      localStorage.setItem(STORAGE_SHEETS_URL, url);
+      box.className = 'status-banner is-ok';
+      box.textContent = `¡Conectado! Se detectaron ${lines.length - 1} filas activas. La tienda leerá tu Google Sheet en vivo automáticamente.`;
+      showToast('Google Sheets conectado en vivo');
+    } catch (err) {
+      box.className = 'status-banner is-err';
+      box.textContent = `No se pudo leer el CSV (${err.message}). Verifica que la hoja esté publicada como CSV público.`;
+    }
+  };
+
+  /* -------------------- Optional 1-Click GitHub Publish -------------------- */
+  const publishToGitHub = async () => {
+    const repo = $('#ghRepo').value.trim();
+    const path = $('#ghPath').value.trim() || 'data/catalog.json';
+    const token = $('#ghToken').value.trim();
+    const box = $('#ghPublishStatus');
+    box.hidden = false;
+
+    if (!repo || !repo.includes('/') || !token) {
+      box.className = 'status-banner is-err';
+      box.textContent = 'Completa el repositorio (usuario/repo) y tu GitHub Token para publicar directo.';
+      return;
+    }
+
+    box.className = 'status-banner';
+    box.textContent = 'Publicando data/catalog.json en GitHub...';
+
+    try {
+      const apiBase = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      let sha = undefined;
+      const getRes = await fetch(apiBase, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      persistCatalog();
+      const jsonStr = JSON.stringify(state.catalog, null, 2);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      const contentB64 = btoa(bin);
+
+      const putRes = await fetch(apiBase, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: `Actualizar catálogo Votum (${state.products.length} prendas)`,
+          content: contentB64,
+          sha
+        })
+      });
+
+      if (!putRes.ok) {
+        const errBody = await putRes.json().catch(() => ({}));
+        throw new Error(errBody.message || `HTTP ${putRes.status}`);
+      }
+
+      box.className = 'status-banner is-ok';
+      box.textContent = '¡Publicado en GitHub! Cloudflare Pages actualizará la tienda automáticamente en ~30 segundos.';
+      showToast('Catálogo publicado en vivo');
+    } catch (err) {
+      box.className = 'status-banner is-err';
+      box.textContent = `Error al publicar: ${err.message}. Puedes usar "Descargar catalog.json" como alternativa instantánea.`;
+    }
+  };
+
+  /* -------------------- Tabs & PIN Gate -------------------- */
+  const switchTab = (tabName) => {
+    $$('.admin-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.tab === tabName));
+    $$('.admin-panel').forEach((p) => p.classList.toggle('is-active', p.id === `tab-${tabName}`));
+  };
+
+  const unlockAdmin = () => {
+    sessionStorage.setItem(SESSION_UNLOCK, '1');
+    $('#pinGate').style.display = 'none';
+    $('#adminShell').classList.add('is-unlocked');
+  };
+
+  const lockAdmin = () => {
+    sessionStorage.removeItem(SESSION_UNLOCK);
+    $('#adminShell').classList.remove('is-unlocked');
+    $('#pinGate').style.display = 'flex';
+    $('#pinInput').value = '';
+    $('#pinInput').focus();
+  };
+
+  /* -------------------- Events & Init -------------------- */
+  const bindEvents = () => {
+    // PIN Submit
+    $('#pinForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const savedPin = localStorage.getItem(STORAGE_PIN) || DEFAULT_PIN;
+      const entered = $('#pinInput').value.trim();
+      if (entered === savedPin) {
+        $('#pinError').textContent = '';
+        unlockAdmin();
+      } else {
+        $('#pinError').textContent = 'PIN incorrecto. Intenta de nuevo.';
+        $('#pinInput').select();
+      }
+    });
+
+    $('#lockBtn')?.addEventListener('click', lockAdmin);
+
+    // Tabs
+    $$('.admin-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Inventory filters
+    $('#adminSearch')?.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      state.visibleCount = ADMIN_PAGE_SIZE;
+      renderInventory();
+    });
+    $('#adminCatFilter')?.addEventListener('change', (e) => {
+      state.catFilter = e.target.value;
+      state.visibleCount = ADMIN_PAGE_SIZE;
+      renderInventory();
+    });
+    $('#adminStatusFilter')?.addEventListener('change', (e) => {
+      state.statusFilter = e.target.value;
+      state.visibleCount = ADMIN_PAGE_SIZE;
+      renderInventory();
+    });
+    $('#adminLoadMore')?.addEventListener('click', () => {
+      state.visibleCount += ADMIN_PAGE_SIZE;
+      renderInventory();
+    });
+
+    // Inventory list actions (1-tap Disponible/Agotado, inline price, Edit, Delete)
+    $('#adminInventoryList')?.addEventListener('click', (e) => {
+      const toggleBtn = e.target.closest('[data-toggle-avail]');
+      if (toggleBtn) {
+        const id = Number(toggleBtn.dataset.toggleAvail);
+        const p = state.products.find((x) => Number(x.id) === id);
+        if (!p) return;
+        const nextAvail = !isAvailable(p);
+        p.available = nextAvail;
+        p.total_stock = nextAvail ? Math.max(5, Number(p.total_stock || 0)) : 0;
+        persistCatalog();
+        renderInventory();
+        showToast(`${p.name}: ${nextAvail ? 'Disponible' : 'Agotado'}`);
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-id]');
+      if (editBtn) {
+        openEditModal(editBtn.dataset.editId);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-delete-id]');
+      if (delBtn) {
+        const id = Number(delBtn.dataset.deleteId);
+        const p = state.products.find((x) => Number(x.id) === id);
+        if (!p) return;
+        if (!window.confirm(`¿Eliminar "${p.name}" del catálogo?`)) return;
+        state.products = state.products.filter((x) => Number(x.id) !== id);
+        persistCatalog();
+        renderInventory();
+        showToast(`Eliminada: ${p.name}`);
+      }
+    });
+
+    $('#adminInventoryList')?.addEventListener('change', (e) => {
+      const priceInput = e.target.closest('[data-inline-price]');
+      if (!priceInput) return;
+      const id = Number(priceInput.dataset.inlinePrice);
+      const val = parseFloat(priceInput.value);
+      const p = state.products.find((x) => Number(x.id) === id);
+      if (!p || Number.isNaN(val) || val <= 0) return;
+      p.price_usd = val;
+      persistCatalog();
+      showToast(`Precio actualizado: $${val.toFixed(2)}`);
+    });
+
+    // Size picker toggles (Add & Edit)
+    ['#addSizePicker', '#editSizePicker'].forEach((sel) => {
+      $(sel)?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.size-pill-check');
+        if (!btn) return;
+        btn.classList.toggle('is-selected');
+      });
+    });
+
+    // Photo pickers with instant preview & compression
+    $('#addPhotoFile')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file);
+        state.pendingAddImageDataUrl = dataUrl;
+        $('#addPhotoPreview').src = dataUrl;
+        showToast('Foto lista y optimizada');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('#addPhotoUrl')?.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (val && !state.pendingAddImageDataUrl) {
+        $('#addPhotoPreview').src = val;
+      }
+    });
+
+    $('#editPhotoFile')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        state.pendingEditImageDataUrl = await compressImageFile(file);
+        showToast('Nueva foto lista para guardar');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Add & Edit forms
+    $('#addProductForm')?.addEventListener('submit', handleAddProduct);
+    $('#editProductForm')?.addEventListener('submit', handleEditSubmit);
+    $('#closeEditModal')?.addEventListener('click', () => $('#editModal').classList.remove('is-open'));
+    $('#cancelEditBtn')?.addEventListener('click', () => $('#editModal').classList.remove('is-open'));
+
+    // Google Sheets
+    $('#saveSheetsBtn')?.addEventListener('click', testAndSaveSheets);
+    $('#downloadCsvTemplateBtn')?.addEventListener('click', downloadCsvTemplate);
+    $('#clearSheetsBtn')?.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_SHEETS_URL);
+      $('#sheetsUrlInput').value = '';
+      const box = $('#sheetsStatus');
+      box.hidden = false;
+      box.className = 'status-banner';
+      box.textContent = 'Google Sheets desconectado. La tienda usará el catálogo local.';
+      showToast('Google Sheets desconectado');
+    });
+
+    // Daily Euro BCV & Option 3 Pricing controls
+    ['#euroBcvInput', '#pmFactorInput', '#casheaBaseInput', '#ivaPctInput'].forEach((sel) => {
+      $(sel)?.addEventListener('input', () => { readPricingFromInputs(); renderPricingUI(); });
+    });
+    $('#fetchBcvBtn')?.addEventListener('click', fetchAutomaticBcvRate);
+    $('#savePricingBtn')?.addEventListener('click', () => persistPricing(false));
+    $('#downloadPricingBtn')?.addEventListener('click', downloadPricingJson);
+
+    // Publish & Settings
+    $('#downloadJsonBtn')?.addEventListener('click', downloadCatalogJson);
+    $('#ghPublishBtn')?.addEventListener('click', publishToGitHub);
+
+    $('#resetCatalogBtn')?.addEventListener('click', () => {
+      if (!window.confirm('¿Descartar cambios locales y restaurar el catálogo oficial original?')) return;
+      localStorage.removeItem(STORAGE_OVERRIDE);
+      window.location.reload();
+    });
+
+    $('#savePinBtn')?.addEventListener('click', () => {
+      const pin = $('#newPinInput').value.trim();
+      if (!/^\d{4,8}$/.test(pin)) {
+        showToast('El PIN debe tener entre 4 y 8 dígitos numéricos');
+        return;
+      }
+      localStorage.setItem(STORAGE_PIN, pin);
+      $('#newPinInput').value = '';
+      showToast('Nuevo PIN guardado correctamente');
+    });
+  };
+
+  const init = async () => {
+    bindEvents();
+
+    if (sessionStorage.getItem(SESSION_UNLOCK) === '1') {
+      unlockAdmin();
+    }
+
+    const savedSheets = localStorage.getItem(STORAGE_SHEETS_URL) || '';
+    if (savedSheets && $('#sheetsUrlInput')) {
+      $('#sheetsUrlInput').value = savedSheets;
+    }
+
+    try {
+      // Load pricing_config.json + localStorage override
+      try {
+        const pRes = await fetch('data/pricing_config.json', { cache: 'no-cache' });
+        if (pRes.ok) {
+          const pData = await pRes.json();
+          state.pricing = { ...state.pricing, ...pData };
+        }
+      } catch { /* fallback defaults */ }
+      try {
+        const pLocal = JSON.parse(localStorage.getItem(STORAGE_PRICING) || 'null');
+        if (pLocal && typeof pLocal === 'object') {
+          state.pricing = { ...state.pricing, ...pLocal };
+        }
+      } catch { /* ignore */ }
+      renderPricingUI();
+
+      const res = await fetch('data/catalog.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      let data = await res.json();
+
+      try {
+        const overrideRaw = localStorage.getItem(STORAGE_OVERRIDE);
+        if (overrideRaw) {
+          const parsed = JSON.parse(overrideRaw);
+          if (parsed && Array.isArray(parsed.products)) data = parsed;
+        }
+      } catch { /* ignore */ }
+
+      state.catalog = data;
+      state.categories = data.categories || [];
+      state.products = data.products || [];
+
+      populateCategorySelects();
+      renderStats();
+      renderInventory();
+    } catch (err) {
+      console.error('Error cargando catálogo en Panel de Asesoras:', err);
+      $('#adminInventoryList').innerHTML = `<div class="status-banner is-err">Error cargando data/catalog.json. Abre la web mediante servidor local (ABRIR_WEB_VOTUM.bat).</div>`;
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
