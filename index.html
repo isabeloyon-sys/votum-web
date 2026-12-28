@@ -27,6 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles/editorial.css" />
+  <link rel="stylesheet" href="styles/apple_parallax.css" />
 
   <!-- Schema.org JSON-LD (SEO + GEO AI Search Optimization) -->
   <script type="application/ld+json">
@@ -182,6 +183,100 @@
   </header>
 
   <main id="top">
+    <!-- Apple iPhone-Style Scroll-Driven Parallax Set Deconstruction Showcase -->
+    <section class="apple-stage-track" id="appleParallaxTrack" aria-label="Experiencia interactiva de deconstrucción Votum">
+      <div class="apple-sticky-viewport" id="appleStickyViewport">
+        <!-- Minimalist Top Bar + Set Switcher -->
+        <div class="ap-topbar">
+          <span class="ap-studio-tag">Votum Studio &middot; Colección 2026</span>
+          <div class="ap-switcher" role="group" aria-label="Elegir set para deconstruir">
+            <button type="button" class="ap-switch-btn is-active" data-ap-set="0" aria-pressed="true">Set Indy</button>
+            <button type="button" class="ap-switch-btn" data-ap-set="1" aria-pressed="false">Set Fiore Sport</button>
+            <button type="button" class="ap-switch-btn" data-ap-set="2" aria-pressed="false">Pijama Durazno</button>
+          </div>
+          <a href="#coleccion" class="ap-skip-link">Catálogo 125 prendas &darr;</a>
+        </div>
+
+        <!-- Central Sticky Interactive Stage -->
+        <div class="ap-stage-canvas">
+          <!-- Centerpiece Garment Portrait -->
+          <div class="ap-hero-frame" id="apHeroFrame">
+            <img id="apHeroImg" src="assets/products/set-indy.webp" alt="Set Indy — Votum Store &amp; Sport" class="ap-hero-img crop-sport" />
+            <div class="ap-hero-scrim"></div>
+          </div>
+
+          <!-- Phase 1 (0%–25%): Dramatic Apple Reveal -->
+          <div class="ap-phase-reveal" id="apPhaseReveal">
+            <span class="ap-reveal-eyebrow" id="apRevealEyebrow">Votum Sport · Ingeniería en Silueta</span>
+            <h1 class="ap-reveal-title" id="apRevealTitle">Diseñado para moverte. <em>Pensado para destacar.</em></h1>
+            <p class="ap-reveal-sub" id="apRevealSub">Set Indy en tono piedra atemporal. Deconstruye cada capa al deslizar.</p>
+          </div>
+
+          <!-- Phase 2 (25%–70%): Exploded Multi-Depth Parallax Deconstruction -->
+          <div class="ap-exploded-layers" aria-hidden="true">
+            <div class="ap-layer-card ap-layer-top" id="apLayerTop">
+              <div class="ap-layer-zoom">
+                <img id="apTopImg" src="assets/products/set-indy.webp" alt="" />
+              </div>
+              <span class="ap-layer-kicker" id="apTopKicker">Capa 01 · Top &amp; Sujeción</span>
+              <h3 class="ap-layer-title" id="apTopTitle">Escote Halter Anatómico</h3>
+              <p class="ap-layer-desc" id="apTopDesc">Corte anatómico · Soporte sin marcas.</p>
+            </div>
+
+            <div class="ap-layer-card ap-layer-bottom" id="apLayerBottom">
+              <div class="ap-layer-zoom">
+                <img id="apBottomImg" src="assets/products/set-indy.webp" alt="" />
+              </div>
+              <span class="ap-layer-kicker" id="apBottomKicker">Capa 02 · Pantalón Tiro Alto</span>
+              <h3 class="ap-layer-title" id="apBottomTitle">Cintura Ajustable Wide-Leg</h3>
+              <p class="ap-layer-desc" id="apBottomDesc">Tiro alto moldeador · Cero transparencias.</p>
+            </div>
+
+            <div class="ap-layer-card ap-layer-fabric" id="apLayerFabric">
+              <span class="ap-layer-kicker" id="apFabricKicker">Capa 03 · Tejido &amp; Detalle</span>
+              <h3 class="ap-layer-title" id="apFabricTitle">Confort Segunda Piel</h3>
+              <p class="ap-layer-desc" id="apFabricDesc">Elástico en 4 direcciones con recuperación instantánea.</p>
+              <div class="ap-spec-pills" id="apSpecPills"></div>
+            </div>
+          </div>
+
+          <!-- Phase 3 (70%–100%): Re-Assembly & Direct Conversion Closer -->
+          <div class="ap-phase-closer" id="apPhaseCloser">
+            <span class="ap-layer-kicker" id="apCloserCat">Votum Sport · Set 2 Piezas</span>
+            <h2 class="ap-closer-title" id="apCloserTitle">Set Indy</h2>
+            <div class="ap-closer-price-row tnum">
+              <span class="ap-closer-price" id="apCloserPrice">$55.00</span>
+              <span class="ap-closer-divisas">Precio Especial Divisas</span>
+            </div>
+            <p class="ap-closer-note">Disponible también con Cashea Online (link vía WhatsApp) y Pago Móvil a Tasa Euro BCV.</p>
+            <div class="ap-closer-sizes" id="apCloserSizes"></div>
+            <div class="ap-closer-actions">
+              <button type="button" class="btn btn-light" id="apAddSetBtn">Agregar Set Completo a Tu Bolsa</button>
+              <a href="#coleccion" class="ap-explore-all">Explorar 125 prendas &darr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Progress Rail -->
+        <div class="ap-bottom-rail">
+          <div class="ap-rail-meta">
+            <div class="ap-phase-steps">
+              <span class="ap-step is-active">01 Revelación</span>
+              <span class="ap-step">02 Deconstrucción</span>
+              <span class="ap-step">03 Tu Set</span>
+            </div>
+            <span class="ap-scroll-cue" id="apScrollCue">Desliza para deconstruir &darr;</span>
+          </div>
+          <div class="ap-progress-track">
+            <div class="ap-progress-fill" id="apProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smooth Obsidian to Warm Alabaster Editorial Transition -->
+    <div class="apple-to-zara-bridge" aria-hidden="true"></div>
+
     <!-- Full-Bleed Editorial Hero (Zara / Massimo Dutti Diptych) -->
     <section class="hero" aria-label="Editorial Votum 2026">
       <div class="hero-panel">
@@ -197,7 +292,7 @@
         <div class="container">
           <div class="hero-content">
             <span class="eyebrow hero-eyebrow">San Cristóbal · C.C. Mykonos · Colección 2026</span>
-            <h1 class="display-title hero-title">Siluetas para tus <em>24 horas</em></h1>
+            <h2 class="display-title hero-title">Siluetas para tus <em>24 horas</em></h2>
             <p class="hero-subtitle">
               Moda femenina atemporal, alta compresión Votum Sport y pijamas Piel de Durazno. Precio Especial en divisas, Cashea online vía link y Pago Móvil por WhatsApp.
             </p>
@@ -684,5 +779,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/store.js" defer></script>
+  <script src="js/apple_parallax.js" defer></script>
 </body>
 </html>

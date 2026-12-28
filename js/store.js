@@ -1248,5 +1248,17 @@
     }
   };
 
+  /* Public API bridge for modular showcases (e.g., Apple Parallax Set Deconstruction) */
+  window.VotumStore = {
+    addProductBySku: (skuOrId, size, openBag = true) => {
+      const prod = findProductByRef(skuOrId);
+      if (!prod) return false;
+      addToCart(prod, size || (prod.sizes && prod.sizes[0]) || 'Única');
+      if (openBag) openBagDrawer();
+      return true;
+    },
+    openProduct: (skuOrId) => openProductModal(skuOrId)
+  };
+
   document.addEventListener('DOMContentLoaded', init);
 })();
