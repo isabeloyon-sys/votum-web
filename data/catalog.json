@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798569004472
+    "saved_at_ms": 1798569015434
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4029,7 +4029,7 @@
         }
       ],
       "stock": 3,
-      "total_stock": 3,
+      "total_stock": 6,
       "variants": [
         {
           "label": "Denim · Talla 3",
