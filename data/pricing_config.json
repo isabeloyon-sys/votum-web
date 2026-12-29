@@ -1,7 +1,7 @@
 {
-  "euro_bcv_rate": 1012.83,
+  "euro_bcv_rate": 1013.56,
   "cop_rate": 3500,
-  "pago_movil_factor_pct": 9.49,
+  "pago_movil_factor_pct": 9.76,
   "cashea_extra_pct": 5.0,
   "iva_pct": 16.0,
   "auto_live_fx": true,
@@ -21,7 +21,7 @@
     "Mercantil Panamá",
     "Bancolombia"
   ],
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "currency_basis": "Tasa oficial de Euro del día según el BCV",
   "source_document": "Tarifario de Facturación - VOTUM (Fina Business · Cierre exacto sin céntimos con IVA 16%)",
   "tarifario_fina": {
