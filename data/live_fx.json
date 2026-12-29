@@ -1,11 +1,11 @@
 {
   "euro_bcv": 1013.56,
   "cop_rate": 3500,
-  "pm_pct": 10.11,
-  "base_pct": 9.61,
+  "pm_pct": 9.82,
+  "base_pct": 9.32,
   "cushion_pct": 0.5,
   "schedule_vet": "08:00-20:00 VET",
-  "updated_vet": "2026-12-29 10:46 VET",
-  "updated_iso": "2026-12-29T14:46:29+00:00",
+  "updated_vet": "2026-12-29 11:44 VET",
+  "updated_iso": "2026-12-29T15:44:15+00:00",
   "mode": "auto-hourly-vet"
 }
