@@ -684,7 +684,7 @@
   /* -------------------- Filtering & Sorting (8 Clean Separated Categories · Sort Rank) -------------------- */
   const matchesCategory = (p, cat) => {
     if (cat === 'all') return true;
-    return p.category_slug === cat || p.category === cat || p.secondary_category === cat;
+    return p.category_slug === cat || p.category === cat;
   };
 
   const CATEGORY_VALUE_COPY = {
@@ -701,7 +701,7 @@
 
   const getModalValueNote = (p) => {
     const slug = p.category_slug || p.category || '';
-    if (slug === 'votum-sport' || p.brand_own || p.is_votum_sport) {
+    if (p.brand_own && slug === 'votum-sport') {
       return 'Marca Propia · Logo V — Control de abdomen y caderas, comodidad y seguridad para el gym y todo tu día.';
     }
     if (slug === 'deportivo') {
@@ -808,12 +808,15 @@
   };
 
   /* -------------------- Rendering: Ultra-Clean Zara Product Grid -------------------- */
-  const buildProductCard = (p) => {
+  const buildProductCard = (p, idx = 0) => {
     const avail = isAvailable(p);
     const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
     const title = formatDisplayTitle(p.name);
+    const imgPriorityAttrs = idx < 4
+      ? 'loading="eager" fetchpriority="high" decoding="async"'
+      : 'loading="lazy" decoding="async"';
 
-    const isOwn = Boolean(p.brand_own || p.is_votum_sport);
+    const isOwn = Boolean(p.brand_own && (p.category_slug === 'votum-sport' || p.category === 'votum-sport'));
     const badgeHtml = !avail
       ? `<span class="product-badge-soldout">Agotado</span>`
       : (isOwn ? `<span class="product-badge-own">Votum Sport</span>` : '');
@@ -837,7 +840,7 @@
       <article class="product-card ${avail ? '' : 'is-soldout'}" data-product-id="${p.id}" data-open-modal="${p.id}">
         <div class="product-media">
           ${badgeHtml}
-          <img src="${esc(p.image)}" alt="${esc(title)}" class="product-img" loading="lazy" decoding="async" />
+          <img src="${esc(p.image)}" alt="${esc(title)}" class="product-img" ${imgPriorityAttrs} />
           ${quickSizesHtml}
         </div>
         <div class="product-info">
@@ -853,7 +856,6 @@
     const grid = $('#productGrid');
     const meta = $('#resultsMeta');
     const progress = $('#catalogProgress');
-    const loadBtn = $('#loadMoreBtn');
     if (!grid) return;
 
     const total = state.filtered.length;
@@ -870,24 +872,15 @@
         </div>
       `;
       if (progress) progress.textContent = '';
-      if (loadBtn) loadBtn.hidden = true;
       return;
     }
 
-    const slice = state.filtered.slice(0, state.visibleCount);
-    grid.innerHTML = slice.map(buildProductCard).join('');
+    grid.innerHTML = state.filtered.map((p, idx) => buildProductCard(p, idx)).join('');
 
-    const remaining = total - slice.length;
     if (progress) {
-      progress.textContent = `Mostrando ${slice.length} de ${total} prendas`;
-    }
-    if (loadBtn) {
-      if (remaining > 0) {
-        loadBtn.hidden = false;
-        loadBtn.textContent = `Cargar más prendas (${remaining} restantes)`;
-      } else {
-        loadBtn.hidden = true;
-      }
+      progress.textContent = total === 1
+        ? '1 prenda en esta selección'
+        : `Mostrando todas las ${total} prendas`;
     }
   };
 
@@ -1224,7 +1217,11 @@
     $('#modalImg').src = p.image;
     $('#modalImg').alt = formatDisplayTitle(p.name);
     const ownBadge = $('#modalOwnBadge');
-    if (ownBadge) ownBadge.hidden = !Boolean(p.brand_own || p.is_votum_sport);
+    const isOwnModal = Boolean(p.brand_own && (p.category_slug === 'votum-sport' || p.category === 'votum-sport'));
+    if (ownBadge) {
+      ownBadge.hidden = !isOwnModal;
+      ownBadge.style.display = isOwnModal ? 'inline-block' : 'none';
+    }
     $('#modalTitle').textContent = formatDisplayTitle(p.name);
     $('#modalPrice').innerHTML = `${fmtUSD(p.price_usd)} <span class="price-tag-divisas" style="font-size:10px;">Precio Especial Divisas</span>`;
     const valNote = $('#modalValueNote');
@@ -1493,12 +1490,6 @@
     $('#catalogSort')?.addEventListener('change', (e) => {
       state.sortBy = e.target.value;
       applyFilters(true);
-    });
-
-    // Load More
-    $('#loadMoreBtn')?.addEventListener('click', () => {
-      state.visibleCount += PAGE_SIZE;
-      renderCatalog();
     });
 
     // Product Grid Delegation (Quick-Size Add, Mobile +, Modal Open, Reset)

@@ -521,6 +521,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 .product-media {
@@ -1178,6 +1180,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   background: var(--bg-cream);
   color: var(--ink-carbon);
 }
+.modal-own-badge[hidden] { display: none !important; }
 
 .modal-value-note {
   font-size: 12px;
