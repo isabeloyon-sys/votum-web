@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564440243
+    "saved_at_ms": 1798564588012
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2862,34 +2862,14 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 11,
+      "total_stock": 2,
       "variants": [
-        {
-          "label": "Rosa Rayas · Talla M",
-          "color": "Rosa Rayas",
-          "color_name": "Rosa Rayas",
-          "color_hex": "#E8B7C2",
-          "size": "M",
-          "stock": 2,
-          "sku": "VTM-0026-ROSARAYAS-M"
-        },
         {
           "label": "Rosa Rayas · Talla L",
           "color": "Rosa Rayas",
           "color_name": "Rosa Rayas",
-          "color_hex": "#E8B7C2",
           "size": "L",
-          "stock": 7,
-          "sku": "VTM-0026-ROSARAYAS-L"
-        },
-        {
-          "label": "Rosa Rayas · Talla XL",
-          "color": "Rosa Rayas",
-          "color_name": "Rosa Rayas",
-          "color_hex": "#E8B7C2",
-          "size": "XL",
-          "stock": 2,
-          "sku": "VTM-0026-ROSARAYAS-XL"
+          "stock": 2
         }
       ],
       "cashea_usd": 35,
@@ -2905,7 +2885,7 @@
       "sort_rank": 35,
       "category": "pijamas",
       "stock": 11,
-      "availability_summary": "Rosa Rayas: tallas M, L, XL"
+      "availability_summary": "Rosa Rayas talla L"
     },
     {
       "id": 35,
