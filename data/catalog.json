@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798576115663
+    "saved_at_ms": 1798576134838
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -371,7 +371,7 @@
       "badge_style": "sport",
       "is_featured": true,
       "description": "Set deportivo sin mangas y pantalón wide-leg de ajuste impecable. Color Beige talla S.",
-      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-mei-1-1798576102618.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-mei-1-1798576133013.jpg",
       "sizes": [
         "S"
       ],
@@ -409,7 +409,7 @@
       "stock": 1,
       "availability_summary": "Beige · Talla S",
       "images": [
-        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-mei-1-1798576102618.jpg"
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-mei-1-1798576133013.jpg"
       ]
     },
     {
