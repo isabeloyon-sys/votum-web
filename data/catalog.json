@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798574885908
+    "saved_at_ms": 1798574938875
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7496,42 +7496,19 @@
           "label": "Rosa · Talla M",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
           "size": "M",
-          "stock": 1,
-          "sku": "VTM-0098-ROSA-M"
+          "stock": 2
         },
         {
-          "label": "Rosa · Talla Única",
-          "color": "Rosa",
-          "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
-          "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0098-ROSA-NICA"
-        },
-        {
-          "label": "Verde Menta · Talla M",
+          "label": "Verde Menta",
           "color": "Verde Menta",
           "color_name": "Verde Menta",
-          "color_hex": "#A5CEB8",
-          "size": "M",
-          "stock": 1,
-          "sku": "VTM-0098-VERDEMENTA-M"
-        },
-        {
-          "label": "Verde Menta · Talla Única",
-          "color": "Verde Menta",
-          "color_name": "Verde Menta",
-          "color_hex": "#A5CEB8",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0098-VERDEMENTA-NICA"
+          "stock": 2
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 34.48,
       "cashea_usd": 40,
       "pago_movil_usd": 33,
       "subcategory_slug": "votum-sport",
@@ -7543,7 +7520,7 @@
       "sort_rank": 105,
       "category": "deportivo",
       "stock": 4,
-      "availability_summary": "Rosa tallas M, Única · Verde Menta tallas M, Única"
+      "availability_summary": "Rosa tallas M· Verde Menta tallas Única"
     },
     {
       "id": 122,
