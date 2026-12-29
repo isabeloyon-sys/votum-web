@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798563446196
+    "saved_at_ms": 1798563542020
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2323,43 +2323,21 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 5,
+      "total_stock": 3,
       "variants": [
-        {
-          "label": "Rosa Suave · Talla S",
-          "color": "Rosa Suave",
-          "color_name": "Rosa Suave",
-          "color_hex": "#E8B7C2",
-          "size": "S",
-          "stock": 5,
-          "sku": "VTM-0033-ROSASUAVE-S"
-        },
-        {
-          "label": "Rosa Suave · Talla M",
-          "color": "Rosa Suave",
-          "color_name": "Rosa Suave",
-          "color_hex": "#E8B7C2",
-          "size": "M",
-          "stock": 2,
-          "sku": "VTM-0033-ROSASUAVE-M"
-        },
         {
           "label": "Rosa Suave · Talla L",
           "color": "Rosa Suave",
           "color_name": "Rosa Suave",
-          "color_hex": "#E8B7C2",
           "size": "L",
-          "stock": 9,
-          "sku": "VTM-0033-ROSASUAVE-L"
+          "stock": 2
         },
         {
           "label": "Rosa Suave · Talla XL",
           "color": "Rosa Suave",
           "color_name": "Rosa Suave",
-          "color_hex": "#E8B7C2",
           "size": "XL",
-          "stock": 10,
-          "sku": "VTM-0033-ROSASUAVE-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 40,
@@ -2375,7 +2353,7 @@
       "sort_rank": 26,
       "category": "pijamas",
       "stock": 26,
-      "availability_summary": "Rosa Suave: tallas S, M, L, XL"
+      "availability_summary": "Rosa Suave: tallas L, XL"
     },
     {
       "id": 21,
