@@ -880,6 +880,53 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 .product-card:hover .product-img { transform: scale(1.03); }
 .product-card.is-soldout .product-img { filter: grayscale(0.45); opacity: 0.7; }
 
+/* Signature Zara / Massimo Dutti Hover Second-Angle Reveal & Gallery Dots */
+.product-img-hover {
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.42s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .product-card.has-multi-img:hover .product-img-hover {
+    opacity: 1;
+  }
+}
+
+.card-gallery-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(34, 28, 24, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover .card-gallery-dots { opacity: 0; }
+}
+
+.card-gallery-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(250, 247, 242, 0.5);
+}
+.card-gallery-dot.is-first {
+  background: #FAF7F2;
+  width: 6px;
+  height: 6px;
+}
+
 .product-badge-soldout {
   position: absolute;
   top: 8px;
@@ -1553,8 +1600,97 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   grid-template-columns: 1fr 1fr;
 }
 
-.modal-media { background: var(--bg-linen); aspect-ratio: 3 / 4; }
-.modal-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.modal-media-col {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-linen);
+}
+
+.modal-media {
+  position: relative;
+  background: var(--bg-linen);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  user-select: none;
+}
+.modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity 0.22s ease;
+}
+
+.modal-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(250, 247, 242, 0.88);
+  color: var(--ink-carbon);
+  border: 1px solid var(--hairline-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.modal-gallery-arrow[hidden] { display: none; }
+.modal-gallery-arrow:hover { background: var(--bg-alabaster); transform: translateY(-50%) scale(1.05); }
+.modal-gallery-arrow.is-prev { left: 10px; }
+.modal-gallery-arrow.is-next { right: 10px; }
+
+.modal-gallery-counter {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--bg-alabaster);
+  background: rgba(34, 28, 24, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.modal-gallery-counter[hidden] { display: none; }
+
+.modal-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  background: var(--bg-cream);
+  border-top: 1px solid var(--hairline);
+}
+.modal-thumbs[hidden] { display: none; }
+
+.modal-thumb-btn {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  background: var(--bg-linen);
+  opacity: 0.68;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.modal-thumb-btn:hover { opacity: 0.92; }
+.modal-thumb-btn.is-active {
+  opacity: 1;
+  border-color: var(--ink-carbon);
+}
+.modal-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
 
 .modal-body {
   padding: clamp(20px, 3vw, 34px);

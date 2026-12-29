@@ -52,8 +52,8 @@
     catFilter: 'all',
     statusFilter: 'all',
     visibleCount: ADMIN_PAGE_SIZE,
-    pendingAddImageDataUrl: '',
-    pendingEditImageDataUrl: '',
+    addPhotoSlots: ['', '', ''],
+    editPhotoSlots: ['', '', ''],
     editModalProduct: null,
     editAvailDirty: false,
     pendingDeleteId: null,
@@ -93,8 +93,67 @@
     return Number(p.total_stock ?? 1) > 0;
   };
 
-  /* -------------------- Image Compression Helper (max 900px, JPEG 0.86) -------------------- */
-  const compressImageFile = (file, maxWidth = 900, quality = 0.86) => new Promise((resolve, reject) => {
+  /* -------------------- Multi-Image Helpers (Max 3 Photos · Backward Compatible) -------------------- */
+  const MAX_PRODUCT_IMAGES = 3;
+
+  const getProductImages = (p) => {
+    const raw = (Array.isArray(p?.images) && p.images.length)
+      ? p.images
+      : (p?.image ? [p.image] : []);
+    const out = [];
+    for (const u of raw) {
+      const s = String(u || '').trim();
+      if (s && !out.includes(s)) out.push(s);
+      if (out.length >= MAX_PRODUCT_IMAGES) break;
+    }
+    return out;
+  };
+
+  const normalizeSlotsToImages = (slots, fallbackImg = 'assets/brand/hero-8.webp') => {
+    const out = [];
+    for (const u of (slots || [])) {
+      const s = String(u || '').trim();
+      if (s && !out.includes(s)) out.push(s);
+      if (out.length >= MAX_PRODUCT_IMAGES) break;
+    }
+    if (!out.length && fallbackImg) out.push(fallbackImg);
+    return out;
+  };
+
+  const syncProductImages = (p, imgs) => {
+    const clean = normalizeSlotsToImages(imgs, p?.image || 'assets/brand/hero-8.webp');
+    p.images = clean;
+    p.image = clean[0];
+    return clean;
+  };
+
+  const renderPhotoSlots = (containerSel, slotsArr, mode) => {
+    const wrap = $(containerSel);
+    if (!wrap) return;
+    const labels = ['Foto 1 (Principal)', 'Foto 2 (Opcional)', 'Foto 3 (Opcional)'];
+    wrap.innerHTML = [0, 1, 2].map((idx) => {
+      const src = String(slotsArr[idx] || '').trim();
+      const hasPhoto = Boolean(src);
+      return `
+        <div class="photo-slot-card ${hasPhoto ? 'has-photo' : ''}" data-slot-idx="${idx}">
+          <span class="photo-slot-label">${labels[idx]}</span>
+          <div class="photo-slot-preview">
+            ${hasPhoto ? `<img src="${esc(src)}" alt="${labels[idx]}" />` : '<span>Sin foto</span>'}
+          </div>
+          <div class="photo-slot-actions">
+            <label class="photo-slot-upload">
+              ${hasPhoto ? 'Cambiar' : 'Subir'}
+              <input type="file" accept="image/*" multiple data-slot-upload="${mode}" data-slot-idx="${idx}" style="display:none;" />
+            </label>
+            <button type="button" class="photo-slot-remove" data-slot-remove="${mode}" data-slot-idx="${idx}" ${hasPhoto ? '' : 'hidden'}>&times; Quitar</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  /* -------------------- Image Compression Helper (max 900px, JPEG 0.82) -------------------- */
+  const compressImageFile = (file, maxWidth = 900, quality = 0.82) => new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('No se pudo leer la foto'));
     reader.onload = () => {
@@ -453,17 +512,20 @@
       const sizesTxt = (p.sizes && p.sizes.length) ? p.sizes.join(', ') : 'Única';
       const availTxt = computeProductAvailabilityText(p);
       const stockNum = Number(p.total_stock ?? (avail ? 1 : 0));
+      const imgs = getProductImages(p);
+      const primaryImg = imgs[0] || p.image || 'assets/brand/hero-8.webp';
+      const photoBadge = imgs.length > 1 ? `<span class="inv-photo-count tnum">${imgs.length} fotos</span>` : '';
       return `
         <article class="inv-row ${avail ? '' : 'is-soldout'}" data-id="${p.id}">
           <div class="inv-thumb-col">
-            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="inv-thumb" id="thumb-${p.id}" loading="lazy" />
-            <label class="photo-replace-btn" title="Reemplazar foto desde galería">
+            <img src="${esc(primaryImg)}" alt="${esc(p.name)}" class="inv-thumb" id="thumb-${p.id}" loading="lazy" />
+            <label class="photo-replace-btn" title="Reemplazar foto principal desde galería">
               Cambiar Foto
               <input type="file" accept="image/*" data-replace-photo="${p.id}" style="display:none;" />
             </label>
           </div>
           <div>
-            <div class="inv-meta-top">${esc(p.sku || '')} &middot; ${esc(p.category_name)}</div>
+            <div class="inv-meta-top">${esc(p.sku || '')} &middot; ${esc(p.category_name)}${photoBadge}</div>
             <div class="inv-name">${esc(p.name)}</div>
             <div class="inv-avail-line" id="avail-line-${p.id}">${esc(availTxt)}</div>
             <div class="inv-inline-controls">
@@ -537,7 +599,9 @@
     const sizesText = $('#addSizesText')?.value.trim() || getSelectedSizes('#addSizePicker').join(', ');
     const availText = $('#addAvailabilitySummary')?.value.trim() || '';
     const stockNum = Math.max(0, parseInt($('#addStock')?.value || '5', 10) || 5);
-    const image = state.pendingAddImageDataUrl || photoUrl || 'assets/brand/hero-8.webp';
+    const mergedSlots = [...state.addPhotoSlots];
+    if (!mergedSlots[0] && photoUrl) mergedSlots[0] = photoUrl;
+    const cleanImgs = normalizeSlotsToImages(mergedSlots, 'assets/brand/hero-8.webp');
 
     const newProduct = {
       id: newId,
@@ -560,7 +624,8 @@
       badge_style: 'mocha',
       is_featured: true,
       description: desc || `Nueva prenda ${name} disponible en Votum Store & Sport.`,
-      image,
+      image: cleanImgs[0],
+      images: cleanImgs,
       sizes: ['Única'],
       variants: [],
       availability_summary: '',
@@ -579,8 +644,8 @@
     $('#addProductForm').reset();
     if ($('#addSizesText')) $('#addSizesText').value = 'S, M, L';
     syncSizePillsFromInput('#addSizesText', '#addSizePicker');
-    state.pendingAddImageDataUrl = '';
-    $('#addPhotoPreview').src = 'assets/brand/hero-8.webp';
+    state.addPhotoSlots = ['', '', ''];
+    renderPhotoSlots('#addPhotoSlots', state.addPhotoSlots, 'add');
     switchTab('inventory');
     triggerAutoPublishAfterMutation(`Prenda agregada: ${name}`);
   };
@@ -614,7 +679,10 @@
     const p = state.products.find((x) => Number(x.id) === Number(id));
     if (!p) return;
 
-    state.pendingEditImageDataUrl = '';
+    const existingImgs = getProductImages(p);
+    state.editPhotoSlots = [existingImgs[0] || '', existingImgs[1] || '', existingImgs[2] || ''];
+    renderPhotoSlots('#editPhotoSlots', state.editPhotoSlots, 'edit');
+
     state.editModalProduct = p;
     state.editAvailDirty = false;
     $('#editId').value = p.id;
@@ -638,7 +706,6 @@
       $('#editAvailabilitySummary').value = computeProductAvailabilityText(p);
     }
     $('#editDesc').value = p.description || '';
-    $('#editPhotoFile').value = '';
 
     $('#editModal').classList.add('is-open');
   };
@@ -684,11 +751,11 @@
     rebuildProductVariants(p, sizesText, availText, finalStock, availBool);
 
     p.description = $('#editDesc').value.trim();
-    if (state.pendingEditImageDataUrl) {
-      p.image = state.pendingEditImageDataUrl;
+    const updatedImgs = syncProductImages(p, state.editPhotoSlots);
+    if (updatedImgs[0] && updatedImgs[0].startsWith('data:image/')) {
       state.replacedPhotos[p.sku || `VTM-${String(p.id).padStart(4, '0')}`] = {
         relPath: `assets/products_updated/${p.slug || `prenda-${p.id}`}.jpg`,
-        dataUrl: state.pendingEditImageDataUrl
+        dataUrl: updatedImgs[0]
       };
     }
 
@@ -1262,6 +1329,63 @@
     return btoa(bin);
   };
 
+  /* Upload pending base64 product photos to GitHub static assets (ZERO base64 bloat in catalog.json!) */
+  const uploadPendingDataImagesToGitHub = async (explicitRepo, headers, statusBox) => {
+    const pendingJobs = [];
+    for (const p of state.products) {
+      const imgs = getProductImages(p);
+      imgs.forEach((src, idx) => {
+        if (typeof src === 'string' && src.startsWith('data:image/')) {
+          pendingJobs.push({ p, imgs, idx, src });
+        }
+      });
+    }
+    if (!pendingJobs.length) return 0;
+
+    const [owner, repoName] = String(explicitRepo || LIVE_GH_REPO).split('/');
+    const pagesBase = `https://${owner}.github.io/${repoName}`;
+    let uploaded = 0;
+
+    for (let i = 0; i < pendingJobs.length; i++) {
+      const job = pendingJobs[i];
+      if (statusBox) {
+        statusBox.textContent = `Subiendo foto ${i + 1}/${pendingJobs.length}...`;
+      }
+      const base64Data = job.src.split(',')[1];
+      if (!base64Data) continue;
+      const safeSlug = String(job.p.slug || job.p.sku || `prenda-${job.p.id}`)
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/^-|-$/g, '') || `prenda-${job.p.id}`;
+      const filename = `${safeSlug}-${job.idx + 1}-${Date.now()}.jpg`;
+      const relPath = `assets/products/uploads/${filename}`;
+      const imgApi = `https://api.github.com/repos/${explicitRepo}/contents/${relPath}`;
+
+      const putImg = await fetch(imgApi, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: `Panel Asesoras: subir foto ${job.idx + 1} de ${job.p.name}`,
+          content: base64Data
+        })
+      });
+      if (!putImg.ok) {
+        const errBody = await putImg.json().catch(() => ({}));
+        throw new Error(`Foto ${i + 1}: ${errBody.message || `HTTP ${putImg.status}`}`);
+      }
+      const publicUrl = `${pagesBase}/${relPath}`;
+      job.imgs[job.idx] = publicUrl;
+      syncProductImages(job.p, job.imgs);
+      uploaded++;
+    }
+
+    if (uploaded > 0) {
+      persistCatalog();
+      renderInventory();
+    }
+    return uploaded;
+  };
+
   const publishCatalogLive = async (explicitToken = null, explicitRepo = LIVE_GH_REPO, explicitPath = LIVE_GH_CATALOG_PATH, statusBoxSel = '#livePubStatus') => {
     persistCatalog();
     const box = $(statusBoxSel);
@@ -1294,6 +1418,11 @@
         Accept: 'application/vnd.github+json',
         'Content-Type': 'application/json'
       };
+
+      // Step 1: Upload any newly added compressed photos as static JPEGs (zero base64 bloat in catalog.json)
+      await uploadPendingDataImagesToGitHub(explicitRepo, headers, box);
+
+      if (box) box.textContent = 'Publicando catálogo actualizado en vivo...';
 
       let sha = undefined;
       const getRes = await fetch(apiBase, { headers });
@@ -1561,8 +1690,10 @@
         const p = state.products.find((x) => Number(x.id) === id);
         if (!p) return;
         try {
-          const dataUrl = await compressImageFile(file, 900, 0.86);
-          p.image = dataUrl;
+          const dataUrl = await compressImageFile(file, 900, 0.82);
+          const curImgs = getProductImages(p);
+          curImgs[0] = dataUrl;
+          syncProductImages(p, curImgs);
           const code = p.sku || `VTM-${String(p.id).padStart(4, '0')}`;
           state.replacedPhotos[code] = {
             relPath: `assets/products_updated/${p.slug || `prenda-${p.id}`}.jpg`,
@@ -1641,35 +1772,65 @@
       if (p) await publishCatalogLive();
     });
 
-    // Photo pickers with instant preview & compression
-    $('#addPhotoFile')?.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    // 3-Slot Mobile Multi-Photo Manager (Add & Edit, strictly max 3 photos!)
+    const handleSlotFiles = async (mode, startIdx, filesList) => {
+      const files = Array.from(filesList || []).slice(0, MAX_PRODUCT_IMAGES);
+      if (!files.length) return;
+      const slotsArr = mode === 'edit' ? state.editPhotoSlots : state.addPhotoSlots;
+      const containerSel = mode === 'edit' ? '#editPhotoSlots' : '#addPhotoSlots';
+
       try {
-        const dataUrl = await compressImageFile(file);
-        state.pendingAddImageDataUrl = dataUrl;
-        $('#addPhotoPreview').src = dataUrl;
-        showToast('Foto lista y optimizada');
+        let cursor = Number(startIdx) || 0;
+        for (const f of files) {
+          if (cursor >= MAX_PRODUCT_IMAGES) break;
+          const dataUrl = await compressImageFile(f, 900, 0.82);
+          slotsArr[cursor] = dataUrl;
+          cursor++;
+        }
+        // Compact empty leading slot cleanly while preserving up to 3 photos
+        const compacted = slotsArr.filter((x) => Boolean(String(x || '').trim())).slice(0, MAX_PRODUCT_IMAGES);
+        slotsArr[0] = compacted[0] || '';
+        slotsArr[1] = compacted[1] || '';
+        slotsArr[2] = compacted[2] || '';
+        renderPhotoSlots(containerSel, slotsArr, mode);
+        showToast(files.length > 1 ? `${Math.min(files.length, 3)} fotos optimizadas (máx. 3)` : 'Foto optimizada y lista');
       } catch (err) {
-        showToast(err.message);
+        showToast(err.message || 'No se pudo procesar la foto');
       }
+    };
+
+    const handleSlotRemove = (mode, idx) => {
+      const slotsArr = mode === 'edit' ? state.editPhotoSlots : state.addPhotoSlots;
+      const containerSel = mode === 'edit' ? '#editPhotoSlots' : '#addPhotoSlots';
+      slotsArr[idx] = '';
+      // Promote remaining photos cleanly so Foto 1 stays filled if Foto 2/3 exists
+      const compacted = slotsArr.filter((x) => Boolean(String(x || '').trim())).slice(0, MAX_PRODUCT_IMAGES);
+      slotsArr[0] = compacted[0] || '';
+      slotsArr[1] = compacted[1] || '';
+      slotsArr[2] = compacted[2] || '';
+      renderPhotoSlots(containerSel, slotsArr, mode);
+      showToast('Foto removida');
+    };
+
+    ['#addPhotoSlots', '#editPhotoSlots'].forEach((sel) => {
+      $(sel)?.addEventListener('change', (e) => {
+        const inp = e.target.closest('[data-slot-upload]');
+        if (!inp || !inp.files?.length) return;
+        handleSlotFiles(inp.dataset.slotUpload, Number(inp.dataset.slotIdx), inp.files);
+        inp.value = '';
+      });
+      $(sel)?.addEventListener('click', (e) => {
+        const remBtn = e.target.closest('[data-slot-remove]');
+        if (!remBtn) return;
+        handleSlotRemove(remBtn.dataset.slotRemove, Number(remBtn.dataset.slotIdx));
+      });
     });
 
-    $('#addPhotoUrl')?.addEventListener('input', (e) => {
+    $('#addPhotoUrl')?.addEventListener('change', (e) => {
       const val = e.target.value.trim();
-      if (val && !state.pendingAddImageDataUrl) {
-        $('#addPhotoPreview').src = val;
-      }
-    });
-
-    $('#editPhotoFile')?.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        state.pendingEditImageDataUrl = await compressImageFile(file);
-        showToast('Nueva foto lista para guardar');
-      } catch (err) {
-        showToast(err.message);
+      if (val && !state.addPhotoSlots[0]) {
+        state.addPhotoSlots[0] = val;
+        renderPhotoSlots('#addPhotoSlots', state.addPhotoSlots, 'add');
       }
     });
 
@@ -1806,6 +1967,7 @@
       state.products = data.products || [];
 
       if ($('#ghRepo') && !$('#ghRepo').value) $('#ghRepo').value = LIVE_GH_REPO;
+      renderPhotoSlots('#addPhotoSlots', state.addPhotoSlots, 'add');
       syncLivePubUI();
       populateCategorySelects();
       renderStats();

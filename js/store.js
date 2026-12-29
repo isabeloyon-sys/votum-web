@@ -60,6 +60,8 @@
     giftWrap: false,
     modalProduct: null,
     modalSize: null,
+    modalImages: [],
+    modalImgIdx: 0,
     toastTimer: null,
     reserveInterval: null,
     spTimeout: null,
@@ -148,6 +150,21 @@
     }
     return DEFAULT_PRICING.cop_rate;
   };
+
+  const getProductImages = (p) => {
+    const raw = (Array.isArray(p?.images) && p.images.length)
+      ? p.images
+      : (p?.image ? [p.image] : []);
+    const out = [];
+    for (const u of raw) {
+      const s = String(u || '').trim();
+      if (s && !out.includes(s)) out.push(s);
+      if (out.length >= 3) break;
+    }
+    return out;
+  };
+
+  const getProductPrimaryImage = (p) => getProductImages(p)[0] || p?.image || 'assets/brand/hero-8.webp';
 
   const getProductCode = (p) => {
     if (p && p.sku) return String(p.sku).trim();
@@ -769,7 +786,7 @@
         category_name: product.category_name,
         price_usd: Number(product.price_usd || 0),
         size: chosenSize,
-        image: product.image,
+        image: getProductPrimaryImage(product),
         qty: 1
       });
     }
@@ -934,6 +951,9 @@
     const avail = isAvailable(p);
     const variants = getAvailableVariants(p);
     const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
+    const imgs = getProductImages(p);
+    const primaryImg = imgs[0] || 'assets/brand/hero-8.webp';
+    const hoverImg = imgs.length > 1 ? imgs[1] : null;
     const title = formatDisplayTitle(p.name);
     const imgPriorityAttrs = idx < 4
       ? 'loading="eager" fetchpriority="high" decoding="async"'
@@ -952,6 +972,14 @@
     const availSummary = getAvailabilitySummary(p);
     const availSummaryHtml = availSummary
       ? `<p class="product-availability">${esc(availSummary)}</p>`
+      : '';
+
+    const hoverImgHtml = hoverImg
+      ? `<img src="${esc(hoverImg)}" alt="${esc(title)} — vista 2" class="product-img product-img-hover" loading="lazy" decoding="async" />`
+      : '';
+
+    const dotsHtml = imgs.length > 1
+      ? `<div class="card-gallery-dots" aria-hidden="true">${imgs.map((_, i) => `<span class="card-gallery-dot ${i === 0 ? 'is-first' : ''}"></span>`).join('')}</div>`
       : '';
 
     const quickChoices = variants.length
@@ -975,10 +1003,12 @@
     ` : '';
 
     return `
-      <article class="product-card ${avail ? '' : 'is-soldout'}" data-product-id="${p.id}" data-open-modal="${p.id}">
+      <article class="product-card ${avail ? '' : 'is-soldout'} ${imgs.length > 1 ? 'has-multi-img' : ''}" data-product-id="${p.id}" data-open-modal="${p.id}">
         <div class="product-media">
           ${badgeHtml}
-          <img src="${esc(p.image)}" alt="${esc(title)}" class="product-img" ${imgPriorityAttrs} />
+          <img src="${esc(primaryImg)}" alt="${esc(title)}" class="product-img" ${imgPriorityAttrs} />
+          ${hoverImgHtml}
+          ${dotsHtml}
           ${quickSizesHtml}
         </div>
         <div class="product-info">
@@ -1375,6 +1405,27 @@
     }
   };
 
+  const renderModalGalleryImage = (idx) => {
+    const imgs = state.modalImages;
+    if (!imgs.length) return;
+    const nextIdx = ((idx % imgs.length) + imgs.length) % imgs.length;
+    state.modalImgIdx = nextIdx;
+    const imgEl = $('#modalImg');
+    if (imgEl) {
+      imgEl.src = imgs[nextIdx];
+      imgEl.alt = `${formatDisplayTitle(state.modalProduct?.name || 'Prenda Votum')} (${nextIdx + 1}/${imgs.length})`;
+    }
+    const counterEl = $('#modalImgCounter');
+    if (counterEl) {
+      counterEl.textContent = `${nextIdx + 1} / ${imgs.length}`;
+    }
+    $$('#modalThumbs .modal-thumb-btn').forEach((btn, i) => {
+      const active = i === nextIdx;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+  };
+
   const openProductModal = (productRef) => {
     const p = findProductByRef(productRef);
     if (!p) return;
@@ -1386,8 +1437,29 @@
       ? getVariantLabel(variants[0])
       : sizes[0];
 
-    $('#modalImg').src = p.image;
-    $('#modalImg').alt = formatDisplayTitle(p.name);
+    const imgs = getProductImages(p);
+    state.modalImages = imgs.length ? imgs : ['assets/brand/hero-8.webp'];
+    state.modalImgIdx = 0;
+
+    const hasMulti = state.modalImages.length > 1;
+    const prevBtn = $('#modalPrevImg');
+    const nextBtn = $('#modalNextImg');
+    const counterEl = $('#modalImgCounter');
+    const thumbsEl = $('#modalThumbs');
+    if (prevBtn) prevBtn.hidden = !hasMulti;
+    if (nextBtn) nextBtn.hidden = !hasMulti;
+    if (counterEl) counterEl.hidden = !hasMulti;
+    if (thumbsEl) {
+      thumbsEl.hidden = !hasMulti;
+      thumbsEl.innerHTML = hasMulti
+        ? state.modalImages.map((src, i) => `
+            <button type="button" role="tab" aria-selected="${i === 0}" class="modal-thumb-btn ${i === 0 ? 'is-active' : ''}" data-modal-thumb="${i}" aria-label="Ver foto ${i + 1}">
+              <img src="${esc(src)}" alt="Vista ${i + 1}" loading="lazy" />
+            </button>
+          `).join('')
+        : '';
+    }
+    renderModalGalleryImage(0);
     const ownBadge = $('#modalOwnBadge');
     const isOwnModal = Boolean(p.brand_own && (p.category_slug === 'votum-sport' || p.category === 'votum-sport'));
     if (ownBadge) {
@@ -1727,6 +1799,36 @@
         openProductModal(modalTrigger.dataset.openModal);
       }
     });
+
+    // Product Detail Modal Gallery (Arrows, Thumbnails & iPhone Swipe)
+    $('#modalPrevImg')?.addEventListener('click', () => renderModalGalleryImage(state.modalImgIdx - 1));
+    $('#modalNextImg')?.addEventListener('click', () => renderModalGalleryImage(state.modalImgIdx + 1));
+    $('#modalThumbs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-modal-thumb]');
+      if (!btn) return;
+      renderModalGalleryImage(Number(btn.dataset.modalThumb));
+    });
+    const modalMediaStage = $('#modalMediaStage');
+    if (modalMediaStage) {
+      let mTouchX = 0;
+      let mTouchY = 0;
+      modalMediaStage.addEventListener('touchstart', (e) => {
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        mTouchX = t.clientX;
+        mTouchY = t.clientY;
+      }, { passive: true });
+      modalMediaStage.addEventListener('touchend', (e) => {
+        if (state.modalImages.length <= 1) return;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - mTouchX;
+        const dy = t.clientY - mTouchY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          renderModalGalleryImage(dx < 0 ? state.modalImgIdx + 1 : state.modalImgIdx - 1);
+        }
+      }, { passive: true });
+    }
 
     // Product Detail Modal Actions
     $('#modalSizes')?.addEventListener('click', (e) => {
