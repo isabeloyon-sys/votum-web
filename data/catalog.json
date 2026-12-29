@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798563542020
+    "saved_at_ms": 1798563821321
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2384,43 +2384,28 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 26,
+      "total_stock": 5,
       "variants": [
         {
           "label": "Rosa Estampado · Talla S",
           "color": "Rosa Estampado",
           "color_name": "Rosa Estampado",
-          "color_hex": "#E8B7C2",
           "size": "S",
-          "stock": 5,
-          "sku": "VTM-0021-ROSAESTAMP-S"
-        },
-        {
-          "label": "Rosa Estampado · Talla M",
-          "color": "Rosa Estampado",
-          "color_name": "Rosa Estampado",
-          "color_hex": "#E8B7C2",
-          "size": "M",
-          "stock": 2,
-          "sku": "VTM-0021-ROSAESTAMP-M"
+          "stock": 2
         },
         {
           "label": "Rosa Estampado · Talla L",
           "color": "Rosa Estampado",
           "color_name": "Rosa Estampado",
-          "color_hex": "#E8B7C2",
           "size": "L",
-          "stock": 9,
-          "sku": "VTM-0021-ROSAESTAMP-L"
+          "stock": 2
         },
         {
           "label": "Rosa Estampado · Talla XL",
           "color": "Rosa Estampado",
           "color_name": "Rosa Estampado",
-          "color_hex": "#E8B7C2",
           "size": "XL",
-          "stock": 10,
-          "sku": "VTM-0021-ROSAESTAMP-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 40,
@@ -2436,7 +2421,7 @@
       "sort_rank": 27,
       "category": "pijamas",
       "stock": 26,
-      "availability_summary": "Rosa Estampado: tallas S, M, L, XL"
+      "availability_summary": "Rosa Estampado: tallas S, L, XL"
     },
     {
       "id": 46,
