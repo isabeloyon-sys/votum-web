@@ -19,6 +19,7 @@
 
   const DEFAULT_PRICING = {
     euro_bcv_rate: 1012.83,
+    cop_rate: 3500,
     pago_movil_factor_pct: 10.0,
     cashea_extra_pct: 5.0,
     iva_pct: 16.0,
@@ -452,6 +453,7 @@
     const [ip, dp] = round2(n).toFixed(2).split('.');
     return `${ip.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dp}`;
   };
+  const fmtCOPInt = (n) => Math.round(Number(n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
   const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -489,6 +491,7 @@
 
   const renderPricingUI = () => {
     const staticEuro = Number(state.pricing.euro_bcv_rate ?? DEFAULT_PRICING.euro_bcv_rate);
+    const copRate = Number(state.pricing.cop_rate ?? DEFAULT_PRICING.cop_rate);
     const staticPmPct = Number(state.pricing.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
     const casheaExtraPct = Number(state.pricing.cashea_extra_pct ?? DEFAULT_PRICING.cashea_extra_pct);
     const ivaPct = Number(state.pricing.iva_pct ?? DEFAULT_PRICING.iva_pct);
@@ -499,6 +502,7 @@
     const capPct = Number(state.pricing.pm_max_cap_pct ?? 35.0);
 
     if ($('#euroBcvInput')) $('#euroBcvInput').value = staticEuro.toFixed(2);
+    if ($('#copRateInput')) $('#copRateInput').value = String(Math.round(copRate));
     if ($('#pmFactorInput')) $('#pmFactorInput').value = String(staticPmPct);
     if ($('#casheaExtraInput')) $('#casheaExtraInput').value = String(casheaExtraPct);
     if ($('#ivaPctInput')) $('#ivaPctInput').value = String(ivaPct);
@@ -558,14 +562,17 @@
     if (preview) {
       const s50 = calcSampleFina(50, effEuro, effPm, effCasheaPm, casheaExtraPct, ivaPct);
       const s30 = calcSampleFina(30, effEuro, effPm, effCasheaPm, casheaExtraPct, ivaPct);
+      const cop50 = fmtCOPInt(50 * copRate);
+      const cop30 = fmtCOPInt(30 * copRate);
       preview.innerHTML =
-        `Prenda <strong>$50</strong> &rarr; Divisas: <strong>$50,00</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s50.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s50.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s50.casheaBs)}</strong>)<br />` +
-        `Prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s30.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s30.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s30.casheaBs)}</strong>)`;
+        `Prenda <strong>$50</strong> &rarr; Divisas: <strong>$50,00</strong> | Pesos: <strong>$${cop50} COP</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s50.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s50.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s50.casheaBs)}</strong>)<br />` +
+        `Prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pesos: <strong>$${cop30} COP</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s30.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s30.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s30.casheaBs)}</strong>)`;
     }
   };
 
   const readPricingFromInputs = () => {
     const euroRate = parseFloat($('#euroBcvInput')?.value);
+    const copRate = parseFloat($('#copRateInput')?.value);
     const pmPct = parseFloat($('#pmFactorInput')?.value);
     const casheaExtraPct = parseFloat($('#casheaExtraInput')?.value);
     const ivaPct = parseFloat($('#ivaPctInput')?.value);
@@ -576,6 +583,7 @@
       ...DEFAULT_PRICING,
       ...state.pricing,
       euro_bcv_rate: Number.isNaN(euroRate) ? DEFAULT_PRICING.euro_bcv_rate : Math.max(0, euroRate),
+      cop_rate: Number.isNaN(copRate) ? DEFAULT_PRICING.cop_rate : Math.max(500, Math.round(copRate)),
       pago_movil_factor_pct: Number.isNaN(pmPct) ? DEFAULT_PRICING.pago_movil_factor_pct : Math.max(0, pmPct),
       cashea_extra_pct: Number.isNaN(casheaExtraPct) ? DEFAULT_PRICING.cashea_extra_pct : Math.max(0, casheaExtraPct),
       iva_pct: Number.isNaN(ivaPct) ? DEFAULT_PRICING.iva_pct : Math.max(0, ivaPct),
@@ -1159,8 +1167,8 @@
       showToast('Google Sheets desconectado');
     });
 
-    // Daily Euro BCV & 1-Hour Live FX controls
-    ['#euroBcvInput', '#pmFactorInput', '#casheaExtraInput', '#ivaPctInput', '#pmCushionInput', '#pmFloorInput', '#pmCapInput'].forEach((sel) => {
+    // Daily Euro BCV, COP & 1-Hour Live FX controls
+    ['#euroBcvInput', '#copRateInput', '#pmFactorInput', '#casheaExtraInput', '#ivaPctInput', '#pmCushionInput', '#pmFloorInput', '#pmCapInput'].forEach((sel) => {
       $(sel)?.addEventListener('input', () => { readPricingFromInputs(); renderPricingUI(); });
     });
     ['#autoLiveFxToggle', '#casheaLiveToggle'].forEach((sel) => {

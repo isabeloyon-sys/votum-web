@@ -17,6 +17,7 @@
 
   const DEFAULT_PRICING = {
     euro_bcv_rate: 1012.83,
+    cop_rate: 3500,
     pago_movil_factor_pct: 10.0,
     cashea_extra_pct: 5.0,
     iva_pct: 16.0,
@@ -39,6 +40,7 @@
     products: [],
     filtered: [],
     pricing: { ...DEFAULT_PRICING },
+    hasLocalCopOverride: false,
     liveFx: null,
     activeCategory: 'all',
     activeSize: 'ALL',
@@ -83,6 +85,23 @@
   const fmtBs = (n) => `Bs. ${fmtVENum(n)}`;
 
   const fmtRef = (n) => `Ref. ${fmtVENum(n)}`;
+
+  const fmtCOPInt = (n) => Math.round(Number(n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+  const fmtCOP = (n) => `$${fmtCOPInt(n)} COP`;
+
+  const getActiveCopRate = () => {
+    if (state.hasLocalCopOverride && Number(state.pricing?.cop_rate) > 0) {
+      return Number(state.pricing.cop_rate);
+    }
+    if (state.liveFx && Number(state.liveFx.cop_rate) > 0) {
+      return Number(state.liveFx.cop_rate);
+    }
+    if (Number(state.pricing?.cop_rate) > 0) {
+      return Number(state.pricing.cop_rate);
+    }
+    return DEFAULT_PRICING.cop_rate;
+  };
 
   const getProductCode = (p) => {
     if (p && p.sku) return String(p.sku).trim();
@@ -204,6 +223,7 @@
             : computeEffectiveLivePmPct(feedPm, true);
           const payload = {
             euro_bcv: euroBcv,
+            cop_rate: Number(d?.cop_rate) > 0 ? Number(d.cop_rate) : undefined,
             raw_pct: rawBase != null ? round2(rawBase) : round2(feedPm),
             live_pm_pct: livePmPct,
             updated_vet: d.updated_vet || '',
@@ -846,7 +866,8 @@
     const shippingLabels = {
       pickup: 'Retiro en Tienda',
       delivery: 'A coordinar según zona',
-      nacional: 'Cobro a destino (MRW / Zoom)'
+      nacional: 'Cobro a destino (MRW / Zoom)',
+      colombia: 'Interrapidísimo (2 veces/semana)'
     };
 
     return {
@@ -939,6 +960,8 @@
     const noteEl = $('#paymentMethodNote');
 
     const p3 = calcCartOption3Pricing(state.cart, shippingCost);
+    const copRate = getActiveCopRate();
+    const copTotal = Math.round(total * copRate);
     const methodsList = (state.pricing?.divisas_methods || DEFAULT_PRICING.divisas_methods).join(', ');
 
     if (subEl) subEl.textContent = fmtUSD(subtotal);
@@ -951,6 +974,17 @@
       if (totLabel) totLabel.textContent = 'Total · Precio Especial Divisas';
       if (totEl) totEl.textContent = fmtUSD(total);
       if (secRow) secRow.hidden = true;
+    } else if (state.paymentMode === 'cop') {
+      if (noteEl) {
+        noteEl.innerHTML = `<strong>Pesos Colombianos (COP):</strong> Efectivo COP o Bancolombia &middot; Tasa frontera ${fmtCOPInt(copRate)} COP/$.`;
+      }
+      if (totLabel) totLabel.textContent = 'Total Pesos (COP)';
+      if (totEl) totEl.textContent = fmtCOP(copTotal);
+      if (secRow && secLabel && secVal) {
+        secRow.hidden = false;
+        secLabel.textContent = `Equivalente · Tasa frontera ${fmtCOPInt(copRate)} COP/$ · Efectivo COP o Bancolombia`;
+        secVal.textContent = `Ref. $${fmtVENum(total)} USD`;
+      }
     } else if (state.paymentMode === 'pagomovil') {
       if (noteEl) {
         noteEl.innerHTML = `<strong>Pago Móvil · Precio Regular:</strong> Calculado a Tasa Euro BCV del día (${fmtVENum(p3.euroRate)} Bs).`;
@@ -993,8 +1027,9 @@
 
     const deliveryNames = {
       pickup: 'Retiro en Tienda',
-      delivery: 'Delivery en la ciudad (según zona)',
-      nacional: 'Envío Nacional por MRW o Zoom'
+      delivery: 'Delivery en San Cristóbal (según zona)',
+      nacional: 'Envío Nacional (MRW o Zoom)',
+      colombia: 'Envío a Colombia — Interrapidísimo (2 veces/semana)'
     };
 
     const lines = [
@@ -1016,6 +1051,13 @@
       lines.push(`Total a pagar: *${fmtUSD(total)} USD*`);
       lines.push('');
       lines.push('¿Me confirman disponibilidad y los datos para concretar el pago en divisas?');
+    } else if (state.paymentMode === 'cop') {
+      const copRate = getActiveCopRate();
+      const copTotal = Math.round(total * copRate);
+      lines.push('Método de pago: *Pesos Colombianos (COP — Efectivo COP o Bancolombia)*');
+      lines.push(`Total estimado: *${fmtCOP(copTotal)}* (Ref. $${fmtVENum(total)} · Tasa ${fmtCOPInt(copRate)} COP/$)`);
+      lines.push('');
+      lines.push('¿Me confirman disponibilidad y los datos para concretar el pago en Pesos Colombianos?');
     } else if (state.paymentMode === 'pagomovil') {
       lines.push('Método de pago: *Pago Móvil — Precio Regular (Tasa Euro BCV del día)*');
       lines.push(`Total a pagar: *${fmtBs(p3.pmBs)}*`);
@@ -1327,6 +1369,7 @@
         const pLocal = JSON.parse(localStorage.getItem(STORAGE_PRICING) || 'null');
         if (pLocal && typeof pLocal === 'object') {
           state.pricing = { ...state.pricing, ...pLocal };
+          if (Number(pLocal.cop_rate) > 0) state.hasLocalCopOverride = true;
         }
       } catch { /* ignore */ }
 

@@ -46,7 +46,7 @@
         "taxID": "V-24781422-8",
         "priceRange": "$1 - $160 USD",
         "currenciesAccepted": "USD, VES, COP",
-        "paymentAccepted": "Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá, Bancolombia, Cashea (Tienda y Online vía WhatsApp), Pago Móvil (Tasa Euro BCV del día), Punto de Venta",
+        "paymentAccepted": "Efectivo USD, Pesos Colombianos (COP), Zelle, Zinli, Binance, Mercantil Panamá, Bancolombia, Cashea (Tienda y Online vía WhatsApp), Pago Móvil (Tasa Euro BCV del día), Punto de Venta",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Barrio Obrero, frente a KAKAO 40, C.C. (entras por MYKONOS, subes al segundo piso, al lado de la sala de spinning)",
@@ -90,7 +90,7 @@
             "name": "¿Qué métodos de pago aceptan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia). Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día)."
+              "text": "Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia) y Pesos Colombianos (COP en efectivo o Bancolombia). Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día)."
             }
           },
           {
@@ -98,7 +98,7 @@
             "name": "¿Cómo funcionan los envíos y retiros?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Concreta tu compra por WhatsApp para Retiro en Tienda, Delivery en la ciudad (según zona) o Envío Nacional por MRW o Zoom a toda Venezuela."
+              "text": "Concreta tu compra por WhatsApp para Retiro en Tienda, Delivery en San Cristóbal (según zona), Envío Nacional por MRW o Zoom, y Envíos a Colombia por Interrapidísimo (2 veces por semana)."
             }
           },
           {
@@ -263,7 +263,7 @@
             </div>
             <div class="store-info-row">
               <span class="store-info-icon" aria-hidden="true">📦</span>
-              <span>Concreta por WhatsApp: Retiro en Tienda &middot; Delivery en la ciudad (según zona) &middot; Envíos MRW o Zoom.</span>
+              <span>Concreta por WhatsApp: Retiro en Tienda &middot; Delivery San Cristóbal (según zona) &middot; Venezuela (MRW o Zoom) &middot; Colombia por Interrapidísimo (2 veces/semana).</span>
             </div>
           </div>
 
@@ -286,7 +286,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia). Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día).
+              Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia) y Pesos Colombianos (Efectivo COP o Bancolombia). Disponible también con Cashea (en tienda u online por link vía WhatsApp) y Pago Móvil a Precio Regular (Tasa Euro BCV del día).
             </div>
           </div>
 
@@ -296,7 +296,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              Concreta tu pedido por WhatsApp para Retiro en Tienda, Delivery en la ciudad (según zona) o Envío Nacional por MRW o Zoom a toda Venezuela.
+              Concreta tu pedido por WhatsApp para Retiro en Tienda, Delivery en San Cristóbal (según zona), Envíos Nacionales por MRW o Zoom, y Envíos a Colombia por Interrapidísimo (2 veces por semana).
             </div>
           </div>
 
@@ -406,6 +406,10 @@
               <span class="payment-pill-title">Divisas</span>
               <span class="payment-pill-sub">Precio Especial</span>
             </button>
+            <button type="button" class="payment-pill" data-pay-mode="cop" aria-checked="false">
+              <span class="payment-pill-title">Pesos (COP)</span>
+              <span class="payment-pill-sub">Efectivo / Bancolombia</span>
+            </button>
             <button type="button" class="payment-pill" data-pay-mode="pagomovil" aria-checked="false">
               <span class="payment-pill-title">Pago Móvil</span>
               <span class="payment-pill-sub">Bolívares (Bs)</span>
@@ -424,8 +428,9 @@
           <label for="deliverySelect">Entrega</label>
           <select id="deliverySelect" class="checkout-select">
             <option value="pickup">Retiro en Tienda</option>
-            <option value="delivery">Delivery en la ciudad (según zona)</option>
-            <option value="nacional">Envío Nacional por MRW o Zoom</option>
+            <option value="delivery">Delivery en San Cristóbal (según zona)</option>
+            <option value="nacional">Envío Nacional (MRW o Zoom)</option>
+            <option value="colombia">Envío a Colombia — Interrapidísimo (2 veces/semana)</option>
           </select>
         </div>
       </div>
@@ -465,7 +470,7 @@
       <div class="modal-body">
         <h2 class="modal-title" id="modalTitle"></h2>
         <div class="modal-price tnum" id="modalPrice"></div>
-        <p class="modal-cashea">Cashea online y Pago Móvil disponibles.</p>
+        <p class="modal-cashea">Pesos (COP), Cashea online y Pago Móvil disponibles.</p>
 
         <div class="modal-label">
           <span>Talla</span>

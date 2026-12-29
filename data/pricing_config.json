@@ -1,5 +1,6 @@
 {
   "euro_bcv_rate": 1012.83,
+  "cop_rate": 3500,
   "pago_movil_factor_pct": 9.49,
   "cashea_extra_pct": 5.0,
   "iva_pct": 16.0,
@@ -216,6 +217,5 @@
       "subtotal_fina": 0.86,
       "total_iva": 1.0
     }
-  },
-  "cop_rate": 3500
+  }
 }
