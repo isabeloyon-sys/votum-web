@@ -1805,11 +1805,17 @@
 
   let heroCurrent = 0;
   let heroTimer = null;
-  let heroManual = false;
-  let heroPaused = false;
-  const HERO_DURATION_MS = 6500;
+  const HERO_DURATION_MS = 5000;
 
-  const renderHeroAct = (idx, isManual = false) => {
+  const restartHeroAutoTimer = () => {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => {
+      if (document.hidden) return;
+      renderHeroAct(heroCurrent + 1, false);
+    }, HERO_DURATION_MS);
+  };
+
+  const renderHeroAct = (idx, resetTimer = false) => {
     const heroEl = $('#editorialHero');
     if (!heroEl) return;
 
@@ -1824,7 +1830,7 @@
       slide.setAttribute('aria-hidden', String(!active));
     });
 
-    // Update chapter buttons & restart progress bar cleanly
+    // Update chapter buttons & restart 5s progress bar cleanly
     $$('#heroChapters .hero-chapter-btn').forEach((btn, i) => {
       const active = i === nextIdx;
       btn.classList.remove('is-active');
@@ -1858,22 +1864,18 @@
       if (idxEl) idxEl.textContent = act.indexLabel;
     };
 
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (stage && !reducedMotion && isManual !== null) {
+    if (stage && resetTimer !== null) {
       stage.classList.add('is-switching');
       setTimeout(() => {
         applyCopy();
         stage.classList.remove('is-switching');
-      }, 160);
+      }, 150);
     } else {
       applyCopy();
     }
 
-    if (isManual) {
-      heroManual = true;
-      heroEl.classList.add('is-manual');
-      clearInterval(heroTimer);
-      heroTimer = null;
+    if (resetTimer) {
+      restartHeroAutoTimer();
     }
   };
 
@@ -1881,10 +1883,9 @@
     const heroEl = $('#editorialHero');
     if (!heroEl) return;
 
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     renderHeroAct(0, null);
 
-    // Chapter tabs click
+    // Chapter tabs click: jump immediately & keep auto-advancing cleanly from fresh 5s timer
     $('#heroChapters')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-hero-slide]');
       if (!btn) return;
@@ -1897,19 +1898,7 @@
       jumpToCategory(cat);
     });
 
-    // Pause on hover (desktop)
-    heroEl.addEventListener('mouseenter', () => {
-      if (heroManual) return;
-      heroPaused = true;
-      heroEl.classList.add('is-paused');
-    });
-    heroEl.addEventListener('mouseleave', () => {
-      if (heroManual) return;
-      heroPaused = false;
-      heroEl.classList.remove('is-paused');
-    });
-
-    // Smooth touch swipe left/right on mobile
+    // Smooth touch swipe left/right on mobile (resets 5s timer and continues auto-advancing)
     let touchStartX = 0;
     let touchStartY = 0;
     heroEl.addEventListener('touchstart', (e) => {
@@ -1929,15 +1918,8 @@
       }
     }, { passive: true });
 
-    // Gentle 6.5s auto crossfade (unless reduced motion)
-    if (!reducedMotion) {
-      heroTimer = setInterval(() => {
-        if (heroManual || heroPaused || document.hidden) return;
-        renderHeroAct(heroCurrent + 1, false);
-      }, HERO_DURATION_MS);
-    } else {
-      heroEl.classList.add('is-manual');
-    }
+    // Always-on smooth 5s auto rotation (even on Windows laptops with reduced-motion enabled, zero hover freeze)
+    restartHeroAutoTimer();
   };
 
   /* -------------------- Boutique Tour Video Controls -------------------- */

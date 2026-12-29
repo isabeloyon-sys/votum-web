@@ -503,16 +503,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 }
 
 .hero-chapter-btn.is-active .hero-chapter-fill {
-  animation: heroChapterProgress 6.5s linear forwards;
-}
-
-.hero-editorial.is-paused .hero-chapter-btn.is-active .hero-chapter-fill {
-  animation-play-state: paused;
-}
-
-.hero-editorial.is-manual .hero-chapter-btn.is-active .hero-chapter-fill {
-  animation: none;
-  transform: scaleX(1);
+  animation: heroChapterProgress 5s linear forwards;
 }
 
 @keyframes heroChapterProgress {
@@ -548,9 +539,10 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  transform: scale(1.035);
-  transition: transform 6.8s ease-out;
+  object-position: center 4%;
+  transform-origin: center top;
+  transform: scale(1.015);
+  transition: transform 5.2s ease-out;
 }
 
 .hero-slide.is-active .hero-slide-img {
@@ -578,15 +570,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide,
-  .hero-slide-img,
-  .hero-act-stage {
-    transition: none;
+  .hero-slide-img {
     transform: none;
-  }
-  .hero-chapter-btn.is-active .hero-chapter-fill {
-    animation: none;
-    transform: scaleX(1);
+    transition: none;
   }
 }
 
