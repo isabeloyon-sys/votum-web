@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/editorial.css?v=20261229v8" />
+  <link rel="stylesheet" href="styles/editorial.css?v=20261229v9" />
 
   <style>
     /* Mobile-First Boutique Admin Styles */
@@ -749,6 +749,17 @@
           </div>
         </div>
 
+        <div class="form-grid" style="margin-bottom:12px;align-items:end;">
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="clarityIdInput">Microsoft Clarity Project ID (Heatmaps)</label>
+            <input type="text" id="clarityIdInput" class="field-input" maxlength="24" placeholder="Ej: q8x9abc123 (vacío = inactivo)" autocomplete="off" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label>Estado Clarity</label>
+            <div class="field-input" id="clarityStatusVal" style="display:flex;align-items:center;font-size:12px;color:var(--ink-muted);background:var(--bg-cream);">Pendiente de activar</div>
+          </div>
+        </div>
+
         <div class="fx-preview tnum" id="fxPreview">
           Prenda $50 &rarr; Divisas: $50,00 | Pago Móvil: Bs. 55.705,65 (Ref. 55,00) | Cashea: Ref. 67,00 (Bs. 67.861,23)<br />
           Prenda $30 &rarr; Divisas: $30,00 | Pago Móvil: Bs. 33.423,39 (Ref. 33,00) | Cashea: Ref. 40,00 (Bs. 40.513,20)
@@ -1062,6 +1073,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
-  <script src="js/admin.js?v=20261229v8" defer></script>
+  <script src="js/admin.js?v=20261229v9" defer></script>
 </body>
 </html>

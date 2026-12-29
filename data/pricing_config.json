@@ -5,6 +5,7 @@
   "cashea_extra_pct": 5.0,
   "iva_pct": 16.0,
   "auto_live_fx": true,
+  "clarity_project_id": "",
   "public_site_url": "https://votumstore.com",
   "live_catalog_url": "https://isabeloyon-sys.github.io/votum-web/data/catalog.json",
   "auto_fx_feed_url": "https://isabeloyon-sys.github.io/votum-web/data/live_fx.json",

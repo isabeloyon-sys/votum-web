@@ -37,6 +37,7 @@
     pm_min_floor_pct: 5.0,
     pm_max_cap_pct: 35.0,
     cashea_follows_live_fx: false,
+    clarity_project_id: '',
     divisas_methods: ['Efectivo USD', 'Zelle', 'Zinli', 'Binance', 'Mercantil Panamá', 'Bancolombia'],
     updated_at: new Date().toISOString().slice(0, 10)
   };
@@ -858,6 +859,14 @@
     if ($('#pmCushionInput')) $('#pmCushionInput').value = String(cushion);
     if ($('#pmFloorInput')) $('#pmFloorInput').value = String(floorPct);
     if ($('#pmCapInput')) $('#pmCapInput').value = String(capPct);
+    const clarityId = String(state.pricing.clarity_project_id || state.liveFx?.clarity_project_id || '').trim();
+    if ($('#clarityIdInput')) $('#clarityIdInput').value = clarityId;
+    const clarityStatus = $('#clarityStatusVal');
+    if (clarityStatus) {
+      const active = /^[a-z0-9]{6,20}$/i.test(clarityId);
+      clarityStatus.textContent = active ? `Activo (${clarityId})` : 'Pendiente de activar';
+      clarityStatus.style.color = active ? 'var(--success)' : 'var(--ink-muted)';
+    }
 
     const vet = getVetStatus();
     const banner = $('#fxScheduleBanner');
@@ -940,6 +949,7 @@
       pm_cushion_pct: Number.isNaN(cushion) ? 0 : Math.max(0, cushion),
       pm_min_floor_pct: Number.isNaN(floorPct) ? 5.0 : Math.max(0, floorPct),
       pm_max_cap_pct: Number.isNaN(capPct) ? 35.0 : Math.max(1, capPct),
+      clarity_project_id: String($('#clarityIdInput')?.value || '').trim().replace(/[^a-zA-Z0-9]/g, ''),
       updated_at: new Date().toISOString().slice(0, 10)
     };
   };
@@ -977,6 +987,7 @@
                 euro_bcv: Number(fd.euro_bcv),
                 raw_pct: rawBase,
                 live_pm_pct: computeEffectiveLivePct(rawBase),
+                clarity_project_id: fd.clarity_project_id || '',
                 updated_vet: fd.updated_vet || '',
                 ts: Date.now()
               };
@@ -1687,7 +1698,7 @@
     });
 
     // Daily Euro BCV, COP & 1-Hour Live FX controls
-    ['#euroBcvInput', '#copRateInput', '#pmFactorInput', '#casheaExtraInput', '#ivaPctInput', '#pmCushionInput', '#pmFloorInput', '#pmCapInput'].forEach((sel) => {
+    ['#euroBcvInput', '#copRateInput', '#pmFactorInput', '#casheaExtraInput', '#ivaPctInput', '#pmCushionInput', '#pmFloorInput', '#pmCapInput', '#clarityIdInput'].forEach((sel) => {
       $(sel)?.addEventListener('input', () => { readPricingFromInputs(); renderPricingUI(); });
     });
     ['#autoLiveFxToggle', '#casheaLiveToggle'].forEach((sel) => {

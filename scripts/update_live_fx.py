@@ -182,6 +182,11 @@ def main() -> int:
         raw_cop = existing_pricing.get("cop_rate", 3500)
     cop_val_f = float(raw_cop) if float(raw_cop) > 0 else 3500.0
     cop_rate: Any = int(cop_val_f) if cop_val_f.is_integer() else round(cop_val_f, 2)
+    clarity_project_id = str(
+        existing_live.get("clarity_project_id")
+        if existing_live.get("clarity_project_id") is not None
+        else existing_pricing.get("clarity_project_id", "")
+    ).strip()
     cushion_pct = 0.0
     min_floor = int(round(float(existing_pricing.get("pm_min_floor_pct", MIN_PM_PCT))))
     max_cap = int(round(float(existing_pricing.get("pm_max_cap_pct", MAX_PM_PCT))))
@@ -208,13 +213,14 @@ def main() -> int:
     now_utc = datetime.now(timezone.utc)
     now_vet = now_utc.astimezone(VET_TZ)
 
-    # 3. Build strictly legally-neutral public payload (preserving Isabel's manual cop_rate)
+    # 3. Build strictly legally-neutral public payload (preserving Isabel's manual cop_rate & clarity_project_id)
     live_payload: Dict[str, Any] = {
         "euro_bcv": round(euro_bcv, 2),
         "cop_rate": cop_rate,
         "pm_pct": pm_pct,
         "base_pct": base_pct,
         "cushion_pct": cushion_pct,
+        "clarity_project_id": clarity_project_id,
         "schedule_vet": "08:00-20:00 VET",
         "updated_vet": now_vet.strftime("%Y-%m-%d %H:%M VET"),
         "updated_iso": now_utc.replace(microsecond=0).isoformat(),

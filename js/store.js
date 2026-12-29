@@ -68,7 +68,37 @@
     spShownCount: 0,
     spDismissed: false,
     spCurrentSku: null,
+    clarityLoaded: false,
     pageLoadedAt: Date.now()
+  };
+
+  /* -------------------- Microsoft Clarity Heatmap & CRO Telemetry (Remote Zero-Reupload Activation) -------------------- */
+  const initClarity = (projectId) => {
+    const cleanId = String(projectId || '').trim();
+    if (state.clarityLoaded || !/^[a-z0-9]{6,20}$/i.test(cleanId)) return false;
+    state.clarityLoaded = true;
+    try {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0];
+        if (y && y.parentNode) y.parentNode.insertBefore(t, y);
+        else l.head.appendChild(t);
+      })(window, document, 'clarity', 'script', cleanId);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const trackClarity = (eventName, tagKey = null, tagVal = null) => {
+    if (typeof window.clarity !== 'function') return;
+    try {
+      if (tagKey && tagVal != null) window.clarity('set', String(tagKey), String(tagVal));
+      if (eventName) window.clarity('event', String(eventName));
+    } catch { /* ignore telemetry errors */ }
   };
 
   /* -------------------- Utilities -------------------- */
@@ -292,6 +322,7 @@
           ? computeEffectiveLivePmPct(cached.raw_pct, false)
           : computeEffectiveLivePmPct(cached.live_pm_pct, true);
         state.liveFx = { ...cached, live_pm_pct: pct };
+        if (cached.clarity_project_id) initClarity(cached.clarity_project_id);
         if (state.cart.length) renderBag();
         return;
       }
@@ -309,6 +340,7 @@
         const res = await fetch(feedUrl, { cache: 'no-store' });
         if (!res.ok) continue;
         const d = await res.json();
+        if (d?.clarity_project_id) initClarity(d.clarity_project_id);
         const euroBcv = Number(d?.euro_bcv);
         const rawBase = d?.base_pct != null ? Number(d.base_pct) : null;
         const feedPm = Number(d?.pm_pct);
@@ -319,6 +351,7 @@
           const payload = {
             euro_bcv: euroBcv,
             cop_rate: Number(d?.cop_rate) > 0 ? Number(d.cop_rate) : undefined,
+            clarity_project_id: d?.clarity_project_id || '',
             raw_pct: rawBase != null ? round2(rawBase) : round2(feedPm),
             live_pm_pct: livePmPct,
             updated_vet: d.updated_vet || '',
@@ -743,6 +776,7 @@
 
     saveCart();
     renderBag();
+    trackClarity('add_to_cart', 'added_sku', `${getProductCode(product)} | ${chosenSize}`);
     showToast(`Agregado: ${product.name} (${chosenSize})`);
   };
 
@@ -1309,6 +1343,7 @@
     }
 
     const url = `https://wa.me/${waNum}?text=${encodeURIComponent(lines.join('\n'))}`;
+    trackClarity('whatsapp_checkout', 'checkout_method', `${state.paymentMode} | ${state.cart.length} items`);
     window.open(url, '_blank', 'noopener');
   };
 
@@ -1417,6 +1452,7 @@
     addBtn.style.opacity = avail ? '1' : '0.5';
 
     $('#modalWaBtn').href = buildSingleProductWaUrl(p, state.modalSize);
+    trackClarity('product_view', 'viewed_sku', getProductCode(p));
 
     hideSocialProofToast();
     $('#productModal').classList.add('is-open');
@@ -1530,6 +1566,7 @@
 
   const jumpToCategory = (slug) => {
     state.activeCategory = slug || 'all';
+    trackClarity('category_filter', 'active_category', state.activeCategory);
     applyFilters(true);
     const section = $('#coleccion');
     if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1613,6 +1650,7 @@
       const btn = e.target.closest('.cat-pill');
       if (!btn) return;
       state.activeCategory = btn.dataset.cat;
+      trackClarity('category_filter', 'active_category', state.activeCategory);
       applyFilters(true);
     });
 
@@ -1708,6 +1746,16 @@
       openBagDrawer();
     });
 
+    $('#modalWaBtn')?.addEventListener('click', () => {
+      if (state.modalProduct) {
+        trackClarity('whatsapp_inquiry', 'inquiry_sku', `${getProductCode(state.modalProduct)} | ${state.modalSize || ''}`);
+      }
+    });
+
+    $('#floatingWaBtn')?.addEventListener('click', () => {
+      trackClarity('whatsapp_inquiry', 'inquiry_source', 'floating_wa_btn');
+    });
+
     // Bag Drawer Delegation
     $('#bagDrawer')?.addEventListener('click', (e) => {
       if (e.target.closest('#emptyBagExploreBtn')) {
@@ -1741,6 +1789,7 @@
       const btn = e.target.closest('[data-pay-mode]');
       if (!btn) return;
       state.paymentMode = btn.dataset.payMode;
+      trackClarity('payment_method', 'payment_mode', state.paymentMode);
       renderBag();
     });
 
@@ -2048,7 +2097,8 @@
       applyFilters(true);
       renderBag();
 
-      // Non-blocking 1-hour live FX refresh for Pago Móvil & subtle social proof schedule
+      // Non-blocking 1-hour live FX refresh (also checks remote clarity_project_id) & subtle social proof
+      initClarity(state.pricing?.clarity_project_id);
       refreshLiveFxIfNeeded();
       scheduleSocialProof();
 
