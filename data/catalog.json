@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798574364976
+    "saved_at_ms": 1798574795607
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7239,7 +7239,7 @@
     {
       "id": 99,
       "sku": "VTM-0099",
-      "name": "Vestido Babalú Cut-Out",
+      "name": "Vestido Babalú",
       "slug": "vestido-babalu-cut-out",
       "category_id": 4,
       "category_name": "Otros Deportivos",
@@ -7266,18 +7266,15 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Morado · Talla Única",
+          "label": "Morado",
           "color": "Morado",
           "color_name": "Morado",
-          "color_hex": "#6B467A",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0099-MORADO-NICA"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 40.52,
       "cashea_usd": 47,
       "pago_movil_usd": 38.5,
       "subcategory_slug": "votum-sport",
@@ -7289,7 +7286,7 @@
       "sort_rank": 101,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Morado · Talla Única (1 ud)"
+      "availability_summary": "Morado"
     },
     {
       "id": 125,
