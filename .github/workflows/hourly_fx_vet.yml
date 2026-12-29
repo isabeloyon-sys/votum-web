@@ -1,0 +1,49 @@
+name: Hourly Live FX Update (08:00-20:00 VET)
+
+on:
+  schedule:
+    # 08:00 AM to 08:00 PM Venezuela Time (UTC-4) every hour (13 runs/day)
+    # Automatically paused from 08:00 PM to 08:00 AM VET
+    - cron: '0 0,12-23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: votum-hourly-fx
+  cancel-in-progress: false
+
+jobs:
+  update-fx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout votum-web
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch live FX and update data/live_fx.json
+        run: python scripts/update_live_fx.py
+
+      - name: Commit and push FX update if changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "Votum Auto FX Bot"
+          git config user.email "votumstore@gmail.com"
+          git add data/live_fx.json data/pricing_config.json
+          if git diff --cached --quiet; then
+            echo "No FX changes detected; skipping commit."
+          else
+            git commit -m "chore(fx): auto hourly update [skip ci]"
+            git push origin HEAD:main
+            # Ensure GitHub Pages serves the updated live_fx.json immediately even with [skip ci]
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null 2>&1 || true
+          fi
