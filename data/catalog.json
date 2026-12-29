@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798570464160
+    "saved_at_ms": 1798570593819
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4748,7 +4748,7 @@
     {
       "id": 144,
       "sku": "VTM-0144",
-      "name": "Set Lino Active Mostaza",
+      "name": "Set Lino Bella Mostaza",
       "slug": "set-lino-active-beige",
       "category_id": 3,
       "category": "casual",
@@ -4782,16 +4782,21 @@
         }
       ],
       "stock": 1,
-      "total_stock": 1,
+      "total_stock": 2,
       "variants": [
         {
-          "label": "Beige · Talla L",
+          "label": "Beige · Talla M",
           "color": "Beige",
           "color_name": "Beige",
-          "color_hex": "#D8C7B2",
-          "size": "L",
-          "stock": 1,
-          "sku": "VTM-0144-BEIGE-L"
+          "size": "M",
+          "stock": 1
+        },
+        {
+          "label": "Beige · Talla XL",
+          "color": "Beige",
+          "color_name": "Beige",
+          "size": "XL",
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -4802,7 +4807,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 63,
-      "availability_summary": "Beige · Talla L"
+      "availability_summary": "Beige: tallas M, XL"
     },
     {
       "id": 145,
