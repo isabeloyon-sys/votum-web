@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798566925648
+    "saved_at_ms": 1798567067446
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -1188,52 +1188,42 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 10,
+      "total_stock": 11,
       "variants": [
         {
           "label": "Mocca · Talla S",
           "color": "Mocca",
           "color_name": "Mocca",
-          "color_hex": "#6A493A",
           "size": "S",
-          "stock": 3,
-          "sku": "VTM-0065-MOCCA-S"
+          "stock": 3
         },
         {
           "label": "Mocca · Talla M",
           "color": "Mocca",
           "color_name": "Mocca",
-          "color_hex": "#6A493A",
           "size": "M",
-          "stock": 2,
-          "sku": "VTM-0065-MOCCA-M"
+          "stock": 2
         },
         {
           "label": "Mocca · Talla L",
           "color": "Mocca",
           "color_name": "Mocca",
-          "color_hex": "#6A493A",
           "size": "L",
-          "stock": 1,
-          "sku": "VTM-0065-MOCCA-L"
+          "stock": 2
         },
         {
           "label": "Azul Navy · Talla M",
           "color": "Azul Navy",
           "color_name": "Azul Navy",
-          "color_hex": "#1E2D4A",
           "size": "M",
-          "stock": 2,
-          "sku": "VTM-0065-AZULNAVY-M"
+          "stock": 2
         },
         {
           "label": "Cereza · Talla L",
           "color": "Cereza",
           "color_name": "Cereza",
-          "color_hex": "#9E1F29",
           "size": "L",
-          "stock": 2,
-          "sku": "VTM-0065-CEREZA-L"
+          "stock": 2
         }
       ],
       "in_stock": true,
