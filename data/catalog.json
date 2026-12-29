@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564723523
+    "saved_at_ms": 1798564759782
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2514,16 +2514,16 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Rojo Navidad · Talla S",
-          "color": "Rojo Navidad",
-          "color_name": "Rojo Navidad",
+          "label": "Rojo Flores · Talla S",
+          "color": "Rojo Flores",
+          "color_name": "Rojo Flores",
           "size": "S",
           "stock": 1
         },
         {
-          "label": "Rojo Navidad · Talla M",
-          "color": "Rojo Navidad",
-          "color_name": "Rojo Navidad",
+          "label": "Rojo Flores · Talla M",
+          "color": "Rojo Flores",
+          "color_name": "Rojo Flores",
           "size": "M",
           "stock": 1
         }
@@ -2541,7 +2541,7 @@
       "sort_rank": 29,
       "category": "pijamas",
       "stock": 26,
-      "availability_summary": "Rojo Navidad: tallas S, M"
+      "availability_summary": "Rojo Flores: tallas S, M"
     },
     {
       "id": 42,
