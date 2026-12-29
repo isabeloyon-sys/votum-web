@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798568922247
+    "saved_at_ms": 1798568934355
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3945,8 +3945,7 @@
       "sizes": [
         "9",
         "11",
-        "13",
-        "11 y 13"
+        "13"
       ],
       "colors": [
         {
@@ -3987,7 +3986,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 52,
-      "availability_summary": "Denim: tallas 9, 11 y 13"
+      "availability_summary": "Denim: tallas 9, 11, 13"
     },
     {
       "id": 134,
