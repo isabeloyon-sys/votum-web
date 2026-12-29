@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798565987394
+    "saved_at_ms": 1798566096917
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3070,34 +3070,14 @@
           "hex": "#F7F5F2"
         }
       ],
-      "total_stock": 11,
+      "total_stock": 1,
       "variants": [
-        {
-          "label": "Estampado Blanco · Talla M",
-          "color": "Estampado Blanco",
-          "color_name": "Estampado Blanco",
-          "color_hex": "#F7F5F2",
-          "size": "M",
-          "stock": 2,
-          "sku": "VTM-0029-ESTAMPADOB-M"
-        },
-        {
-          "label": "Estampado Blanco · Talla L",
-          "color": "Estampado Blanco",
-          "color_name": "Estampado Blanco",
-          "color_hex": "#F7F5F2",
-          "size": "L",
-          "stock": 7,
-          "sku": "VTM-0029-ESTAMPADOB-L"
-        },
         {
           "label": "Estampado Blanco · Talla XL",
           "color": "Estampado Blanco",
           "color_name": "Estampado Blanco",
-          "color_hex": "#F7F5F2",
           "size": "XL",
-          "stock": 2,
-          "sku": "VTM-0029-ESTAMPADOB-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 35,
@@ -3113,7 +3093,7 @@
       "sort_rank": 39,
       "category": "pijamas",
       "stock": 11,
-      "availability_summary": "Estampado Blanco: tallas M, L, XL"
+      "availability_summary": "Estampado Blanco talla XL"
     },
     {
       "id": 30,
