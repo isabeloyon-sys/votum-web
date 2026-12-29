@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798582112120
+    "saved_at_ms": 1798582145295
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3555,7 +3555,7 @@
       "badge_style": "mocha",
       "is_featured": true,
       "description": "Lavado azul oscuro. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: 9, 13.",
-      "image": "assets/products/vtm_casual_011.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-oscuro-popsugar-1-1798582142587.jpg",
       "sizes": [
         "9",
         "13"
@@ -3573,19 +3573,15 @@
           "label": "Denim Oscuro · Talla 9",
           "color": "Denim Oscuro",
           "color_name": "Denim Oscuro",
-          "color_hex": "#2E4360",
           "size": "9",
-          "stock": 1,
-          "sku": "VTM-0128-DENIMOSCUR-9"
+          "stock": 1
         },
         {
           "label": "Denim Oscuro · Talla 13",
           "color": "Denim Oscuro",
           "color_name": "Denim Oscuro",
-          "color_hex": "#2E4360",
           "size": "13",
-          "stock": 1,
-          "sku": "VTM-0128-DENIMOSCUR-13"
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -3596,7 +3592,11 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 47,
-      "availability_summary": "Denim Oscuro: tallas 9, 13"
+      "availability_summary": "Denim Oscuro: tallas 9, 13",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-oscuro-popsugar-1-1798582142587.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-oscuro-popsugar-2-1798582144067.jpg"
+      ]
     },
     {
       "id": 129,
