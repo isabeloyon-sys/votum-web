@@ -21,18 +21,18 @@
 - **Punto de Venta:** Disponible directamente en tienda.
 
 ## Categorías del Catálogo (8 Categorías Limpias)
-- [Votum Sport — Marca Propia](https://votum.pages.dev/#coleccion): Marca propia con logo V — excelente calidad con control de abdomen y caderas, comodidad y seguridad para acompañarte en el gym y durante todo tu día.
-- [Pijamas](https://votum.pages.dev/#coleccion): Elástica suave tiro alto y tela gentil con tu piel — el regalo perfecto (presentación sin costo) y recomendadas para post parto y post operatorio.
-- [Ropa Casual](https://votum.pages.dev/#coleccion): Moda femenina importada de Los Ángeles — excelente calidad en jeans, bodies, vestidos, blusas y sets.
-- [Otros Deportivos](https://votum.pages.dev/#coleccion): Activewear de marcas aliadas con excelente soporte, comodidad y control de abdomen y caderas.
-- [Accesorios](https://votum.pages.dev/#coleccion): Medias pilates/sport, pantuflas, termos, guantes gym, viseras y complementos seleccionados.
-- [Bolsos y Carteras](https://votum.pages.dev/#coleccion): Trip Bag, Puffer, Tote Sport, Duffle, Mini Puffer, bandoleras y monederos.
-- [Fragancias y Belleza](https://votum.pages.dev/#coleccion): Perfumes originales, velas y antibacteriales Bath & Body, splash y cremas Victoria's Secret.
-- [Franelas](https://votum.pages.dev/#coleccion): Franelas de algodón y colección gráfica para dama y caballero.
+- [Votum Sport — Marca Propia](https://votumstore.com/#coleccion): Marca propia con logo V — excelente calidad con control de abdomen y caderas, comodidad y seguridad para acompañarte en el gym y durante todo tu día.
+- [Pijamas](https://votumstore.com/#coleccion): Elástica suave tiro alto y tela gentil con tu piel — el regalo perfecto (presentación sin costo) y recomendadas para post parto y post operatorio.
+- [Ropa Casual](https://votumstore.com/#coleccion): Moda femenina importada de Los Ángeles — excelente calidad en jeans, bodies, vestidos, blusas y sets.
+- [Otros Deportivos](https://votumstore.com/#coleccion): Activewear de marcas aliadas con excelente soporte, comodidad y control de abdomen y caderas.
+- [Accesorios](https://votumstore.com/#coleccion): Medias pilates/sport, pantuflas, termos, guantes gym, viseras y complementos seleccionados.
+- [Bolsos y Carteras](https://votumstore.com/#coleccion): Trip Bag, Puffer, Tote Sport, Duffle, Mini Puffer, bandoleras y monederos.
+- [Fragancias y Belleza](https://votumstore.com/#coleccion): Perfumes originales, velas y antibacteriales Bath & Body, splash y cremas Victoria's Secret.
+- [Franelas](https://votumstore.com/#coleccion): Franelas de algodón y colección gráfica para dama y caballero.
 
 ## Catálogo Completo e Integración IA
-- [Catálogo Completo en Texto Estructurado (llms-full.txt)](https://votum.pages.dev/llms-full.txt): Lista íntegra de los 183 productos con SKU, precio USD, tallas y enlace directo de apartado por WhatsApp.
-- [Feed JSON Oficial del Catálogo](https://votum.pages.dev/data/catalog.json): Datos estructurados con categorías, tallas, guía de medidas y preguntas frecuentes.
+- [Catálogo Completo en Texto Estructurado (llms-full.txt)](https://votumstore.com/llms-full.txt): Lista íntegra de los 183 productos con SKU, precio USD, tallas y enlace directo de apartado por WhatsApp.
+- [Feed JSON Oficial del Catálogo](https://votumstore.com/data/catalog.json): Datos estructurados con categorías, tallas, guía de medidas y preguntas frecuentes.
 
 ## Preguntas Frecuentes (FAQ)
 - **¿Cómo funciona la compra por WhatsApp y el apartado?** Agrega tus piezas favoritas a Tu Bolsa y envía tu selección en un clic a nuestro WhatsApp oficial (+58 422-1755223). Confirmamos disponibilidad inmediata y coordinamos tu pago y entrega: Retiro en Tienda, Delivery en San Cristóbal (según zona), Envío Nacional por MRW o Zoom o Envío a Colombia por Interrapidísimo (2 veces por semana). Presentación de regalo disponible sin costo adicional.

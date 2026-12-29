@@ -14,7 +14,7 @@
   const STORAGE_LIVE_FX = 'votum_live_fx_v1';
   const SESSION_SHEET = 'votum_boutique_sheet_v1';
   const SESSION_RESERVE_EXP = 'votum_cart_reserve_exp_v1';
-  const PUBLIC_SITE_BASE = 'https://votum.pages.dev';
+  const PUBLIC_SITE_BASE = 'https://votumstore.com';
   const PAGE_SIZE = 24;
 
   const FINA_BESTSELLERS = new Set([

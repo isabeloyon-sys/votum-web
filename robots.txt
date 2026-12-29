@@ -35,5 +35,5 @@ Allow: /
 Disallow: /admin.html
 Disallow: /admin
 
-Sitemap: https://votum.pages.dev/sitemap.xml
-# AI Index: https://votum.pages.dev/llms.txt and https://votum.pages.dev/llms-full.txt
+Sitemap: https://votumstore.com/sitemap.xml
+# AI Index: https://votumstore.com/llms.txt and https://votumstore.com/llms-full.txt

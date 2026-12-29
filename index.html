@@ -12,13 +12,15 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon-180.png" />
 
-  <!-- Open Graph / Social -->
+  <!-- Open Graph / Social & Canonical -->
+  <link rel="canonical" href="https://votumstore.com/" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://votumstore.com/" />
   <meta property="og:locale" content="es_VE" />
   <meta property="og:site_name" content="Votum Store" />
   <meta property="og:title" content="Votum Store · Tu hogar de moda" />
-  <meta property="og:description" content="Moda femenina, Votum Sport y pijamas Piel de Durazno. Precio Especial en Divisas, Cashea online y Pago Móvil." />
-  <meta property="og:image" content="assets/brand/hero-8.webp" />
+  <meta property="og:description" content="Moda femenina, Votum Sport y pijamas Piel de Durazno. Precio Especial en Divisas, Pesos (COP), Cashea online y Pago Móvil." />
+  <meta property="og:image" content="https://votumstore.com/assets/hero/hero_votum_sport_v2.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Editorial Typography -->
@@ -26,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles/editorial.css?v=20261229v7" />
+  <link rel="stylesheet" href="styles/editorial.css?v=20261229v8" />
 
   <!-- Schema.org JSON-LD (SEO + GEO) -->
   <script type="application/ld+json">
@@ -35,7 +37,8 @@
     "@graph": [
       {
         "@type": "ClothingStore",
-        "@id": "#votum-store",
+        "@id": "https://votumstore.com/#votum-store",
+        "url": "https://votumstore.com/",
         "name": "Votum Store",
         "legalName": "Votum Store — Isabel Oyón F.P.",
         "alternateName": ["Votum", "Votum Store & Sport", "Votum Sport"],
@@ -84,10 +87,11 @@
       },
       {
         "@type": "WebSite",
-        "@id": "#votum-website",
-        "name": "Votum Store & Sport",
+        "@id": "https://votumstore.com/#votum-website",
+        "url": "https://votumstore.com/",
+        "name": "Votum Store",
         "inLanguage": "es-VE",
-        "publisher": { "@id": "#votum-store" }
+        "publisher": { "@id": "https://votumstore.com/#votum-store" }
       },
       {
         "@type": "FAQPage",
@@ -828,6 +832,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/store.js?v=20261229v7" defer></script>
+  <script src="js/store.js?v=20261229v8" defer></script>
 </body>
 </html>

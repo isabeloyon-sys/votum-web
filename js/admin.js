@@ -712,9 +712,9 @@
     const priceStr = Number.isInteger(price) ? String(price) : price.toFixed(2);
     const title = `${p.name} — $${priceStr} | Votum`;
     const desc = 'Precio Especial Divisas · Disponible con Cashea y Pago Móvil';
-    const imgUrl = `https://votum.pages.dev/${String(relImgPath || p.image).replace(/^\/+/, '')}`;
+    const imgUrl = `https://votumstore.com/${String(relImgPath || p.image).replace(/^\/+/, '')}`;
     const target = `../?prenda=${encodeURIComponent(code)}`;
-    return `<!DOCTYPE html><html lang="es-VE"><head><meta charset="UTF-8" /><title>${esc(title)}</title><meta property="og:type" content="product" /><meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(desc)}" /><meta property="og:image" content="${esc(imgUrl)}" /><meta property="og:url" content="https://votum.pages.dev/p/${encodeURIComponent(code)}.html" /><meta name="twitter:card" content="summary_large_image" /><meta http-equiv="refresh" content="0;url=${esc(target)}" /><script>window.location.replace(${JSON.stringify(target)});</script></head><body><a href="${esc(target)}">Ver ${esc(p.name)}</a></body></html>`;
+    return `<!DOCTYPE html><html lang="es-VE"><head><meta charset="UTF-8" /><title>${esc(title)}</title><meta property="og:type" content="product" /><meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(desc)}" /><meta property="og:image" content="${esc(imgUrl)}" /><meta property="og:url" content="https://votumstore.com/p/${encodeURIComponent(code)}.html" /><meta name="twitter:card" content="summary_large_image" /><meta http-equiv="refresh" content="0;url=${esc(target)}" /><script>window.location.replace(${JSON.stringify(target)});</script></head><body><a href="${esc(target)}">Ver ${esc(p.name)}</a></body></html>`;
   };
 
   const downloadCloudflareZip = async () => {
@@ -1317,7 +1317,7 @@
 
       if (box) {
         box.className = 'status-banner is-ok';
-        box.textContent = '✅ Publicado EN VIVO para todas las clientas (~20 seg en votum.pages.dev).';
+        box.textContent = '✅ Publicado EN VIVO para todas las clientas (~20 seg en votumstore.com).';
       }
       showToast('✅ Publicado EN VIVO para todas las clientas (~20 seg)');
       return true;
