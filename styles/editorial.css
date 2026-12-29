@@ -164,13 +164,14 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 /* ==========================================================================
    TOP EDITORIAL ANNOUNCEMENT MARQUEE BAR (MASSIMO DUTTI × ALO YOGA)
    ========================================================================== */
-.announcement-bar {
+.announcement-bar,
+.top-marquee {
   position: relative;
   width: 100%;
   max-width: 100vw;
-  height: 33px;
-  background-color: var(--ink-carbon);
-  color: var(--bg-alabaster);
+  height: 34px;
+  background-color: #221C18;
+  color: #FAF7F2;
   border-bottom: 1px solid rgba(216, 199, 183, 0.22);
   overflow: hidden;
   display: flex;
@@ -179,22 +180,26 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 
 .marquee-track {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: votumMarquee 34s linear infinite;
+  animation: votumMarqueeGlide 30s linear infinite;
 }
 
-.announcement-bar:hover .marquee-track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .top-marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 .marquee-group {
   display: flex;
-  align-items: center;
   flex-shrink: 0;
-  gap: 22px;
-  padding-right: 22px;
+  align-items: center;
+  white-space: nowrap;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
 }
 
 .marquee-item {
@@ -204,7 +209,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--bg-alabaster);
+  color: #FAF7F2;
 }
 
 .marquee-sep {
@@ -214,22 +219,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   flex-shrink: 0;
 }
 
-@keyframes votumMarquee {
+@keyframes votumMarqueeGlide {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-  .announcement-bar {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .announcement-bar::-webkit-scrollbar { display: none; }
-  .marquee-group[aria-hidden="true"] { display: none; }
-  .marquee-group { padding-inline: 16px; }
 }
 
 /* ==========================================================================
