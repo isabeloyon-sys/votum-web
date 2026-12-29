@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798574795607
+    "saved_at_ms": 1798574885908
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7417,7 +7417,8 @@
       "description": "Vestido deportivo KB negro clásico de tirantes anchos y falda con vuelo. Talla S/M.",
       "image": "assets/products_updated/vestido-kb-negro.webp",
       "sizes": [
-        "Única"
+        "S",
+        "M"
       ],
       "colors": [
         {
@@ -7428,18 +7429,22 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Negro · Talla Única",
+          "label": "Negro · Talla S",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
-          "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0103-NEGRO-NICA"
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "label": "Negro · Talla M",
+          "color": "Negro",
+          "color_name": "Negro",
+          "size": "M",
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 37.07,
       "cashea_usd": 43,
       "pago_movil_usd": 35.2,
       "subcategory_slug": "votum-sport",
@@ -7451,7 +7456,7 @@
       "sort_rank": 104,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Negro · Talla Única (1 ud)"
+      "availability_summary": "Negro · Talla S/M"
     },
     {
       "id": 98,
