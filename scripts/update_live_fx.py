@@ -16,6 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -26,9 +27,9 @@ LIVE_FX_PATH = DATA_DIR / "live_fx.json"
 PRICING_CONFIG_PATH = DATA_DIR / "pricing_config.json"
 
 VET_TZ = timezone(timedelta(hours=-4))
-CUSHION_PCT = 0.5
-MIN_PM_PCT = 5.0
-MAX_PM_PCT = 35.0
+CUSHION_PCT = 0.0
+MIN_PM_PCT = 5
+MAX_PM_PCT = 35
 
 FORBIDDEN_PUBLIC_TERMS = (
     "binance",
@@ -161,6 +162,12 @@ def load_json_safe(path: Path) -> Dict[str, Any]:
     return {}
 
 
+def compute_pm_pct_half_up(base_pct: float, min_floor: int = MIN_PM_PCT, max_cap: int = MAX_PM_PCT) -> int:
+    """Standard half-up integer rounding (zero cushion), clamped to [min_floor, max_cap]."""
+    rounded = int(Decimal(str(base_pct)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    return max(int(min_floor), min(int(max_cap), rounded))
+
+
 def main() -> int:
     existing_live = load_json_safe(LIVE_FX_PATH)
     existing_pricing = load_json_safe(PRICING_CONFIG_PATH)
@@ -175,9 +182,9 @@ def main() -> int:
         raw_cop = existing_pricing.get("cop_rate", 3500)
     cop_val_f = float(raw_cop) if float(raw_cop) > 0 else 3500.0
     cop_rate: Any = int(cop_val_f) if cop_val_f.is_integer() else round(cop_val_f, 2)
-    cushion_pct = float(existing_pricing.get("pm_cushion_pct", CUSHION_PCT))
-    min_floor = float(existing_pricing.get("pm_min_floor_pct", MIN_PM_PCT))
-    max_cap = float(existing_pricing.get("pm_max_cap_pct", MAX_PM_PCT))
+    cushion_pct = 0.0
+    min_floor = int(round(float(existing_pricing.get("pm_min_floor_pct", MIN_PM_PCT))))
+    max_cap = int(round(float(existing_pricing.get("pm_max_cap_pct", MAX_PM_PCT))))
 
     # 1. Fetch official Euro BCV
     euro_bcv, euro_src = fetch_euro_bcv(fallback_euro)
@@ -196,7 +203,7 @@ def main() -> int:
         base_pct = float(existing_live.get("base_pct", existing_pricing.get("pago_movil_factor_pct", 10.0)))
         print(f"[WARN] Both reference endpoints failed; retaining base_pct={base_pct}")
 
-    pm_pct = round(max(min_floor, min(max_cap, base_pct + cushion_pct)), 2)
+    pm_pct = compute_pm_pct_half_up(base_pct, min_floor=min_floor, max_cap=max_cap)
 
     now_utc = datetime.now(timezone.utc)
     now_vet = now_utc.astimezone(VET_TZ)
@@ -207,7 +214,7 @@ def main() -> int:
         "cop_rate": cop_rate,
         "pm_pct": pm_pct,
         "base_pct": base_pct,
-        "cushion_pct": round(cushion_pct, 2),
+        "cushion_pct": cushion_pct,
         "schedule_vet": "08:00-20:00 VET",
         "updated_vet": now_vet.strftime("%Y-%m-%d %H:%M VET"),
         "updated_iso": now_utc.replace(microsecond=0).isoformat(),
@@ -221,19 +228,20 @@ def main() -> int:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     LIVE_FX_PATH.write_text(serialized, encoding="utf-8")
-    print(f"[FX] Wrote {LIVE_FX_PATH} -> euro_bcv={live_payload['euro_bcv']} | cop_rate={cop_rate} | base_pct={base_pct}% | pm_pct={pm_pct}%")
+    print(f"[FX] Wrote {LIVE_FX_PATH} -> euro_bcv={live_payload['euro_bcv']} | cop_rate={cop_rate} | base_pct={base_pct}% | pm_pct={pm_pct}% (half-up int, cushion=0.0)")
 
     # 4. Sync data/pricing_config.json mirror fields (preserving tarifario_fina & all other fields)
     if existing_pricing:
         existing_pricing["euro_bcv_rate"] = round(euro_bcv, 2)
         existing_pricing["cop_rate"] = cop_rate
         existing_pricing["pago_movil_factor_pct"] = pm_pct
+        existing_pricing["pm_cushion_pct"] = 0.0
         existing_pricing["updated_at"] = now_vet.strftime("%Y-%m-%d")
         PRICING_CONFIG_PATH.write_text(
             json.dumps(existing_pricing, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
-        print(f"[FX] Synced {PRICING_CONFIG_PATH} (euro_bcv_rate={existing_pricing['euro_bcv_rate']}, cop_rate={cop_rate}, pago_movil_factor_pct={pm_pct})")
+        print(f"[FX] Synced {PRICING_CONFIG_PATH} (euro_bcv_rate={existing_pricing['euro_bcv_rate']}, cop_rate={cop_rate}, pago_movil_factor_pct={pm_pct}, pm_cushion_pct=0.0)")
 
     return 0
 

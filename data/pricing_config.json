@@ -1,7 +1,7 @@
 {
   "euro_bcv_rate": 1013.56,
   "cop_rate": 3500,
-  "pago_movil_factor_pct": 9.82,
+  "pago_movil_factor_pct": 10,
   "cashea_extra_pct": 5.0,
   "iva_pct": 16.0,
   "auto_live_fx": true,
@@ -10,7 +10,7 @@
   "auto_fx_start_hour_vet": 8,
   "auto_fx_end_hour_vet": 20,
   "fx_cache_minutes": 60,
-  "pm_cushion_pct": 0.5,
+  "pm_cushion_pct": 0.0,
   "pm_min_floor_pct": 5.0,
   "pm_max_cap_pct": 35.0,
   "cashea_follows_live_fx": false,
@@ -22,7 +22,7 @@
     "Mercantil Panamá",
     "Bancolombia"
   ],
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "currency_basis": "Tasa oficial de Euro del día según el BCV",
   "source_document": "Tarifario de Facturación - VOTUM (Fina Business · Cierre exacto sin céntimos con IVA 16%)",
   "tarifario_fina": {
