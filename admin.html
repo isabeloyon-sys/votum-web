@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/editorial.css" />
+  <link rel="stylesheet" href="styles/editorial.css?v=20261229v5" />
 
   <style>
     /* Mobile-First Boutique Admin Styles */
@@ -333,6 +333,12 @@
     }
     .mini-btn:hover { border-color: var(--ink-carbon); }
     .mini-btn-danger { color: var(--wine); }
+    .mini-btn-danger.is-confirming {
+      background: var(--wine);
+      color: var(--white);
+      border-color: var(--wine);
+      font-weight: 600;
+    }
 
     /* Form Cards */
     .form-card {
@@ -731,7 +737,7 @@
         <div class="fx-clamps-grid">
           <div class="form-field" style="margin-bottom:0;">
             <label for="pmCushionInput">% Colchón redondeo</label>
-            <input type="number" id="pmCushionInput" class="field-input tnum" step="0.1" min="0" max="10" value="0.5" />
+            <input type="number" id="pmCushionInput" class="field-input tnum" step="0.1" min="0" max="10" value="0" />
           </div>
           <div class="form-field" style="margin-bottom:0;">
             <label for="pmFloorInput">% Piso mínimo seguridad</label>
@@ -765,7 +771,7 @@
             <span class="live-pub-badge" id="livePubBadge">Vista previa local</span>
           </div>
           <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45;">
-            Cambia tallas, colores, precios, stock o agotados abajo y pulsa <strong>Guardar y Publicar en Vivo</strong> para actualizar <strong>votum.pages.dev</strong> en ~20 segundos para todas las clientas.
+            Cuando la publicación en vivo está activa en este teléfono, cada cambio en <strong>Editar</strong>, <strong>Tallas</strong>, <strong>Disponible/Agotado</strong>, <strong>Eliminar</strong> o <strong>Agregar</strong> se publica automáticamente en <strong>votum.pages.dev</strong> para todo el país en ~20 segundos.
           </p>
 
           <div class="live-pub-key-row">
@@ -836,7 +842,7 @@
           <div class="form-grid">
             <div class="form-field">
               <label for="addPrice">Precio Divisas USD *</label>
-              <input type="number" id="addPrice" class="field-input" step="0.5" min="1" placeholder="32.00" required />
+              <input type="number" id="addPrice" class="field-input" step="0.01" min="0.5" placeholder="32.00" required />
             </div>
             <div class="form-field">
               <label for="addCasheaPrice">Precio Cashea / FINA Ref. (opcional)</label>
@@ -994,7 +1000,7 @@
         <div class="form-grid">
           <div class="form-field">
             <label for="editPrice">Precio Divisas USD</label>
-            <input type="number" id="editPrice" class="field-input" step="0.5" min="0.5" required />
+            <input type="number" id="editPrice" class="field-input" step="0.01" min="0.5" required />
           </div>
           <div class="form-field">
             <label for="editCasheaPrice">Precio Cashea / FINA Ref. (opcional)</label>
@@ -1056,6 +1062,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
-  <script src="js/admin.js" defer></script>
+  <script src="js/admin.js?v=20261229v5" defer></script>
 </body>
 </html>

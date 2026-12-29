@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles/editorial.css" />
+  <link rel="stylesheet" href="styles/editorial.css?v=20261229v5" />
 
   <!-- Schema.org JSON-LD (SEO + GEO) -->
   <script type="application/ld+json">
@@ -49,11 +49,18 @@
         "paymentAccepted": "Efectivo USD, Pesos Colombianos (COP), Zelle, Zinli, Binance, Mercantil Panamá, Bancolombia, Cashea (Tienda y Online vía WhatsApp), Pago Móvil (Tasa Euro BCV del día), Punto de Venta",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Barrio Obrero, frente a KAKAO 40, C.C. (entras por MYKONOS, subes al segundo piso, al lado de la sala de spinning)",
+          "streetAddress": "Barrio Obrero, Carrera 23 entre calle 12 y pasaje Pirineos, C.C. frente a KAKAO 40 (entras por MYKONOS, 2do piso, al lado de la sala de spinning)",
           "addressLocality": "San Cristóbal",
           "addressRegion": "Táchira",
+          "postalCode": "5001",
           "addressCountry": "VE"
         },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 7.7708988,
+          "longitude": -72.2172024
+        },
+        "hasMap": "https://www.google.com/maps/dir//Votum+Store,+San+Ignacio,+Barrio+obrero+carrera+23+entre+calle+12+y+pasaje+Pirineos+C.C,+2do+piso,+San+Crist%C3%B3bal+5001,+T%C3%A1chira/@7.7816562,-72.2245348,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x8e666d9d7619c7e1:0x1ed9b8600645c9fd!2m2!1d-72.2172024!2d7.7708988?entry=ttu",
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -122,7 +129,7 @@
             "name": "¿Cuál es la ubicación, horario y estacionamiento de la tienda?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Barrio Obrero, frente a KAKAO 40, C.C. (entras por MYKONOS, subes al segundo piso, al lado de la sala de spinning), San Cristóbal. Lunes a Sábado: 10:00 a.m. a 7:00 p.m. Domingo: 10:30 a.m. a 5:00 p.m. Contamos con estacionamiento gratis justo al lado del Gym Tere, donde se encuentra Lisandro Burger — presentando tu ticket en tienda por tu compra es gratis."
+              "text": "Barrio Obrero, Carrera 23 entre calle 12 y pasaje Pirineos, C.C. frente a KAKAO 40 (entras por MYKONOS, 2do piso, al lado de la sala de spinning), San Cristóbal, Táchira. Lunes a Sábado: 10:00 a.m. a 7:00 p.m. Domingo: 10:30 a.m. a 5:00 p.m. Contamos con estacionamiento gratis justo al lado del Gym Tere, donde se encuentra Lisandro Burger — presentando tu ticket en tienda por tu compra es gratis."
             }
           }
         ]
@@ -416,15 +423,47 @@
       </div>
     </section>
 
-    <!-- Clean, Warm, Ultra-Short Brand & Store Block -->
+    <!-- Visítanos · Luxury Boutique Tour Video + Exact Google Maps Showcase -->
     <section class="boutique-section" id="boutique" aria-labelledby="boutique-heading">
       <div class="container boutique-grid">
-        <div class="boutique-photo-wrap">
-          <img src="assets/brand/boutique-mykonos.webp" alt="Boutique Votum en San Cristóbal" loading="lazy" />
+        <div class="boutique-video-frame">
+          <div class="boutique-video-wrap">
+            <video
+              id="boutiqueTourVideo"
+              class="boutique-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="assets/brand/boutique_tour_poster.jpg"
+              aria-label="Recorrido por nuestra tienda física Votum en San Cristóbal"
+            >
+              <source src="assets/brand/boutique_tour.mp4" type="video/mp4" />
+            </video>
+            <div class="boutique-video-scrim" aria-hidden="true"></div>
+            <span class="boutique-video-badge">Conoce nuestra tienda física &middot; San Cristóbal</span>
+            <button
+              type="button"
+              class="boutique-video-toggle"
+              id="boutiqueVideoToggle"
+              aria-label="Pausar video de tienda"
+              aria-pressed="false"
+            >
+              <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+              <svg class="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="boutique-body">
-          <h2 class="display-title section-heading" id="boutique-heading">Bienvenida a <em>Votum</em></h2>
+          <span class="eyebrow">Visítanos &middot; Tu hogar de moda</span>
+          <h2 class="display-title section-heading" id="boutique-heading" style="margin-top:6px;">Bienvenida a <em>Votum</em></h2>
           <p class="boutique-soul">
             Votum fue creado para que sientas que entras a un hogar: un lugar seguro donde te atendemos con amor para que salgas sintiéndote especial, segura de ti misma y hermosa.
           </p>
@@ -432,7 +471,7 @@
           <div class="store-info-card">
             <div class="store-info-row">
               <span class="store-info-icon" aria-hidden="true">📍</span>
-              <span>Barrio Obrero, frente a KAKAO 40, C.C. (entras por MYKONOS, subes al segundo piso, al lado de la sala de spinning), San Cristóbal.</span>
+              <span>Barrio Obrero, Carrera 23 entre calle 12 y pasaje Pirineos, C.C. frente a KAKAO 40 (entras por MYKONOS, 2do piso, al lado de la sala de spinning), San Cristóbal, Táchira.</span>
             </div>
             <div class="store-info-row">
               <span class="store-info-icon" aria-hidden="true">⏰</span>
@@ -452,9 +491,33 @@
             </div>
           </div>
 
-          <a href="https://wa.me/584221755223?text=Hola%20Votum%2C%20quisiera%20asesor%C3%ADa%20con%20una%20prenda." target="_blank" rel="noopener" class="btn btn-primary">
-            Escribir por WhatsApp
-          </a>
+          <div class="boutique-map-wrap">
+            <iframe
+              title="Ubicación de Votum Store en Google Maps — Barrio Obrero, San Cristóbal"
+              src="https://maps.google.com/maps?q=7.7708988,-72.2172024+(Votum+Store)&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+              width="100%"
+              height="260"
+              style="border:0;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="boutique-cta-row">
+            <a
+              href="https://www.google.com/maps/dir//Votum+Store,+San+Ignacio,+Barrio+obrero+carrera+23+entre+calle+12+y+pasaje+Pirineos+C.C,+2do+piso,+San+Crist%C3%B3bal+5001,+T%C3%A1chira/@7.7816562,-72.2245348,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x8e666d9d7619c7e1:0x1ed9b8600645c9fd!2m2!1d-72.2172024!2d7.7708988?entry=ttu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              id="googleMapsDirBtn"
+            >
+              Cómo llegar en Google Maps &rarr;
+            </a>
+            <a href="https://wa.me/584221755223?text=Hola%20Votum%2C%20quisiera%20asesor%C3%ADa%20con%20una%20prenda." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Escribir por WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -524,7 +587,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              Barrio Obrero, frente a KAKAO 40, C.C. (entras por MYKONOS, subes al segundo piso, al lado de la sala de spinning), San Cristóbal. Lunes a Sábado: 10:00 a.m. a 7:00 p.m. &middot; Domingo: 10:30 a.m. a 5:00 p.m.<br />
+              Barrio Obrero, Carrera 23 entre calle 12 y pasaje Pirineos, C.C. frente a KAKAO 40 (entras por MYKONOS, 2do piso, al lado de la sala de spinning), San Cristóbal, Táchira. Lunes a Sábado: 10:00 a.m. a 7:00 p.m. &middot; Domingo: 10:30 a.m. a 5:00 p.m.<br />
               <strong>Estacionamiento gratis:</strong> justo al lado del Gym Tere, donde se encuentra Lisandro Burger — presentando tu ticket en tienda por tu compra es gratis.
             </div>
           </div>
@@ -763,6 +826,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/store.js" defer></script>
+  <script src="js/store.js?v=20261229v5" defer></script>
 </body>
 </html>

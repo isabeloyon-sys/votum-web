@@ -32,7 +32,8 @@
     auto_fx_start_hour_vet: 8,
     auto_fx_end_hour_vet: 20,
     fx_cache_minutes: 60,
-    pm_cushion_pct: 0.5,
+    auto_fx_cushion_pct: 0.0,
+    pm_cushion_pct: 0.0,
     pm_min_floor_pct: 5.0,
     pm_max_cap_pct: 35.0,
     cashea_follows_live_fx: false,
@@ -52,6 +53,11 @@
     visibleCount: ADMIN_PAGE_SIZE,
     pendingAddImageDataUrl: '',
     pendingEditImageDataUrl: '',
+    editModalProduct: null,
+    editAvailDirty: false,
+    pendingDeleteId: null,
+    pendingDeleteTimer: null,
+    publishQueue: Promise.resolve(),
     replacedPhotos: {},
     toastTimer: null
   };
@@ -121,6 +127,7 @@
     state.catalog.meta = {
       ...(state.catalog.meta || {}),
       generated_at: new Date().toISOString().slice(0, 10),
+      saved_at_ms: Date.now(),
       total_products: state.products.length
     };
     try {
@@ -131,6 +138,29 @@
     }
     syncLivePubUI();
     renderStats();
+  };
+
+  /* -------------------- 1-Tap #setup=<key> Magic Link Activation -------------------- */
+  const processMagicSetupHash = () => {
+    const hash = String(window.location.hash || '');
+    const m = hash.match(/#?setup=([^&]+)/i);
+    if (!m || !m[1]) return false;
+    const key = decodeURIComponent(m[1]).trim();
+    if (!key) return false;
+    try { localStorage.setItem(STORAGE_GH_PUB_KEY, key); } catch { /* ignore */ }
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch {
+      window.location.hash = '';
+    }
+    const box = $('#livePubStatus');
+    if (box) {
+      box.hidden = false;
+      box.className = 'status-banner is-ok';
+      box.textContent = '✅ Publicación EN VIVO activada en este teléfono (los cambios se ven en todo el país en ~20s).';
+    }
+    showToast('✅ Publicación EN VIVO activada en este teléfono');
+    return true;
   };
 
   /* -------------------- Variant & Availability Sync Engine -------------------- */
@@ -438,7 +468,7 @@
             <div class="inv-inline-controls">
               <label class="inline-price-wrap" title="Editar Precio Divisas (USD)">
                 <span>$</span>
-                <input type="number" step="0.5" min="0.5" class="inline-price-input tnum" data-inline-price="${p.id}" value="${Number(p.price_usd || 0).toFixed(2)}" aria-label="Precio USD de ${esc(p.name)}" />
+                <input type="number" step="0.01" min="0.5" class="inline-price-input tnum" data-inline-price="${p.id}" value="${Number(p.price_usd || 0).toFixed(2)}" aria-label="Precio USD de ${esc(p.name)}" />
               </label>
               <label class="inline-price-wrap" title="Precio Cashea / FINA Ref. (vacío = fórmula general)">
                 <span>FINA:</span>
@@ -551,7 +581,32 @@
     state.pendingAddImageDataUrl = '';
     $('#addPhotoPreview').src = 'assets/brand/hero-8.webp';
     switchTab('inventory');
-    showToast(`Prenda agregada: ${name}`);
+    triggerAutoPublishAfterMutation(`Prenda agregada: ${name}`);
+  };
+
+  const buildAutoSummaryForSizes = (product, sizesText) => {
+    const parsedSizes = parseSizesText(sizesText);
+    if (!parsedSizes.length) return 'Talla Única';
+    const existingColors = Array.from(new Set(
+      (Array.isArray(product?.variants) ? product.variants : []).map(getCleanVariantColor).filter(Boolean)
+    ));
+    if (existingColors.length === 1) {
+      const col = existingColors[0];
+      const nonU = parsedSizes.filter((x) => !/^(única|unica)$/i.test(x));
+      if (!nonU.length) return col;
+      if (nonU.length === 1) return `${col} talla ${nonU[0]}`;
+      return `${col}: tallas ${nonU.join(', ')}`;
+    }
+    if (parsedSizes.length === 1 && /^(única|unica)$/i.test(parsedSizes[0])) return 'Talla Única';
+    return `Tallas: ${parsedSizes.join(', ')}`;
+  };
+
+  const syncEditAvailFromSizesIfClean = () => {
+    if (state.editAvailDirty) return;
+    const availInput = $('#editAvailabilitySummary');
+    const sizesInput = $('#editSizesText');
+    if (!availInput || !sizesInput) return;
+    availInput.value = buildAutoSummaryForSizes(state.editModalProduct, sizesInput.value);
   };
 
   const openEditModal = (id) => {
@@ -559,6 +614,8 @@
     if (!p) return;
 
     state.pendingEditImageDataUrl = '';
+    state.editModalProduct = p;
+    state.editAvailDirty = false;
     $('#editId').value = p.id;
     $('#editName').value = p.name;
     $('#editPrice').value = Number(p.price_usd || 0).toFixed(2);
@@ -599,7 +656,9 @@
     const stockVal = $('#editStock')?.value;
     const availBool = $('#editAvailable') ? ($('#editAvailable').value === 'true') : isAvailable(p);
     const sizesText = $('#editSizesText')?.value.trim() || getSelectedSizes('#editSizePicker').join(', ');
-    const availText = $('#editAvailabilitySummary')?.value.trim() || '';
+    const availText = state.editAvailDirty
+      ? ($('#editAvailabilitySummary')?.value.trim() || '')
+      : buildAutoSummaryForSizes(p, sizesText);
 
     p.name = $('#editName').value.trim() || p.name;
     if (!Number.isNaN(price) && price > 0) p.price_usd = price;
@@ -635,13 +694,15 @@
     persistCatalog();
     renderInventory();
     $('#editModal').classList.remove('is-open');
+    state.editModalProduct = null;
+    state.editAvailDirty = false;
     return p;
   };
 
   const handleEditSubmit = (e) => {
     e.preventDefault();
     const p = applyEditModalChanges();
-    if (p) showToast(`Actualizada: ${p.name} (${p.availability_summary})`);
+    if (p) triggerAutoPublishAfterMutation(`Actualizada: ${p.name} (${p.availability_summary})`);
   };
 
   /* -------------------- Cloudflare Ready ZIP Package Export -------------------- */
@@ -753,10 +814,11 @@
   };
 
   const computeEffectiveLivePct = (rawPct) => {
-    const cushion = Number(state.pricing.pm_cushion_pct ?? 0.5);
+    const cushion = Number(state.pricing.auto_fx_cushion_pct ?? state.pricing.pm_cushion_pct ?? 0);
     const floorPct = Number(state.pricing.pm_min_floor_pct ?? 5.0);
     const capPct = Number(state.pricing.pm_max_cap_pct ?? 35.0);
-    return round2(clampNum(Number(rawPct || 0) + cushion, floorPct, capPct));
+    const roundedInt = Math.floor(Number(rawPct || 0) + cushion + 0.5);
+    return clampNum(roundedInt, floorPct, capPct);
   };
 
   const getVetStatus = () => {
@@ -782,7 +844,7 @@
     const ivaPct = Number(state.pricing.iva_pct ?? DEFAULT_PRICING.iva_pct);
     const autoLive = state.pricing.auto_live_fx !== false;
     const casheaFollows = Boolean(state.pricing.cashea_follows_live_fx);
-    const cushion = Number(state.pricing.pm_cushion_pct ?? 0.5);
+    const cushion = Number(state.pricing.auto_fx_cushion_pct ?? state.pricing.pm_cushion_pct ?? 0);
     const floorPct = Number(state.pricing.pm_min_floor_pct ?? 5.0);
     const capPct = Number(state.pricing.pm_max_cap_pct ?? 35.0);
 
@@ -827,8 +889,8 @@
     }
     if ($('#livePctVal')) {
       $('#livePctVal').textContent = hasLive
-        ? `+${livePmPct.toFixed(2)}% (base +${Number(state.liveFx.raw_pct ?? livePmPct).toFixed(2)}%)`
-        : `${staticPmPct.toFixed(1)}% (respaldo)`;
+        ? `${Math.round(livePmPct)}% (base ${fmtVE(state.liveFx.raw_pct ?? livePmPct)}%)`
+        : `${Math.round(staticPmPct)}% (respaldo)`;
     }
     if ($('#liveTimeVal')) {
       $('#liveTimeVal').textContent = (hasLive && state.liveFx.updated_vet)
@@ -850,8 +912,8 @@
       const cop50 = fmtCOPInt(50 * copRate);
       const cop30 = fmtCOPInt(30 * copRate);
       preview.innerHTML =
-        `Prenda <strong>$50</strong> &rarr; Divisas: <strong>$50,00</strong> | Pesos: <strong>$${cop50} COP</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s50.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s50.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s50.casheaBs)}</strong>)<br />` +
-        `Prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pesos: <strong>$${cop30} COP</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s30.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s30.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s30.casheaBs)}</strong>)`;
+        `Prenda <strong>$50</strong> &rarr; Divisas: <strong>$50,00</strong> | Pesos: <strong>$${cop50} COP</strong> | Pago Móvil (${Math.round(effPm)}%): <strong>Bs. ${fmtVE(s50.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s50.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s50.casheaBs)}</strong>)<br />` +
+        `Prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pesos: <strong>$${cop30} COP</strong> | Pago Móvil (${Math.round(effPm)}%): <strong>Bs. ${fmtVE(s30.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s30.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s30.casheaBs)}</strong>)`;
     }
   };
 
@@ -874,7 +936,8 @@
       iva_pct: Number.isNaN(ivaPct) ? DEFAULT_PRICING.iva_pct : Math.max(0, ivaPct),
       auto_live_fx: Boolean($('#autoLiveFxToggle')?.checked),
       cashea_follows_live_fx: Boolean($('#casheaLiveToggle')?.checked),
-      pm_cushion_pct: Number.isNaN(cushion) ? 0.5 : Math.max(0, cushion),
+      auto_fx_cushion_pct: Number.isNaN(cushion) ? 0 : Math.max(0, cushion),
+      pm_cushion_pct: Number.isNaN(cushion) ? 0 : Math.max(0, cushion),
       pm_min_floor_pct: Number.isNaN(floorPct) ? 5.0 : Math.max(0, floorPct),
       pm_max_cap_pct: Number.isNaN(capPct) ? 35.0 : Math.max(1, capPct),
       updated_at: new Date().toISOString().slice(0, 10)
@@ -1248,14 +1311,15 @@
         throw new Error(errBody.message || `HTTP ${putRes.status}`);
       }
 
-      try { localStorage.removeItem(STORAGE_OVERRIDE); } catch { /* ignore */ }
+      // Keep local draft with matching saved_at_ms so this phone sees updates immediately during the ~20s CDN propagation;
+      // store.js clears it cleanly once GitHub Pages serves the same/newer timestamp.
       syncLivePubUI();
 
       if (box) {
         box.className = 'status-banner is-ok';
-        box.textContent = '¡Publicado en vivo! Todas las clientas verán los cambios en votum.pages.dev en ~20 segundos.';
+        box.textContent = '✅ Publicado EN VIVO para todas las clientas (~20 seg en votum.pages.dev).';
       }
-      showToast('¡Publicado en vivo para todas las clientas!');
+      showToast('✅ Publicado EN VIVO para todas las clientas (~20 seg)');
       return true;
     } catch (err) {
       if (box) {
@@ -1266,6 +1330,24 @@
       return false;
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = 'Guardar y Publicar en Vivo'; }
+    }
+  };
+
+  const triggerAutoPublishAfterMutation = (localMessage) => {
+    const token = getSavedPubKey();
+    if (token) {
+      showToast(`${localMessage} · Publicando en vivo...`);
+      state.publishQueue = state.publishQueue
+        .then(() => publishCatalogLive(token))
+        .catch(() => false);
+      return;
+    }
+    showToast(`${localMessage} (vista previa local)`);
+    const box = $('#livePubStatus');
+    if (box) {
+      box.hidden = false;
+      box.className = 'status-banner';
+      box.textContent = 'Guardado en vista previa de este teléfono. Para publicar en vivo para todo el país, activa este teléfono en 1 clic con tu enlace privado de Telegram o pega tu Llave arriba.';
     }
   };
 
@@ -1341,7 +1423,7 @@
       renderInventory();
     });
 
-    // Inventory list actions (1-tap Disponible/Agotado, inline price, Edit, Delete)
+    // Inventory list actions (1-tap Disponible/Agotado, Edit, 2-tap Delete without blocked window.confirm)
     $('#adminInventoryList')?.addEventListener('click', (e) => {
       const toggleBtn = e.target.closest('[data-toggle-avail]');
       if (toggleBtn) {
@@ -1353,7 +1435,7 @@
         rebuildProductVariants(p, (p.sizes || []).join(', '), computeProductAvailabilityText(p), nextStock, nextAvail);
         persistCatalog();
         renderInventory();
-        showToast(`${p.name}: ${nextAvail ? 'Disponible' : 'Agotado'}`);
+        triggerAutoPublishAfterMutation(`${p.name}: ${nextAvail ? 'Disponible' : 'Agotado'}`);
         return;
       }
 
@@ -1368,11 +1450,32 @@
         const id = Number(delBtn.dataset.deleteId);
         const p = state.products.find((x) => Number(x.id) === id);
         if (!p) return;
-        if (!window.confirm(`¿Eliminar "${p.name}" del catálogo?`)) return;
+
+        // 2-tap mobile-safe confirmation (NEVER blocked in iOS/WhatsApp/Telegram WebViews!)
+        if (state.pendingDeleteId !== id) {
+          $$('#adminInventoryList [data-delete-id].is-confirming').forEach((b) => {
+            b.classList.remove('is-confirming');
+            b.textContent = 'Eliminar';
+          });
+          state.pendingDeleteId = id;
+          delBtn.classList.add('is-confirming');
+          delBtn.textContent = '¿Confirmar?';
+          clearTimeout(state.pendingDeleteTimer);
+          state.pendingDeleteTimer = setTimeout(() => {
+            state.pendingDeleteId = null;
+            delBtn.classList.remove('is-confirming');
+            delBtn.textContent = 'Eliminar';
+          }, 4500);
+          showToast(`Toca "¿Confirmar?" para eliminar ${p.name}`);
+          return;
+        }
+
+        clearTimeout(state.pendingDeleteTimer);
+        state.pendingDeleteId = null;
         state.products = state.products.filter((x) => Number(x.id) !== id);
         persistCatalog();
         renderInventory();
-        showToast(`Eliminada: ${p.name}`);
+        triggerAutoPublishAfterMutation(`Eliminada: ${p.name}`);
       }
     });
 
@@ -1385,7 +1488,7 @@
         if (!p || Number.isNaN(val) || val <= 0) return;
         p.price_usd = val;
         persistCatalog();
-        showToast(`Precio actualizado: $${val.toFixed(2)}`);
+        triggerAutoPublishAfterMutation(`Precio actualizado: $${val.toFixed(2)}`);
         return;
       }
 
@@ -1399,14 +1502,14 @@
           delete p.cashea_usd;
           delete p.cashea_base_usd;
           persistCatalog();
-          showToast(`Cashea FINA en modo automático: ${p.name}`);
+          triggerAutoPublishAfterMutation(`Cashea FINA automático: ${p.name}`);
         } else {
           const val = parseFloat(raw);
           if (!Number.isNaN(val) && val > 0) {
             p.cashea_usd = val;
             delete p.cashea_base_usd;
             persistCatalog();
-            showToast(`Precio FINA Cashea actualizado: Ref. ${val.toFixed(2)}`);
+            triggerAutoPublishAfterMutation(`FINA Cashea actualizado: Ref. ${val.toFixed(2)}`);
           }
         }
         return;
@@ -1422,7 +1525,7 @@
         const availLine = $(`#avail-line-${p.id}`);
         if (availLine) availLine.textContent = p.availability_summary;
         persistCatalog();
-        showToast(`Tallas actualizadas: ${p.availability_summary}`);
+        triggerAutoPublishAfterMutation(`Tallas actualizadas: ${p.availability_summary}`);
         return;
       }
 
@@ -1435,7 +1538,7 @@
         rebuildProductVariants(p, (p.sizes || []).join(', '), computeProductAvailabilityText(p), n, n > 0);
         persistCatalog();
         renderInventory();
-        showToast(`Stock actualizado: ${p.name} (${n} uds)`);
+        triggerAutoPublishAfterMutation(`Stock actualizado: ${p.name} (${n} uds)`);
         return;
       }
 
@@ -1457,14 +1560,14 @@
           const thumbEl = $(`#thumb-${p.id}`);
           if (thumbEl) thumbEl.src = dataUrl;
           persistCatalog();
-          showToast(`Foto reemplazada: ${p.name}`);
+          triggerAutoPublishAfterMutation(`Foto reemplazada: ${p.name}`);
         } catch (err) {
           showToast(err.message);
         }
       }
     });
 
-    // Size picker toggles synced bidirectionally with freeform sizes text inputs
+    // Size picker toggles synced bidirectionally with freeform sizes & availability summary
     $('#addSizePicker')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.size-pill-check');
       if (!btn) return;
@@ -1476,8 +1579,21 @@
       const btn = e.target.closest('.size-pill-check');
       if (!btn) return;
       toggleSizeInInput(btn.dataset.sz, '#editSizesText', '#editSizePicker');
+      syncEditAvailFromSizesIfClean();
     });
-    $('#editSizesText')?.addEventListener('input', () => syncSizePillsFromInput('#editSizesText', '#editSizePicker'));
+    $('#editSizesText')?.addEventListener('input', () => {
+      syncSizePillsFromInput('#editSizesText', '#editSizePicker');
+      syncEditAvailFromSizesIfClean();
+    });
+    $('#editAvailabilitySummary')?.addEventListener('input', (e) => {
+      state.editAvailDirty = true;
+      const parsedVars = parseAvailabilityToVariants(e.target.value, [], 1, true);
+      const szs = Array.from(new Set(parsedVars.map((v) => v.size).filter(Boolean)));
+      if (szs.length && $('#editSizesText')) {
+        $('#editSizesText').value = szs.join(', ');
+        syncSizePillsFromInput('#editSizesText', '#editSizePicker');
+      }
+    });
 
     // Live Publish Key & Action buttons
     $('#savePubKeyBtn')?.addEventListener('click', () => {
@@ -1505,7 +1621,6 @@
     $('#publishLiveBtn')?.addEventListener('click', () => publishCatalogLive());
 
     $('#clearLocalDraftBtn')?.addEventListener('click', () => {
-      if (!window.confirm('¿Descartar el borrador local y recargar el catálogo publicado?')) return;
       try { localStorage.removeItem(STORAGE_OVERRIDE); } catch { /* ignore */ }
       window.location.reload();
     });
@@ -1589,7 +1704,6 @@
     $('#ghPublishBtn')?.addEventListener('click', publishToGitHub);
 
     $('#resetCatalogBtn')?.addEventListener('click', () => {
-      if (!window.confirm('¿Descartar cambios locales y restaurar el catálogo oficial original?')) return;
       localStorage.removeItem(STORAGE_OVERRIDE);
       window.location.reload();
     });
@@ -1608,6 +1722,7 @@
 
   const init = async () => {
     bindEvents();
+    processMagicSetupHash();
 
     if (sessionStorage.getItem(SESSION_UNLOCK) === '1') {
       unlockAdmin();
@@ -1638,12 +1753,12 @@
 
       const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
       const liveUrl = state.pricing?.live_catalog_url || LIVE_CATALOG_URL;
-      const vBucket = Math.floor(Date.now() / 120000);
+      const tBucket = Math.floor(Date.now() / 30000);
       let data = null;
 
       if (!isLocalHost && liveUrl) {
         try {
-          const liveRes = await fetch(`${liveUrl}?v=${vBucket}`, { cache: 'no-store' });
+          const liveRes = await fetch(`${liveUrl}?t=${tBucket}`, { cache: 'no-store' });
           if (liveRes.ok) {
             const liveJson = await liveRes.json();
             if (liveJson && Array.isArray(liveJson.products) && liveJson.products.length > 0) {
@@ -1654,7 +1769,7 @@
       }
 
       if (!data) {
-        const res = await fetch(`data/catalog.json?v=${vBucket}`, { cache: 'no-cache' });
+        const res = await fetch(`data/catalog.json?t=${tBucket}`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         data = await res.json();
       }
@@ -1663,7 +1778,15 @@
         const overrideRaw = localStorage.getItem(STORAGE_OVERRIDE);
         if (overrideRaw) {
           const parsed = JSON.parse(overrideRaw);
-          if (parsed && Array.isArray(parsed.products)) data = parsed;
+          if (parsed && Array.isArray(parsed.products)) {
+            const localTs = Number(parsed.meta?.saved_at_ms || 0);
+            const cloudTs = Number(data.meta?.saved_at_ms || 0);
+            if (!cloudTs || !localTs || localTs >= cloudTs) {
+              data = parsed;
+            } else {
+              localStorage.removeItem(STORAGE_OVERRIDE);
+            }
+          }
         }
       } catch { /* ignore */ }
 

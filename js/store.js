@@ -32,7 +32,8 @@
     auto_fx_start_hour_vet: 8,
     auto_fx_end_hour_vet: 20,
     fx_cache_minutes: 60,
-    pm_cushion_pct: 0.5,
+    auto_fx_cushion_pct: 0.0,
+    pm_cushion_pct: 0.0,
     pm_min_floor_pct: 5.0,
     pm_max_cap_pct: 35.0,
     cashea_follows_live_fx: false,
@@ -262,10 +263,13 @@
   };
 
   const computeEffectiveLivePmPct = (rawPct, alreadyIncludesCushion = false) => {
-    const cushion = alreadyIncludesCushion ? 0 : Number(state.pricing?.pm_cushion_pct ?? DEFAULT_PRICING.pm_cushion_pct);
+    const cushion = alreadyIncludesCushion
+      ? 0
+      : Number(state.pricing?.auto_fx_cushion_pct ?? state.pricing?.pm_cushion_pct ?? 0);
     const floorPct = Number(state.pricing?.pm_min_floor_pct ?? DEFAULT_PRICING.pm_min_floor_pct);
     const capPct = Number(state.pricing?.pm_max_cap_pct ?? DEFAULT_PRICING.pm_max_cap_pct);
-    return round2(clampNum(Number(rawPct || 0) + cushion, floorPct, capPct));
+    const roundedInt = Math.floor(Number(rawPct || 0) + cushion + 0.5);
+    return clampNum(roundedInt, floorPct, capPct);
   };
 
   const refreshLiveFxIfNeeded = async () => {
@@ -1936,11 +1940,55 @@
     }
   };
 
+  /* -------------------- Boutique Tour Video Controls -------------------- */
+  const initBoutiqueTourVideo = () => {
+    const vid = $('#boutiqueTourVideo');
+    const btn = $('#boutiqueVideoToggle');
+    if (!vid) return;
+
+    const syncToggleUi = () => {
+      if (!btn) return;
+      const isPaused = vid.paused;
+      const pauseIcon = btn.querySelector('.icon-pause');
+      const playIcon = btn.querySelector('.icon-play');
+      if (pauseIcon) pauseIcon.hidden = isPaused;
+      if (playIcon) playIcon.hidden = !isPaused;
+      btn.setAttribute('aria-pressed', String(isPaused));
+      btn.setAttribute('aria-label', isPaused ? 'Reproducir video de tienda' : 'Pausar video de tienda');
+    };
+
+    // Graceful poster fallback if boutique_tour_poster.jpg is not uploaded yet
+    const probePoster = new Image();
+    probePoster.onerror = () => { vid.poster = 'assets/brand/boutique-mykonos.webp'; };
+    probePoster.src = vid.getAttribute('poster') || 'assets/brand/boutique_tour_poster.jpg';
+
+    vid.muted = true;
+    vid.addEventListener('play', syncToggleUi);
+    vid.addEventListener('pause', syncToggleUi);
+
+    btn?.addEventListener('click', () => {
+      if (vid.paused) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+      syncToggleUi();
+    });
+
+    // Attempt silent autoplay cleanly
+    const p = vid.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => { syncToggleUi(); });
+    }
+    syncToggleUi();
+  };
+
   /* -------------------- Bootstrap -------------------- */
   const init = async () => {
     loadCart();
     bindEvents();
     initEditorialHero();
+    initBoutiqueTourVideo();
 
     try {
       // Load daily pricing config (file + localStorage override from /admin.html)
@@ -1959,17 +2007,17 @@
         }
       } catch { /* ignore */ }
 
-      // Live catalog loader: pulls latest published catalog from GitHub Pages (~20s live updates) with instant local fallback
+      // Live catalog loader: pulls latest published catalog from GitHub Pages (~20-30s live updates) with instant local fallback
       const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
       const liveCatalogBase = state.pricing?.live_catalog_url || 'https://isabeloyon-sys.github.io/votum-web/data/catalog.json';
-      const vBucket = Math.floor(Date.now() / 120000);
+      const tBucket = Math.floor(Date.now() / 30000);
       let data = null;
 
       if (!isLocalHost && liveCatalogBase) {
         try {
           const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
           const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
-          const liveRes = await fetch(`${liveCatalogBase}?v=${vBucket}`, {
+          const liveRes = await fetch(`${liveCatalogBase}?t=${tBucket}`, {
             cache: 'no-store',
             signal: ctrl ? ctrl.signal : undefined
           });
@@ -1984,18 +2032,26 @@
       }
 
       if (!data) {
-        const res = await fetch(`data/catalog.json?v=${vBucket}`, { cache: 'no-cache' });
+        const res = await fetch(`data/catalog.json?t=${tBucket}`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         data = await res.json();
       }
 
-      // Apply local advisor draft overrides saved in /admin.html on this device (if present)
+      // Apply local advisor draft overrides saved in /admin.html on this device if newer than cloud catalog
+      // (preserves edited sizes/prices AND deleted product IDs instantaneously while GitHub Pages CDN refreshes)
       try {
         const overrideRaw = localStorage.getItem(STORAGE_OVERRIDE);
         if (overrideRaw) {
           const overrideData = JSON.parse(overrideRaw);
           if (overrideData && Array.isArray(overrideData.products)) {
-            data = overrideData;
+            const localTs = Number(overrideData.meta?.saved_at_ms || 0);
+            const cloudTs = Number(data.meta?.saved_at_ms || 0);
+            if (!cloudTs || !localTs || localTs >= cloudTs) {
+              data = overrideData;
+            } else {
+              // Cloud catalog is newer than local draft -> clear stale draft cleanly
+              localStorage.removeItem(STORAGE_OVERRIDE);
+            }
           }
         }
       } catch { /* ignore invalid localStorage */ }
