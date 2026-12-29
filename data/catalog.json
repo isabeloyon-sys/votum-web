@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798568659592
+    "saved_at_ms": 1798568901802
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3945,7 +3945,8 @@
       "sizes": [
         "9",
         "11",
-        "13"
+        "13",
+        "11 y 13"
       ],
       "colors": [
         {
@@ -3954,61 +3955,28 @@
         }
       ],
       "stock": 6,
-      "total_stock": 6,
+      "total_stock": 3,
       "variants": [
-        {
-          "label": "Denim · Talla 3",
-          "color": "Denim",
-          "color_name": "Denim",
-          "color_hex": "#4C6A8C",
-          "size": "3",
-          "stock": 1,
-          "sku": "VTM-0133-DENIM-3"
-        },
-        {
-          "label": "Denim · Talla 5",
-          "color": "Denim",
-          "color_name": "Denim",
-          "color_hex": "#4C6A8C",
-          "size": "5",
-          "stock": 1,
-          "sku": "VTM-0133-DENIM-5"
-        },
-        {
-          "label": "Denim · Talla 7",
-          "color": "Denim",
-          "color_name": "Denim",
-          "color_hex": "#4C6A8C",
-          "size": "7",
-          "stock": 1,
-          "sku": "VTM-0133-DENIM-7"
-        },
         {
           "label": "Denim · Talla 9",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "9",
-          "stock": 1,
-          "sku": "VTM-0133-DENIM-9"
+          "stock": 1
         },
         {
           "label": "Denim · Talla 11",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "11",
-          "stock": 1,
-          "sku": "VTM-0133-DENIM-11"
+          "stock": 1
         },
         {
           "label": "Denim · Talla 13",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "13",
-          "stock": 1,
-          "sku": "VTM-0133-DENIM-13"
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -4019,7 +3987,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 52,
-      "availability_summary": "Denim: tallas 3, 5, 7, 9, 11, 13"
+      "availability_summary": "Denim: tallas 9, 11 y 13"
     },
     {
       "id": 134,
