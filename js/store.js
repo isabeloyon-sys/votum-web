@@ -1041,6 +1041,8 @@
       summary.textContent = `Tu bolsa (${totalQty}) · $${fmtVENum(subtotal)}`;
     }
     $('#socialProofToast')?.classList.toggle('has-floating-bar', shouldShow);
+    $('#floatingWaBtn')?.classList.toggle('lifted', shouldShow);
+    document.body.classList.toggle('has-sticky-bag', shouldShow);
   };
 
   const getCrossSellRecommendations = () => {
