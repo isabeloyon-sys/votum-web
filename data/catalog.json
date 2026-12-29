@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564873352
+    "saved_at_ms": 1798564973976
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2966,34 +2966,14 @@
           "hex": "#EFE8DF"
         }
       ],
-      "total_stock": 11,
+      "total_stock": 1,
       "variants": [
-        {
-          "label": "Ositos Crema · Talla M",
-          "color": "Ositos Crema",
-          "color_name": "Ositos Crema",
-          "color_hex": "#EFE8DF",
-          "size": "M",
-          "stock": 2,
-          "sku": "VTM-0032-OSITOSCREM-M"
-        },
-        {
-          "label": "Ositos Crema · Talla L",
-          "color": "Ositos Crema",
-          "color_name": "Ositos Crema",
-          "color_hex": "#EFE8DF",
-          "size": "L",
-          "stock": 7,
-          "sku": "VTM-0032-OSITOSCREM-L"
-        },
         {
           "label": "Ositos Crema · Talla XL",
           "color": "Ositos Crema",
           "color_name": "Ositos Crema",
-          "color_hex": "#EFE8DF",
           "size": "XL",
-          "stock": 2,
-          "sku": "VTM-0032-OSITOSCREM-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 35,
@@ -3009,7 +2989,7 @@
       "sort_rank": 37,
       "category": "pijamas",
       "stock": 11,
-      "availability_summary": "Ositos Crema: tallas M, L, XL"
+      "availability_summary": "Ositos Crema talla XL"
     },
     {
       "id": 20,
