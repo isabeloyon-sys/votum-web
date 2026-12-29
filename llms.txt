@@ -2,7 +2,7 @@
 
 > Votum fue creado para que sientas que entras a un hogar: un lugar seguro donde te atendemos con amor para que salgas sintiéndote especial, segura de ti misma y hermosa.
 
-- **Actualizado:** 2026-12-29 | **Catálogo activo:** 125 productos en 5 categorías estratégicas (**Precio Especial Divisas** USD).
+- **Actualizado:** 2026-12-29 | **Catálogo activo:** 8 categorías estratégicas (**Precio Especial Divisas** USD).
 - **Ubicación:** Barrio Obrero, frente a KAKAO 40, C.C. (entras por MYKONOS, subes al segundo piso, al lado de la sala de spinning), San Cristóbal.
 - **Horario:** Lunes a Sábado: 10:00 a.m. a 7:00 p.m. | Domingo: 10:30 a.m. a 5:00 p.m.
 - **WhatsApp Oficial (Apartados y Asesoría):** +58 422-1755223 (https://wa.me/584221755223)
@@ -16,15 +16,18 @@
 - **Pago Móvil (Bs.):** Banesco / Mercantil • RIF V-24781422-8 • Tel: 0424-7808870 · Calculado a tasa oficial de Euro BCV del día.
 - **Punto de Venta:** Disponible directamente en tienda.
 
-## Categorías del Catálogo
-- [Votum Sport](https://votum.pages.dev/#cat-votum-sport) — 26 productos ($5–$65 USD): Marca propia Votum Sport con logo V: sets de alta compresión, enterizos, vestidos tenis, chaquetas, bolsos y medias.
-- [Pijamas](https://votum.pages.dev/#cat-pijamas) — 23 productos ($15–$30 USD): Pijamas para dama Piel de Durazno (pantalón y short), satín y algodón texturizado — #1 en ventas en C.C. Mykonos.
-- [Ropa Casual](https://votum.pages.dev/#cat-casual) — 3 productos ($20–$40 USD): Sets comfy, suéteres y prendas casuales de dama.
-- [Otros Deportivos](https://votum.pages.dev/#cat-deportivo) — 39 productos ($16–$55 USD): Activewear de marcas aliadas: Fibber, Fiber, Babalú Fit, KB, ESSI, Tenfit, Green Fit y ropa deportiva caballero.
-- [Franelas y Otros](https://votum.pages.dev/#cat-franelas-y-otros) — 34 productos ($1–$60 USD): Franelas de algodón y colección Movies, pantuflas, monederos, termos, fragancias Victoria's Secret, Bath & Body y accesorios.
+## Categorías del Catálogo (8 Categorías Limpias)
+- [Votum Sport — Marca Propia](https://votum.pages.dev/#coleccion): Marca propia con logo V — excelente calidad con control de abdomen y caderas, comodidad y seguridad para acompañarte en el gym y durante todo tu día.
+- [Pijamas](https://votum.pages.dev/#coleccion): Elástica suave tiro alto y tela gentil con tu piel — el regalo perfecto (presentación sin costo) y recomendadas para post parto y post operatorio.
+- [Ropa Casual](https://votum.pages.dev/#coleccion): Moda femenina importada de Los Ángeles — excelente calidad en jeans, bodies, vestidos, blusas y sets.
+- [Otros Deportivos](https://votum.pages.dev/#coleccion): Activewear de marcas aliadas con excelente soporte, comodidad y control de abdomen y caderas.
+- [Accesorios](https://votum.pages.dev/#coleccion): Medias pilates/sport, pantuflas, termos, guantes gym, viseras y complementos seleccionados.
+- [Bolsos y Carteras](https://votum.pages.dev/#coleccion): Trip Bag, Puffer, Tote Sport, Duffle, Mini Puffer, bandoleras y monederos.
+- [Fragancias y Belleza](https://votum.pages.dev/#coleccion): Perfumes originales, velas y antibacteriales Bath & Body, splash y cremas Victoria's Secret.
+- [Franelas](https://votum.pages.dev/#coleccion): Franelas de algodón y colección gráfica para dama y caballero.
 
 ## Catálogo Completo e Integración IA
-- [Catálogo Completo en Texto Estructurado (llms-full.txt)](https://votum.pages.dev/llms-full.txt): Lista íntegra de los 125 productos con SKU, precio USD, tallas y enlace directo de apartado por WhatsApp.
+- [Catálogo Completo en Texto Estructurado (llms-full.txt)](https://votum.pages.dev/llms-full.txt): Lista íntegra de los 183 productos con SKU, precio USD, tallas y enlace directo de apartado por WhatsApp.
 - [Feed JSON Oficial del Catálogo](https://votum.pages.dev/data/catalog.json): Datos estructurados con categorías, tallas, guía de medidas y preguntas frecuentes.
 
 ## Preguntas Frecuentes (FAQ)

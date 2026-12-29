@@ -148,11 +148,16 @@
     { id: 2, slug: 'pijamas', name: 'Pijamas', brand_line: 'store' },
     { id: 3, slug: 'casual', name: 'Ropa Casual', brand_line: 'store' },
     { id: 4, slug: 'deportivo', name: 'Otros Deportivos', brand_line: 'sport' },
-    { id: 5, slug: 'franelas-y-otros', name: 'Franelas y Otros', brand_line: 'store' }
+    { id: 5, slug: 'accesorios', name: 'Accesorios', brand_line: 'both' },
+    { id: 6, slug: 'bolsos', name: 'Bolsos y Carteras', brand_line: 'store' },
+    { id: 7, slug: 'belleza', name: 'Fragancias y Belleza', brand_line: 'store' },
+    { id: 8, slug: 'franelas', name: 'Franelas', brand_line: 'store' }
   ];
 
   const populateCategorySelects = () => {
-    const cats = state.categories.length ? state.categories : OFFICIAL_CATEGORIES;
+    const knownSlugs = new Set(OFFICIAL_CATEGORIES.map((c) => c.slug));
+    const extras = (state.categories || []).filter((c) => !knownSlugs.has(c.slug) && c.slug !== 'franelas-y-otros');
+    const cats = [...OFFICIAL_CATEGORIES, ...extras];
     const opts = cats.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
     $('#adminCatFilter').innerHTML = `<option value="all">Todas las categorías</option>${opts}`;
     $('#addCategory').innerHTML = opts;
@@ -162,7 +167,7 @@
   const getFilteredProducts = () => {
     const q = norm(state.search);
     return state.products.filter((p) => {
-      if (state.catFilter !== 'all' && p.category_slug !== state.catFilter) return false;
+      if (state.catFilter !== 'all' && p.category_slug !== state.catFilter && p.secondary_category !== state.catFilter) return false;
       const avail = isAvailable(p);
       if (state.statusFilter === 'available' && !avail) return false;
       if (state.statusFilter === 'soldout' && avail) return false;

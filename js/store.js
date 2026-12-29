@@ -681,14 +681,53 @@
     renderBag();
   };
 
-  /* -------------------- Filtering & Sorting (5 Strategic Pillars · Sort Rank 1..125) -------------------- */
+  /* -------------------- Filtering & Sorting (8 Clean Separated Categories · Sort Rank) -------------------- */
+  const matchesCategory = (p, cat) => {
+    if (cat === 'all') return true;
+    return p.category_slug === cat || p.category === cat || p.secondary_category === cat;
+  };
+
+  const CATEGORY_VALUE_COPY = {
+    all: '<strong>Marca Propia Votum Sport</strong> (control de abdomen y caderas) &middot; <strong>Pijamas</strong> (ideales para regalo, post parto y post operatorio) &middot; <strong>Ropa Casual</strong> importada de Los Ángeles.',
+    'votum-sport': '<strong>Marca Propia · Logo V</strong> — Excelente calidad con control de abdomen y caderas &middot; Comodidad y seguridad para acompañarte en el gym y durante todo tu día.',
+    deportivo: 'Excelente calidad con control de abdomen y caderas &middot; Comodidad y seguridad para acompañarte en el gym y durante todo tu día.',
+    pijamas: 'Elástica suave tiro alto y tela gentil con tu piel &middot; El regalo perfecto (presentación sin costo) y recomendadas para post parto y post operatorio.',
+    casual: 'Moda femenina importada de Los Ángeles &middot; Excelente calidad en jeans, bodies, vestidos, blusas y sets.',
+    accesorios: 'Complementos seleccionados para tu entrenamiento y rutina diaria &middot; Presentación de regalo sin costo adicional.',
+    bolsos: 'Bolsos y carteras diseñados para acompañarte del gym a la ciudad &middot; Presentación de regalo sin costo adicional.',
+    belleza: 'Fragancias y cuidado personal originales listos para obsequiar &middot; Presentación de regalo sin costo adicional.',
+    franelas: 'Franelas de algodón suaves y cómodas para el día a día &middot; Presentación de regalo sin costo adicional.'
+  };
+
+  const getModalValueNote = (p) => {
+    const slug = p.category_slug || p.category || '';
+    if (slug === 'votum-sport' || p.brand_own || p.is_votum_sport) {
+      return 'Marca Propia · Logo V — Control de abdomen y caderas, comodidad y seguridad para el gym y todo tu día.';
+    }
+    if (slug === 'deportivo') {
+      return 'Excelente calidad con control de abdomen y caderas · Comodidad y seguridad para el gym y todo tu día.';
+    }
+    if (slug === 'pijamas') {
+      return 'Elástica suave tiro alto y tela gentil con tu piel · Ideal para regalo, post parto y post operatorio.';
+    }
+    if (slug === 'casual') {
+      return 'Moda femenina importada de Los Ángeles · Excelente calidad en corte, caída y acabado.';
+    }
+    return '';
+  };
+
+  const updateCategoryValueStrip = () => {
+    const strip = $('#categoryValueStrip');
+    if (!strip) return;
+    strip.innerHTML = CATEGORY_VALUE_COPY[state.activeCategory] || CATEGORY_VALUE_COPY.all;
+  };
+
   const applyFilters = (resetPage = true) => {
     if (resetPage) state.visibleCount = PAGE_SIZE;
 
     const q = norm(state.searchQuery);
     let list = state.products.filter((p) => {
-      const slug = p.category_slug || p.category;
-      if (state.activeCategory !== 'all' && slug !== state.activeCategory) {
+      if (!matchesCategory(p, state.activeCategory)) {
         return false;
       }
       if (state.activeSize !== 'ALL') {
@@ -717,34 +756,34 @@
     }
 
     state.filtered = list;
+    updateCategoryValueStrip();
     renderCatalog();
     syncNavActiveState();
   };
 
-  /* -------------------- Rendering: Strategic 5-Pillar Category Tabs -------------------- */
+  /* -------------------- Rendering: 8 Clean Separated Category Tabs -------------------- */
   const STRATEGIC_TABS = [
     { slug: 'all', name: 'Todo' },
     { slug: 'votum-sport', name: 'Votum Sport' },
     { slug: 'pijamas', name: 'Pijamas' },
     { slug: 'casual', name: 'Ropa Casual' },
     { slug: 'deportivo', name: 'Otros Deportivos' },
-    { slug: 'franelas-y-otros', name: 'Franelas y Otros' }
+    { slug: 'accesorios', name: 'Accesorios' },
+    { slug: 'bolsos', name: 'Bolsos y Carteras' },
+    { slug: 'belleza', name: 'Fragancias y Belleza' },
+    { slug: 'franelas', name: 'Franelas' }
   ];
 
   const renderCategories = () => {
     const wrap = $('#categoryTabs');
     if (!wrap) return;
 
-    const counts = new Map();
-    for (const p of state.products) {
-      const s = p.category_slug || p.category;
-      counts.set(s, (counts.get(s) || 0) + 1);
-    }
-
     const tabs = STRATEGIC_TABS.map((t) => ({
       slug: t.slug,
       name: t.name,
-      count: t.slug === 'all' ? state.products.length : (counts.get(t.slug) || 0)
+      count: t.slug === 'all'
+        ? state.products.length
+        : state.products.filter((p) => matchesCategory(p, t.slug)).length
     })).filter((t) => t.slug === 'all' || t.count > 0);
 
     wrap.innerHTML = tabs.map((t) => `
@@ -1188,6 +1227,12 @@
     if (ownBadge) ownBadge.hidden = !Boolean(p.brand_own || p.is_votum_sport);
     $('#modalTitle').textContent = formatDisplayTitle(p.name);
     $('#modalPrice').innerHTML = `${fmtUSD(p.price_usd)} <span class="price-tag-divisas" style="font-size:10px;">Precio Especial Divisas</span>`;
+    const valNote = $('#modalValueNote');
+    if (valNote) {
+      const txt = getModalValueNote(p);
+      valNote.hidden = !txt;
+      valNote.textContent = txt;
+    }
 
     const sizesWrap = $('#modalSizes');
     sizesWrap.innerHTML = sizes.map((sz) => `

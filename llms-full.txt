@@ -1,6 +1,6 @@
 # Votum Store & Sport — Catálogo Completo Oficial (2026-12-29)
 
-> Votum fue creado para que sientas que entras a un hogar: un lugar seguro donde te atendemos con amor para que salgas sintiéndote especial, segura de ti misma y hermosa. Catálogo completo verificado de 125 productos en 5 categorías estratégicas. Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia), Pesos Colombianos (COP) y pagos en Bolívares (Pago Móvil y Cashea Online/Tienda con IVA 16% incluido) a la tasa oficial de Euro del día según el BCV.
+> Votum fue creado para que sientas que entras a un hogar: un lugar seguro donde te atendemos con amor para que salgas sintiéndote especial, segura de ti misma y hermosa. Catálogo completo verificado de 183 productos en 8 categorías limpias. Precio Especial en Divisas (Efectivo USD, Zelle, Zinli, Binance, Mercantil Panamá y Bancolombia), Pesos Colombianos (COP) y pagos en Bolívares (Pago Móvil y Cashea Online/Tienda con IVA 16% incluido) a la tasa oficial de Euro del día según el BCV.
 
 - Sitio Web: https://votum.pages.dev/
 - WhatsApp Directo: https://wa.me/584221755223
@@ -8,10 +8,10 @@
 - Horario: Lunes a Sábado: 10:00 a.m. a 7:00 p.m. | Domingo: 10:30 a.m. a 5:00 p.m.
 - Entregas y Regalo: Retiro en Tienda · Delivery en San Cristóbal (según zona) · Envío Nacional (MRW o Zoom) · Envíos a Colombia por Interrapidísimo (2 veces por semana). Presentación de regalo sin costo adicional.
 
-## Votum Sport (26 productos)
-_Marca propia Votum Sport con logo V: sets de alta compresión, enterizos, vestidos tenis, chaquetas, bolsos y medias._
+## Votum Sport (19 productos)
+_Marca propia Votum Sport con logo V: sets de alta compresión, enterizos, vestidos tenis, chaquetas, tops y buzos._
 
-| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Stock | Reservar por WhatsApp |
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
 | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
 | `VTM-0061` | Set Mei | $50.00 | Ref. 67.00 | S | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Mei%20%28VTM-0061%29%20%E2%80%94%20%2450.00%20USD) |
 | `VTM-0054` | Set Indy | $55.00 | Ref. 73.00 | M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Indy%20%28VTM-0054%29%20%E2%80%94%20%2455.00%20USD) |
@@ -32,18 +32,11 @@ _Marca propia Votum Sport con logo V: sets de alta compresión, enterizos, vesti
 | `VTM-0068` | Vestido Tuli | $38.00 | Ref. 50.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vestido%20Tuli%20%28VTM-0068%29%20%E2%80%94%20%2438.00%20USD) |
 | `VTM-0074` | Chaqueta Slim Fit | $25.00 | Ref. 33.00 | S, M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Chaqueta%20Slim%20Fit%20%28VTM-0074%29%20%E2%80%94%20%2425.00%20USD) |
 | `VTM-0092` | Buzo Deportivo | $20.00 | Ref. 27.00 | S, M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Buzo%20Deportivo%20%28VTM-0092%29%20%E2%80%94%20%2420.00%20USD) |
-| `VTM-0055` | Trip Bag | $32.00 | Ref. 43.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Trip%20Bag%20%28VTM-0055%29%20%E2%80%94%20%2432.00%20USD) |
-| `VTM-0089` | Bolso Puffer | $30.00 | Ref. 40.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bolso%20Puffer%20%28VTM-0089%29%20%E2%80%94%20%2430.00%20USD) |
-| `VTM-0091` | Bolso Tote Sport | $30.00 | Ref. 40.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bolso%20Tote%20Sport%20%28VTM-0091%29%20%E2%80%94%20%2430.00%20USD) |
-| `VTM-0090` | Bolso Duffle | $30.00 | Ref. 40.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bolso%20Duffle%20%28VTM-0090%29%20%E2%80%94%20%2430.00%20USD) |
-| `VTM-0063` | Mini Puffer | $25.00 | Ref. 33.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Mini%20Puffer%20%28VTM-0063%29%20%E2%80%94%20%2425.00%20USD) |
-| `VTM-0070` | Medias Antiresbalantes Pilates | $8.00 | Ref. 11.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20Antiresbalantes%20Pilates%20%28VTM-0070%29%20%E2%80%94%20%248.00%20USD) |
-| `VTM-0071` | Medias Tobilleras Sport | $5.00 | Ref. 6.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20Tobilleras%20Sport%20%28VTM-0071%29%20%E2%80%94%20%245.00%20USD) |
 
-## Pijamas (23 productos)
-_Pijamas para dama Piel de Durazno (pantalón y short), satín y algodón texturizado — #1 en ventas en C.C. Mykonos._
+## Pijamas (25 productos)
+_Pijamas Piel de Durazno (pantalón y short), satín y algodón texturizado — #1 en ventas en C.C. Mykonos._
 
-| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Stock | Reservar por WhatsApp |
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
 | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
 | `VTM-0018` | Pijama Piel de Durazno Pantalón Corazones Crema | $30.00 | Ref. 40.00 | L, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20Piel%20de%20Durazno%20Pantal%C3%B3n%20Corazones%20Crema%20%28VTM-0018%29%20%E2%80%94%20%2430.00%20USD) |
 | `VTM-0047` | Pijama Piel de Durazno Pantalón Negro Clásico | $30.00 | Ref. 40.00 | S, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20Piel%20de%20Durazno%20Pantal%C3%B3n%20Negro%20Cl%C3%A1sico%20%28VTM-0047%29%20%E2%80%94%20%2430.00%20USD) |
@@ -68,20 +61,72 @@ _Pijamas para dama Piel de Durazno (pantalón y short), satín y algodón textur
 | `VTM-0030` | Pijama Satín Textura Suave Corazones | $26.00 | Ref. 35.00 | M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20Sat%C3%ADn%20Textura%20Suave%20Corazones%20%28VTM-0030%29%20%E2%80%94%20%2426.00%20USD) |
 | `VTM-0045` | Pijama Algodón Texturizado Lazos | $28.00 | Ref. 37.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20Algod%C3%B3n%20Texturizado%20Lazos%20%28VTM-0045%29%20%E2%80%94%20%2428.00%20USD) |
 | `VTM-0028` | Pijama Infantil Piel de Durazno Reno | $15.00 | Ref. 20.00 | 6-8 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20Infantil%20Piel%20de%20Durazno%20Reno%20%28VTM-0028%29%20%E2%80%94%20%2415.00%20USD) |
+| `VTM-0003` | Pijama Caballero Estampada | $28.00 | Ref. 37.00 | M, L, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20Caballero%20Estampada%20%28VTM-0003%29%20%E2%80%94%20%2428.00%20USD) |
+| `VTM-0022` | Pijama de Caballero Algodón | $22.00 | Ref. 29.00 | XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20de%20Caballero%20Algod%C3%B3n%20%28VTM-0022%29%20%E2%80%94%20%2422.00%20USD) |
 
-## Ropa Casual (3 productos)
-_Sets comfy, suéteres y prendas casuales de dama._
+## Ropa Casual (53 productos)
+_Moda casual femenina importada de Los Ángeles: jeans, sets casuales, vestidos, bodies, blusas, chaquetas y pantalones._
 
-| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Stock | Reservar por WhatsApp |
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
 | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `VTM-0126` | Jean Baggy Balloon Medio PopSugar | $40.00 | Ref. 53.00 | 5, 7, 9, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Baggy%20Balloon%20Medio%20PopSugar%20%28VTM-0126%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0127` | Jean Baggy Balloon Most Wanted | $40.00 | Ref. 53.00 | 5, 7 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Baggy%20Balloon%20Most%20Wanted%20%28VTM-0127%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0128` | Jean Baggy Balloon Oscuro PopSugar | $40.00 | Ref. 53.00 | 9, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Baggy%20Balloon%20Oscuro%20PopSugar%20%28VTM-0128%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0129` | Jean Baggy con Cinturón | $40.00 | Ref. 53.00 | 9, 11, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Baggy%20con%20Cintur%C3%B3n%20%28VTM-0129%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0130` | Jean Balloon con Cinturón Most Wanted | $40.00 | Ref. 53.00 | 1, 5, 7, 9 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Balloon%20con%20Cintur%C3%B3n%20Most%20Wanted%20%28VTM-0130%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0131` | Jean Straight Estampado | $40.00 | Ref. 53.00 | 3, 5, 7, 11 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Straight%20Estampado%20%28VTM-0131%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0132` | Jean Straight con Tachuelas | $40.00 | Ref. 53.00 | 9, 11 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Straight%20con%20Tachuelas%20%28VTM-0132%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0133` | Jean Wide Leg Monday | $40.00 | Ref. 53.00 | 3, 5, 7, 9, 11, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Wide%20Leg%20Monday%20%28VTM-0133%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0134` | Jean Wide Leg Most Wanted | $40.00 | Ref. 53.00 | 9, 11, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Wide%20Leg%20Most%20Wanted%20%28VTM-0134%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0135` | Jean Baggy Balloon Claro PopSugar | $36.00 | Ref. 48.00 | 9, 11, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Baggy%20Balloon%20Claro%20PopSugar%20%28VTM-0135%29%20%E2%80%94%20%2436.00%20USD) |
+| `VTM-0136` | Jean Balloon Claro PopSugar Ajuste Cintura | $36.00 | Ref. 48.00 | 7, 9, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Balloon%20Claro%20PopSugar%20Ajuste%20Cintura%20%28VTM-0136%29%20%E2%80%94%20%2436.00%20USD) |
+| `VTM-0137` | Jean Barrel Negro con Cinturón | $36.00 | Ref. 48.00 | 3, 5, 7, 9, 11, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Barrel%20Negro%20con%20Cintur%C3%B3n%20%28VTM-0137%29%20%E2%80%94%20%2436.00%20USD) |
+| `VTM-0138` | Jean Barrel Negro Most Wanted | $35.00 | Ref. 47.00 | 3, 7, 13 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Barrel%20Negro%20Most%20Wanted%20%28VTM-0138%29%20%E2%80%94%20%2435.00%20USD) |
+| `VTM-0139` | Jean Salvaje Tipo Cargo | $35.00 | Ref. 47.00 | 11 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20Salvaje%20Tipo%20Cargo%20%28VTM-0139%29%20%E2%80%94%20%2435.00%20USD) |
+| `VTM-0140` | Jean PopSugar Straight USA | $30.00 | Ref. 40.00 | 9, 11 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Jean%20PopSugar%20Straight%20USA%20%28VTM-0140%29%20%E2%80%94%20%2430.00%20USD) |
+| `VTM-0141` | Set Bordado Manga Larga Negro | $42.00 | Ref. 56.00 | M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Bordado%20Manga%20Larga%20Negro%20%28VTM-0141%29%20%E2%80%94%20%2442.00%20USD) |
+| `VTM-0142` | Set Bomshell con Cinturón Verde | $40.00 | Ref. 53.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Bomshell%20con%20Cintur%C3%B3n%20Verde%20%28VTM-0142%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0143` | Set Evas Verde Lino | $40.00 | Ref. 53.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Evas%20Verde%20Lino%20%28VTM-0143%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0144` | Set Lino Active Beige | $40.00 | Ref. 53.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Lino%20Active%20Beige%20%28VTM-0144%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0145` | Set Short Denim Oscuro | $38.00 | Ref. 50.00 | S, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Short%20Denim%20Oscuro%20%28VTM-0145%29%20%E2%80%94%20%2438.00%20USD) |
+| `VTM-0146` | Set Canelle Botones Dorados Beige | $35.00 | Ref. 47.00 | S | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Canelle%20Botones%20Dorados%20Beige%20%28VTM-0146%29%20%E2%80%94%20%2435.00%20USD) |
+| `VTM-0147` | Set Sofía Rosa Viejo | $35.00 | Ref. 47.00 | S | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Sof%C3%ADa%20Rosa%20Viejo%20%28VTM-0147%29%20%E2%80%94%20%2435.00%20USD) |
+| `VTM-0148` | Set Tejido de Short Beige | $20.00 | Ref. 27.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Tejido%20de%20Short%20Beige%20%28VTM-0148%29%20%E2%80%94%20%2420.00%20USD) |
+| `VTM-0149` | Vestido Active Rosa | $36.00 | Ref. 48.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vestido%20Active%20Rosa%20%28VTM-0149%29%20%E2%80%94%20%2436.00%20USD) |
+| `VTM-0150` | Vestido Strapless Azul | $32.00 | Ref. 43.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vestido%20Strapless%20Azul%20%28VTM-0150%29%20%E2%80%94%20%2432.00%20USD) |
+| `VTM-0151` | Vestido Denim Oscuro | $30.00 | Ref. 40.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vestido%20Denim%20Oscuro%20%28VTM-0151%29%20%E2%80%94%20%2430.00%20USD) |
+| `VTM-0152` | Vestido Animal Print Tull | $25.00 | Ref. 33.00 | M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vestido%20Animal%20Print%20Tull%20%28VTM-0152%29%20%E2%80%94%20%2425.00%20USD) |
+| `VTM-0153` | Vestido Drapeado Rosa Vieja | $25.00 | Ref. 33.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vestido%20Drapeado%20Rosa%20Vieja%20%28VTM-0153%29%20%E2%80%94%20%2425.00%20USD) |
+| `VTM-0154` | Body con Tachuelas Negro | $28.00 | Ref. 37.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Body%20con%20Tachuelas%20Negro%20%28VTM-0154%29%20%E2%80%94%20%2428.00%20USD) |
+| `VTM-0155` | Blusa Satinada Cuello Alto | $24.00 | Ref. 32.00 | S | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Blusa%20Satinada%20Cuello%20Alto%20%28VTM-0155%29%20%E2%80%94%20%2424.00%20USD) |
+| `VTM-0156` | Body Leopard Print | $20.00 | Ref. 27.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Body%20Leopard%20Print%20%28VTM-0156%29%20%E2%80%94%20%2420.00%20USD) |
+| `VTM-0157` | Body Manga Larga Cuello V | $20.00 | Ref. 27.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Body%20Manga%20Larga%20Cuello%20V%20%28VTM-0157%29%20%E2%80%94%20%2420.00%20USD) |
+| `VTM-0158` | Blusa Asimétrica Manga de Lado con Broche | $18.00 | Ref. 24.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Blusa%20Asim%C3%A9trica%20Manga%20de%20Lado%20con%20Broche%20%28VTM-0158%29%20%E2%80%94%20%2418.00%20USD) |
+| `VTM-0159` | Blusa Cuello Alto Halter | $18.00 | Ref. 24.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Blusa%20Cuello%20Alto%20Halter%20%28VTM-0159%29%20%E2%80%94%20%2418.00%20USD) |
+| `VTM-0160` | Body de Rayas Borgoña | $18.00 | Ref. 24.00 | M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Body%20de%20Rayas%20Borgo%C3%B1a%20%28VTM-0160%29%20%E2%80%94%20%2418.00%20USD) |
+| `VTM-0161` | Body Piel de Durazno Escote | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Body%20Piel%20de%20Durazno%20Escote%20%28VTM-0161%29%20%E2%80%94%20%2410.00%20USD) |
+| `VTM-0162` | Body Strapless Talla Única | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Body%20Strapless%20Talla%20%C3%9Anica%20%28VTM-0162%29%20%E2%80%94%20%2410.00%20USD) |
+| `VTM-0163` | Blazer de Lino (Marfil & Denim) | $40.00 | Ref. 53.00 | L, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Blazer%20de%20Lino%20%28Marfil%20%26%20Denim%29%20%28VTM-0163%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0164` | Chaqueta Cropped Beige | $40.00 | Ref. 53.00 | XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Chaqueta%20Cropped%20Beige%20%28VTM-0164%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0165` | Chaleco con Bolsillo Negro | $30.00 | Ref. 40.00 | S | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Chaleco%20con%20Bolsillo%20Negro%20%28VTM-0165%29%20%E2%80%94%20%2430.00%20USD) |
+| `VTM-0166` | Chaleco de Botones Dorados Beige | $24.00 | Ref. 32.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Chaleco%20de%20Botones%20Dorados%20Beige%20%28VTM-0166%29%20%E2%80%94%20%2424.00%20USD) |
+| `VTM-0167` | Pantalón de Vestir Plisado | $32.00 | Ref. 43.00 | S, M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantal%C3%B3n%20de%20Vestir%20Plisado%20%28VTM-0167%29%20%E2%80%94%20%2432.00%20USD) |
+| `VTM-0168` | Pantalón de Vestir con Cinturón Caqui | $30.00 | Ref. 40.00 | M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantal%C3%B3n%20de%20Vestir%20con%20Cintur%C3%B3n%20Caqui%20%28VTM-0168%29%20%E2%80%94%20%2430.00%20USD) |
+| `VTM-0169` | Pantalón de Cuero | $28.00 | Ref. 37.00 | M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantal%C3%B3n%20de%20Cuero%20%28VTM-0169%29%20%E2%80%94%20%2428.00%20USD) |
+| `VTM-0170` | Bermuda Palazzo Rojo Ladrillo | $26.00 | Ref. 35.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bermuda%20Palazzo%20Rojo%20Ladrillo%20%28VTM-0170%29%20%E2%80%94%20%2426.00%20USD) |
+| `VTM-0171` | Bermuda Love Tree | $25.00 | Ref. 33.00 | S, M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bermuda%20Love%20Tree%20%28VTM-0171%29%20%E2%80%94%20%2425.00%20USD) |
+| `VTM-0172` | Pantalón Palazzo Beige | $25.00 | Ref. 33.00 | XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantal%C3%B3n%20Palazzo%20Beige%20%28VTM-0172%29%20%E2%80%94%20%2425.00%20USD) |
+| `VTM-0173` | Pantalón de Vestir Milk Honey Beige | $25.00 | Ref. 33.00 | S | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantal%C3%B3n%20de%20Vestir%20Milk%20Honey%20Beige%20%28VTM-0173%29%20%E2%80%94%20%2425.00%20USD) |
+| `VTM-0174` | Pantalón de Vestir Amore Mio | $24.00 | Ref. 32.00 | L, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantal%C3%B3n%20de%20Vestir%20Amore%20Mio%20%28VTM-0174%29%20%E2%80%94%20%2424.00%20USD) |
+| `VTM-0175` | Falda con Cinturón (Crema & Vino) | $18.00 | Ref. 24.00 | S/M, L/XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Falda%20con%20Cintur%C3%B3n%20%28Crema%20%26%20Vino%29%20%28VTM-0175%29%20%E2%80%94%20%2418.00%20USD) |
 | `VTM-0097` | Set Comfy Azul Bebé | $40.00 | Ref. 53.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Comfy%20Azul%20Beb%C3%A9%20%28VTM-0097%29%20%E2%80%94%20%2440.00%20USD) |
 | `VTM-0027` | Suéter Navideño Merry Christmas Rosa | $20.00 | Ref. 27.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Su%C3%A9ter%20Navide%C3%B1o%20Merry%20Christmas%20Rosa%20%28VTM-0027%29%20%E2%80%94%20%2420.00%20USD) |
 | `VTM-0034` | Suéter Navideño Hoodie Verde Menta | $20.00 | Ref. 27.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Su%C3%A9ter%20Navide%C3%B1o%20Hoodie%20Verde%20Menta%20%28VTM-0034%29%20%E2%80%94%20%2420.00%20USD) |
 
-## Otros Deportivos (39 productos)
-_Activewear de marcas aliadas: Fibber, Fiber, Babalú Fit, KB, ESSI, Tenfit, Green Fit y ropa deportiva caballero._
+## Otros Deportivos (40 productos)
+_Ropa deportiva de marcas aliadas: Fibber, Fiber, Babalú Fit, KB, ESSI, Tenfit, Green Fit y línea deportiva caballero._
 
-| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Stock | Reservar por WhatsApp |
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
 | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
 | `VTM-0093` | Set Fibber Falda Tenis | $55.00 | Ref. 73.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Fibber%20Falda%20Tenis%20%28VTM-0093%29%20%E2%80%94%20%2455.00%20USD) |
 | `VTM-0121` | Set Babalú Falda Negra | $40.00 | Ref. 53.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20Babal%C3%BA%20Falda%20Negra%20%28VTM-0121%29%20%E2%80%94%20%2440.00%20USD) |
@@ -122,53 +167,74 @@ _Activewear de marcas aliadas: Fibber, Fiber, Babalú Fit, KB, ESSI, Tenfit, Gre
 | `VTM-0112` | Short Clásico Caballero | $16.00 | Ref. 21.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Short%20Cl%C3%A1sico%20Caballero%20%28VTM-0112%29%20%E2%80%94%20%2416.00%20USD) |
 | `VTM-0109` | Franelas Deportivas de Caballero | $16.00 | Ref. 21.00 | M, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Franelas%20Deportivas%20de%20Caballero%20%28VTM-0109%29%20%E2%80%94%20%2416.00%20USD) |
 | `VTM-0094` | Top Babalú Fit Rosa Neón | $20.00 | Ref. 27.00 | Única | Consultar | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Top%20Babal%C3%BA%20Fit%20Rosa%20Ne%C3%B3n%20%28VTM-0094%29%20%E2%80%94%20%2420.00%20USD) |
+| `VTM-0183` | Set KB 3 Piezas Mocca | $37.00 | Ref. 49.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Set%20KB%203%20Piezas%20Mocca%20%28VTM-0183%29%20%E2%80%94%20%2437.00%20USD) |
 
-## Franelas y Otros (34 productos)
-_Franelas de algodón y colección Movies, pantuflas, monederos, termos, fragancias Victoria's Secret, Bath & Body y accesorios._
+## Accesorios (22 productos)
+_Pantuflas, medias deportivas y térmicas, termos 900 ml, gorras, guantes, viseras, organizadores, antifaces y accesorios varios._
 
-| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Stock | Reservar por WhatsApp |
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
 | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
 | `VTM-0039` | Pantuflas tipo Zuecos Marrón Oscuro | $20.00 | Ref. 27.00 | 7-8 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantuflas%20tipo%20Zuecos%20Marr%C3%B3n%20Oscuro%20%28VTM-0039%29%20%E2%80%94%20%2420.00%20USD) |
 | `VTM-0048` | Pantuflas Corazones Rojos (38-39) | $20.00 | Ref. 27.00 | 38-39 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantuflas%20Corazones%20Rojos%20%2838-39%29%20%28VTM-0048%29%20%E2%80%94%20%2420.00%20USD) |
 | `VTM-0050` | Pantuflas Arcoíris (38-39) | $20.00 | Ref. 27.00 | 38-39 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantuflas%20Arco%C3%ADris%20%2838-39%29%20%28VTM-0050%29%20%E2%80%94%20%2420.00%20USD) |
 | `VTM-0052` | Pantuflas Smiley Amarillo (36-37) | $20.00 | Ref. 27.00 | 36-37 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantuflas%20Smiley%20Amarillo%20%2836-37%29%20%28VTM-0052%29%20%E2%80%94%20%2420.00%20USD) |
 | `VTM-0053` | Pantuflas Smiley Rosa (35-36) | $20.00 | Ref. 27.00 | 35-36 | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pantuflas%20Smiley%20Rosa%20%2835-36%29%20%28VTM-0053%29%20%E2%80%94%20%2420.00%20USD) |
-| `VTM-0009` | Perfumes Originales Halloween | $60.00 | Ref. 79.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Perfumes%20Originales%20Halloween%20%28VTM-0009%29%20%E2%80%94%20%2460.00%20USD) |
-| `VTM-0008` | Vela Aromática Bath & Body | $20.00 | Ref. 27.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vela%20Arom%C3%A1tica%20Bath%20%26%20Body%20%28VTM-0008%29%20%E2%80%94%20%2420.00%20USD) |
-| `VTM-0010` | Monederos Doble Broche | $20.00 | Ref. 27.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Monederos%20Doble%20Broche%20%28VTM-0010%29%20%E2%80%94%20%2420.00%20USD) |
-| `VTM-0007` | Termos 900 ml | $19.00 | Ref. 25.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Termos%20900%20ml%20%28VTM-0007%29%20%E2%80%94%20%2419.00%20USD) |
-| `VTM-0014` | Splash Victoria's Secret Originales | $15.00 | Ref. 20.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Splash%20Victoria%27s%20Secret%20Originales%20%28VTM-0014%29%20%E2%80%94%20%2415.00%20USD) |
-| `VTM-0015` | Cremas Victoria's Secret Originales | $15.00 | Ref. 20.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cremas%20Victoria%27s%20Secret%20Originales%20%28VTM-0015%29%20%E2%80%94%20%2415.00%20USD) |
-| `VTM-0013` | Monedero Texturizado Rojo | $14.00 | Ref. 19.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Monedero%20Texturizado%20Rojo%20%28VTM-0013%29%20%E2%80%94%20%2414.00%20USD) |
-| `VTM-0011` | Dúo Organizador de Viaje | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20D%C3%BAo%20Organizador%20de%20Viaje%20%28VTM-0011%29%20%E2%80%94%20%2410.00%20USD) |
-| `VTM-0012` | Kit Balaca y Muñequeras Skincare | $8.00 | Ref. 11.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Kit%20Balaca%20y%20Mu%C3%B1equeras%20Skincare%20%28VTM-0012%29%20%E2%80%94%20%248.00%20USD) |
-| `VTM-0016` | Antibacterial Bath & Body | $4.00 | Ref. 5.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Antibacterial%20Bath%20%26%20Body%20%28VTM-0016%29%20%E2%80%94%20%244.00%20USD) |
-| `VTM-0006` | Porta Lentes | $2.00 | Ref. 3.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Porta%20Lentes%20%28VTM-0006%29%20%E2%80%94%20%242.00%20USD) |
-| `VTM-0076` | Gorras Puma | $28.00 | Ref. 37.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Gorras%20Puma%20%28VTM-0076%29%20%E2%80%94%20%2428.00%20USD) |
-| `VTM-0082` | Guantes Babalú Gym | $25.00 | Ref. 33.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Guantes%20Babal%C3%BA%20Gym%20%28VTM-0082%29%20%E2%80%94%20%2425.00%20USD) |
-| `VTM-0083` | Guantes Tenfit Gym | $20.00 | Ref. 27.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Guantes%20Tenfit%20Gym%20%28VTM-0083%29%20%E2%80%94%20%2420.00%20USD) |
-| `VTM-0078` | Almohadilla para Barra Gym | $17.00 | Ref. 23.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Almohadilla%20para%20Barra%20Gym%20%28VTM-0078%29%20%E2%80%94%20%2417.00%20USD) |
-| `VTM-0049` | Brasier Post Parto | $15.00 | Ref. 20.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Brasier%20Post%20Parto%20%28VTM-0049%29%20%E2%80%94%20%2415.00%20USD) |
-| `VTM-0079` | Viseras Alta Calidad | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Viseras%20Alta%20Calidad%20%28VTM-0079%29%20%E2%80%94%20%2410.00%20USD) |
-| `VTM-0064` | Riñonera Sport | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Ri%C3%B1onera%20Sport%20%28VTM-0064%29%20%E2%80%94%20%2410.00%20USD) |
-| `VTM-0041` | Antifaz Satín para Dormir | $5.00 | Ref. 6.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Antifaz%20Sat%C3%ADn%20para%20Dormir%20%28VTM-0041%29%20%E2%80%94%20%245.00%20USD) |
+| `VTM-0070` | Medias Antiresbalantes Pilates | $8.00 | Ref. 11.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20Antiresbalantes%20Pilates%20%28VTM-0070%29%20%E2%80%94%20%248.00%20USD) |
+| `VTM-0071` | Medias Tobilleras Sport | $5.00 | Ref. 6.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20Tobilleras%20Sport%20%28VTM-0071%29%20%E2%80%94%20%245.00%20USD) |
 | `VTM-0036` | Medias Térmicas Peludas Pack | $4.00 | Ref. 5.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20T%C3%A9rmicas%20Peludas%20Pack%20%28VTM-0036%29%20%E2%80%94%20%244.00%20USD) |
 | `VTM-0051` | Medias Térmicas Corazón | $3.00 | Ref. 4.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20T%C3%A9rmicas%20Coraz%C3%B3n%20%28VTM-0051%29%20%E2%80%94%20%243.00%20USD) |
 | `VTM-0031` | Medias Térmicas Navideñas | $2.00 | Ref. 3.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20T%C3%A9rmicas%20Navide%C3%B1as%20%28VTM-0031%29%20%E2%80%94%20%242.00%20USD) |
 | `VTM-0025` | Medias Tobilleras Navideñas | $1.00 | Ref. 1.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Medias%20Tobilleras%20Navide%C3%B1as%20%28VTM-0025%29%20%E2%80%94%20%241.00%20USD) |
-| `VTM-0005` | Suéter Caballero Mandalorian | $35.00 | Ref. 47.00 | M, L, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Su%C3%A9ter%20Caballero%20Mandalorian%20%28VTM-0005%29%20%E2%80%94%20%2435.00%20USD) |
-| `VTM-0003` | Pijama Caballero Estampada | $28.00 | Ref. 37.00 | M, L, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20Caballero%20Estampada%20%28VTM-0003%29%20%E2%80%94%20%2428.00%20USD) |
-| `VTM-0022` | Pijama de Caballero Algodón | $22.00 | Ref. 29.00 | XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Pijama%20de%20Caballero%20Algod%C3%B3n%20%28VTM-0022%29%20%E2%80%94%20%2422.00%20USD) |
+| `VTM-0076` | Gorras Puma | $28.00 | Ref. 37.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Gorras%20Puma%20%28VTM-0076%29%20%E2%80%94%20%2428.00%20USD) |
+| `VTM-0082` | Guantes Babalú Gym | $25.00 | Ref. 33.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Guantes%20Babal%C3%BA%20Gym%20%28VTM-0082%29%20%E2%80%94%20%2425.00%20USD) |
+| `VTM-0083` | Guantes Tenfit Gym | $20.00 | Ref. 27.00 | S, M | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Guantes%20Tenfit%20Gym%20%28VTM-0083%29%20%E2%80%94%20%2420.00%20USD) |
+| `VTM-0078` | Almohadilla para Barra Gym | $17.00 | Ref. 23.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Almohadilla%20para%20Barra%20Gym%20%28VTM-0078%29%20%E2%80%94%20%2417.00%20USD) |
+| `VTM-0007` | Termos 900 ml | $19.00 | Ref. 25.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Termos%20900%20ml%20%28VTM-0007%29%20%E2%80%94%20%2419.00%20USD) |
+| `VTM-0079` | Viseras Alta Calidad | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Viseras%20Alta%20Calidad%20%28VTM-0079%29%20%E2%80%94%20%2410.00%20USD) |
+| `VTM-0049` | Brasier Post Parto | $15.00 | Ref. 20.00 | L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Brasier%20Post%20Parto%20%28VTM-0049%29%20%E2%80%94%20%2415.00%20USD) |
+| `VTM-0011` | Dúo Organizador de Viaje | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20D%C3%BAo%20Organizador%20de%20Viaje%20%28VTM-0011%29%20%E2%80%94%20%2410.00%20USD) |
+| `VTM-0012` | Kit Balaca y Muñequeras Skincare | $8.00 | Ref. 11.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Kit%20Balaca%20y%20Mu%C3%B1equeras%20Skincare%20%28VTM-0012%29%20%E2%80%94%20%248.00%20USD) |
+| `VTM-0041` | Antifaz Satín para Dormir | $5.00 | Ref. 6.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Antifaz%20Sat%C3%ADn%20para%20Dormir%20%28VTM-0041%29%20%E2%80%94%20%245.00%20USD) |
+| `VTM-0006` | Porta Lentes | $2.00 | Ref. 3.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Porta%20Lentes%20%28VTM-0006%29%20%E2%80%94%20%242.00%20USD) |
+
+## Bolsos y Carteras (15 productos)
+_Bolsos deportivos Votum Sport (Trip Bag, Puffer, Tote, Duffle, Mini Puffer), carteras Calvin Klein, Parchita, Baguette, Mimbre, monederos y riñoneras._
+
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
+| :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `VTM-0055` | Trip Bag | $32.00 | Ref. 43.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Trip%20Bag%20%28VTM-0055%29%20%E2%80%94%20%2432.00%20USD) |
+| `VTM-0089` | Bolso Puffer | $30.00 | Ref. 40.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bolso%20Puffer%20%28VTM-0089%29%20%E2%80%94%20%2430.00%20USD) |
+| `VTM-0091` | Bolso Tote Sport | $30.00 | Ref. 40.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bolso%20Tote%20Sport%20%28VTM-0091%29%20%E2%80%94%20%2430.00%20USD) |
+| `VTM-0090` | Bolso Duffle | $30.00 | Ref. 40.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Bolso%20Duffle%20%28VTM-0090%29%20%E2%80%94%20%2430.00%20USD) |
+| `VTM-0063` | Mini Puffer | $25.00 | Ref. 33.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Mini%20Puffer%20%28VTM-0063%29%20%E2%80%94%20%2425.00%20USD) |
+| `VTM-0176` | Cartera Calvin Klein Estelle | $138.00 | Ref. 184.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cartera%20Calvin%20Klein%20Estelle%20%28VTM-0176%29%20%E2%80%94%20%24138.00%20USD) |
+| `VTM-0177` | Cartera Calvin Klein Mica | $150.00 | Ref. 200.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cartera%20Calvin%20Klein%20Mica%20%28VTM-0177%29%20%E2%80%94%20%24150.00%20USD) |
+| `VTM-0178` | Cartera Parchita Petit Floral Rojo | $115.00 | Ref. 153.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cartera%20Parchita%20Petit%20Floral%20Rojo%20%28VTM-0178%29%20%E2%80%94%20%24115.00%20USD) |
+| `VTM-0179` | Cartera Baguette Marrón | $50.00 | Ref. 67.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cartera%20Baguette%20Marr%C3%B3n%20%28VTM-0179%29%20%E2%80%94%20%2450.00%20USD) |
+| `VTM-0180` | Cartera Baguette Multiusos | $52.00 | Ref. 69.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cartera%20Baguette%20Multiusos%20%28VTM-0180%29%20%E2%80%94%20%2452.00%20USD) |
+| `VTM-0181` | Cartera Bandolera Mimbre | $45.00 | Ref. 60.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cartera%20Bandolera%20Mimbre%20%28VTM-0181%29%20%E2%80%94%20%2445.00%20USD) |
+| `VTM-0182` | Cartera Bandolera con Detalle | $40.00 | Ref. 53.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cartera%20Bandolera%20con%20Detalle%20%28VTM-0182%29%20%E2%80%94%20%2440.00%20USD) |
+| `VTM-0010` | Monederos Doble Broche | $20.00 | Ref. 27.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Monederos%20Doble%20Broche%20%28VTM-0010%29%20%E2%80%94%20%2420.00%20USD) |
+| `VTM-0013` | Monedero Texturizado Rojo | $14.00 | Ref. 19.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Monedero%20Texturizado%20Rojo%20%28VTM-0013%29%20%E2%80%94%20%2414.00%20USD) |
+| `VTM-0064` | Riñonera Sport | $10.00 | Ref. 13.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Ri%C3%B1onera%20Sport%20%28VTM-0064%29%20%E2%80%94%20%2410.00%20USD) |
+
+## Fragancias y Belleza (5 productos)
+_Perfumes originales, splash y cremas Victoria's Secret, velas aromáticas y antibacteriales Bath & Body Works._
+
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
+| :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `VTM-0009` | Perfumes Originales Halloween | $60.00 | Ref. 79.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Perfumes%20Originales%20Halloween%20%28VTM-0009%29%20%E2%80%94%20%2460.00%20USD) |
+| `VTM-0008` | Vela Aromática Bath & Body | $20.00 | Ref. 27.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Vela%20Arom%C3%A1tica%20Bath%20%26%20Body%20%28VTM-0008%29%20%E2%80%94%20%2420.00%20USD) |
+| `VTM-0014` | Splash Victoria's Secret Originales | $15.00 | Ref. 20.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Splash%20Victoria%27s%20Secret%20Originales%20%28VTM-0014%29%20%E2%80%94%20%2415.00%20USD) |
+| `VTM-0015` | Cremas Victoria's Secret Originales | $15.00 | Ref. 20.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Cremas%20Victoria%27s%20Secret%20Originales%20%28VTM-0015%29%20%E2%80%94%20%2415.00%20USD) |
+| `VTM-0016` | Antibacterial Bath & Body | $4.00 | Ref. 5.00 | Única | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Antibacterial%20Bath%20%26%20Body%20%28VTM-0016%29%20%E2%80%94%20%244.00%20USD) |
+
+## Franelas (4 productos)
+_Franelas de algodón estampadas y cápsula Movies para dama y caballero (100% visible, separada de accesorios)._
+
+| SKU | Producto | Divisas USD | Cashea (IVA incl.) | Tallas | Estado | Reservar por WhatsApp |
+| :--- | :--- | :---: | :---: | :--- | :---: | :--- |
 | `VTM-0001` | Franela Looney Tunes Dama y Caballero | $22.00 | Ref. 29.00 | S, M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Franela%20Looney%20Tunes%20Dama%20y%20Caballero%20%28VTM-0001%29%20%E2%80%94%20%2422.00%20USD) |
 | `VTM-0002` | Franela Superman Dama y Caballero | $22.00 | Ref. 29.00 | S, M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Franela%20Superman%20Dama%20y%20Caballero%20%28VTM-0002%29%20%E2%80%94%20%2422.00%20USD) |
 | `VTM-0004` | Franela Bounty Hunter Dama y Caballero | $22.00 | Ref. 29.00 | S, M, L | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Franela%20Bounty%20Hunter%20Dama%20y%20Caballero%20%28VTM-0004%29%20%E2%80%94%20%2422.00%20USD) |
-
-## Guía de Tallas (cm)
-
-| Talla | Busto | Cintura | Cadera | Ref. VE/US |
-| :---: | :---: | :---: | :---: | :---: |
-| XS | 80 – 84 | 60 – 65 | 86 – 91 | 0 – 2 (24–25) |
-| S | 85 – 89 | 66 – 71 | 92 – 97 | 4 – 6 (26–27) |
-| M | 90 – 95 | 72 – 77 | 98 – 103 | 8 (28–29) |
-| L | 96 – 102 | 78 – 84 | 104 – 110 | 10 – 12 (30–31) |
-| XL | 103 – 110 | 85 – 92 | 111 – 118 | 14 (32–33) |
+| `VTM-0005` | Suéter Caballero Mandalorian | $35.00 | Ref. 47.00 | M, L, XL | Disponible | [Apartar](https://wa.me/584221755223?text=Hola%20Votum%2C%20quiero%20consultar/apartar%20Su%C3%A9ter%20Caballero%20Mandalorian%20%28VTM-0005%29%20%E2%80%94%20%2435.00%20USD) |
