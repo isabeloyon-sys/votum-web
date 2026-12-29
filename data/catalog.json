@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798570429832
+    "saved_at_ms": 1798570450421
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4602,7 +4602,14 @@
           "color": "Negro",
           "color_name": "Negro",
           "size": "M",
-          "stock": 3
+          "stock": 2
+        },
+        {
+          "label": "Negro · Talla L",
+          "color": "Negro",
+          "color_name": "Negro",
+          "size": "L",
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -4613,7 +4620,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 60,
-      "availability_summary": "Negro · Talla M"
+      "availability_summary": "Negro: tallas M, L"
     },
     {
       "id": 142,
