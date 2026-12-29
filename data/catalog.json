@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798571263211
+    "saved_at_ms": 1798571322338
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -5768,10 +5768,9 @@
       "description": "Rayas borgoña/rosa talla M y amarillo/mocca talla L . Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: M y L .",
       "image": "assets/products/vtm_casual_029.jpg",
       "sizes": [
-        "M - Amarillo",
-        "L",
         "M",
         "Borgoña",
+        "L",
         "Amarillo"
       ],
       "colors": [
@@ -5784,10 +5783,17 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Borgoña · Talla M - Amarillo",
+          "label": "Borgoña · Talla M",
           "color": "Borgoña",
           "color_name": "Borgoña",
-          "size": "M - Amarillo",
+          "size": "M",
+          "stock": 1
+        },
+        {
+          "label": "Borgoña · Talla Borgoña",
+          "color": "Borgoña",
+          "color_name": "Borgoña",
+          "size": "Borgoña",
           "stock": 1
         },
         {
@@ -5795,6 +5801,13 @@
           "color": "Borgoña",
           "color_name": "Borgoña",
           "size": "L",
+          "stock": 1
+        },
+        {
+          "label": "Borgoña · Talla Amarillo",
+          "color": "Borgoña",
+          "color_name": "Borgoña",
+          "size": "Amarillo",
           "stock": 1
         }
       ],
@@ -5806,7 +5819,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 79,
-      "availability_summary": "Borgoña: tallas M - Amarillo,L"
+      "availability_summary": "Borgoña: tallas M, Borgoña, L, Amarillo"
     },
     {
       "id": 161,
