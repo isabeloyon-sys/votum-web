@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798570765055
+    "saved_at_ms": 1798570769820
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3608,8 +3608,7 @@
       "price_usd": 36,
       "compare_price_usd": null,
       "currency": "USD",
-      "cashea_base_usd": 45.69,
-      "cashea_usd": 53,
+      "cashea_usd": 48,
       "pago_movil_usd": 44,
       "iva_pct": 16,
       "badge": "Importada · Los Ángeles",
