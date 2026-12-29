@@ -10,14 +10,14 @@
   const STORAGE_CART = 'votum_bag_v1';
   const STORAGE_OVERRIDE = 'votum_catalog_override_v1';
   const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
-  const STORAGE_PRICING = 'votum_pricing_config_v3';
+  const STORAGE_PRICING = 'votum_pricing_config_v4';
   const PUBLIC_SITE_BASE = 'https://votum.pages.dev';
   const PAGE_SIZE = 24;
 
   const DEFAULT_PRICING = {
     euro_bcv_rate: 1012.83,
     pago_movil_factor_pct: 10.0,
-    cashea_base_factor_pct: 14.9425,
+    cashea_extra_pct: 5.0,
     iva_pct: 16.0,
     divisas_methods: ['Efectivo USD', 'Zelle', 'Zinli', 'Binance', 'Mercantil Panamá', 'Bancolombia']
   };
@@ -101,55 +101,75 @@
     return `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
   };
 
+  const computeFinaCasheaUnit = (unitDivisas, liveProd, pmPct, casheaExtraPct, ivaPct) => {
+    const ivaMult = 1 + ivaPct / 100;
+    const isStandardParams =
+      Math.abs(pmPct - 10) < 0.001 &&
+      Math.abs(casheaExtraPct - 5) < 0.001 &&
+      Math.abs(ivaPct - 16) < 0.001;
+
+    const tarifarioRow = state.pricing?.tarifario_fina?.[String(Math.round(unitDivisas))];
+    let casheaUsd;
+    let finaBase;
+
+    if (isStandardParams && liveProd && liveProd.cashea_usd != null && Number(liveProd.cashea_usd) > 0) {
+      casheaUsd = Number(liveProd.cashea_usd);
+      finaBase = (liveProd.cashea_base_usd != null && Number(liveProd.cashea_base_usd) > 0)
+        ? Number(liveProd.cashea_base_usd)
+        : round2(casheaUsd / ivaMult);
+    } else if (isStandardParams && tarifarioRow && Number(tarifarioRow.total_iva) > 0) {
+      casheaUsd = Number(tarifarioRow.total_iva);
+      finaBase = Number(tarifarioRow.subtotal_fina || round2(casheaUsd / ivaMult));
+    } else {
+      casheaUsd = Math.round(unitDivisas * (1 + pmPct / 100) * (1 + casheaExtraPct / 100) * ivaMult);
+      finaBase = round2(casheaUsd / ivaMult);
+    }
+
+    // Exact FINA billing basis: preserves 57.76 * 1.16 * 1012.83 = Bs. 67.861,23 ($50) & 40.00 * 1012.83 = Bs. 40.513,20 ($30)
+    const casheaBsBasis = Math.max(casheaUsd, finaBase * ivaMult);
+    return { casheaUsd, finaBase, casheaBsBasis };
+  };
+
   const calcCartOption3Pricing = (cartItems, shippingCostUsd = 0) => {
     const euroRate = Number(state.pricing?.euro_bcv_rate || DEFAULT_PRICING.euro_bcv_rate);
     const pmPct = Number(state.pricing?.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
-    const casheaBasePct = Number(state.pricing?.cashea_base_factor_pct ?? DEFAULT_PRICING.cashea_base_factor_pct);
+    const casheaExtraPct = Number(state.pricing?.cashea_extra_pct ?? DEFAULT_PRICING.cashea_extra_pct);
     const ivaPct = Number(state.pricing?.iva_pct ?? DEFAULT_PRICING.iva_pct);
 
     let pmRefExact = 0;
-    let casheaRefExact = 0;
+    let casheaRefTotal = 0;
+    let casheaBsBasisTotal = 0;
 
     for (const item of cartItems) {
       const liveProd = findProductByRef(item.sku || item.id) || item;
       const qty = Number(item.qty || 1);
       const unitDivisas = Number(item.price_usd || liveProd.price_usd || 0);
 
-      // Pago Móvil per-product override or global factor
-      const unitPmRef = (liveProd.pago_movil_usd != null && Number(liveProd.pago_movil_usd) > 0)
+      // Pago Móvil (+10% default or custom pmPct)
+      const isDefaultPm = Math.abs(pmPct - 10) < 0.001;
+      const unitPmRef = (isDefaultPm && liveProd.pago_movil_usd != null && Number(liveProd.pago_movil_usd) > 0)
         ? Number(liveProd.pago_movil_usd)
         : round2(unitDivisas * (1 + pmPct / 100));
       pmRefExact += unitPmRef * qty;
 
-      // Cashea per-product exact official Fina Business total (zero-centimo closing at 16% IVA) -> tarifario lookup -> fallback
-      let unitCasheaExact;
-      const tarifarioRow = state.pricing?.tarifario_fina?.[String(Math.round(unitDivisas))];
-      if (liveProd.cashea_usd != null && Number(liveProd.cashea_usd) > 0 && Math.abs(ivaPct - 16) < 0.001) {
-        unitCasheaExact = Number(liveProd.cashea_usd);
-      } else if (liveProd.cashea_base_usd != null && Number(liveProd.cashea_base_usd) > 0) {
-        unitCasheaExact = round2(Number(liveProd.cashea_base_usd) * (1 + ivaPct / 100));
-      } else if (tarifarioRow && Number(tarifarioRow.total_iva) > 0) {
-        unitCasheaExact = Math.abs(ivaPct - 16) < 0.001
-          ? Number(tarifarioRow.total_iva)
-          : round2(Number(tarifarioRow.subtotal_fina) * (1 + ivaPct / 100));
-      } else if (liveProd.cashea_usd != null && Number(liveProd.cashea_usd) > 0) {
-        unitCasheaExact = Number(liveProd.cashea_usd);
-      } else {
-        unitCasheaExact = round2(unitDivisas * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
-      }
-      casheaRefExact += unitCasheaExact * qty;
+      // Exact FINA Cashea tier / formula (1.10 * 1.05 * 1.16)
+      const u = computeFinaCasheaUnit(unitDivisas, liveProd, pmPct, casheaExtraPct, ivaPct);
+      casheaRefTotal += u.casheaUsd * qty;
+      casheaBsBasisTotal += u.casheaBsBasis * qty;
     }
 
     const ship = Number(shippingCostUsd || 0);
     if (ship > 0) {
       pmRefExact += round2(ship * (1 + pmPct / 100));
-      casheaRefExact += round2(ship * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
+      const su = computeFinaCasheaUnit(ship, null, pmPct, casheaExtraPct, ivaPct);
+      casheaRefTotal += su.casheaUsd;
+      casheaBsBasisTotal += su.casheaBsBasis;
     }
 
     const pmRef = round2(pmRefExact);
     const pmBs = round2(pmRefExact * euroRate);
-    const casheaRef = round2(casheaRefExact);
-    const casheaBs = round2(casheaRefExact * euroRate);
+    const casheaRef = round2(casheaRefTotal);
+    const casheaBs = round2(casheaBsBasisTotal * euroRate);
 
     return {
       euroRate,

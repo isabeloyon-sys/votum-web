@@ -1,7 +1,7 @@
 {
   "euro_bcv_rate": 1012.83,
   "pago_movil_factor_pct": 10.0,
-  "cashea_base_factor_pct": 14.9425,
+  "cashea_extra_pct": 5.0,
   "iva_pct": 16.0,
   "divisas_methods": [
     "Efectivo USD",

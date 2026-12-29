@@ -528,20 +528,21 @@
           </div>
           <div class="form-field" style="margin-bottom:0;">
             <label for="pmFactorInput">% Factor Pago Móvil</label>
-            <input type="number" id="pmFactorInput" class="field-input tnum" step="0.1" min="0" max="100" value="10.0" />
+            <input type="number" id="pmFactorInput" class="field-input tnum" step="0.5" min="0" max="100" value="10" />
           </div>
           <div class="form-field" style="margin-bottom:0;">
-            <label for="casheaBaseInput">% Factor Base Cashea</label>
-            <input type="number" id="casheaBaseInput" class="field-input tnum" step="0.0001" min="0" max="100" value="14.9425" />
+            <label for="casheaExtraInput">% Ajuste Cashea</label>
+            <input type="number" id="casheaExtraInput" class="field-input tnum" step="0.5" min="0" max="100" value="5" />
           </div>
           <div class="form-field" style="margin-bottom:0;">
             <label for="ivaPctInput">% IVA</label>
-            <input type="number" id="ivaPctInput" class="field-input tnum" step="0.5" min="0" max="50" value="16.0" />
+            <input type="number" id="ivaPctInput" class="field-input tnum" step="0.5" min="0" max="50" value="16" />
           </div>
         </div>
 
         <div class="fx-preview tnum" id="fxPreview">
-          Ejemplo prenda $30 &rarr; Divisas: $30,00 | Pago Móvil: Bs. 33.423,39 | Cashea: Ref. 40,00
+          Prenda $50 &rarr; Divisas: $50,00 | Pago Móvil: Bs. 55.705,65 (Ref. 55,00) | Cashea: Ref. 67,00 (Bs. 67.861,23)<br />
+          Prenda $30 &rarr; Divisas: $30,00 | Pago Móvil: Bs. 33.423,39 (Ref. 33,00) | Cashea: Ref. 40,00 (Bs. 40.513,20)
         </div>
 
         <div class="fx-actions">

@@ -7,7 +7,7 @@
 
   const STORAGE_OVERRIDE = 'votum_catalog_override_v1';
   const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
-  const STORAGE_PRICING = 'votum_pricing_config_v3';
+  const STORAGE_PRICING = 'votum_pricing_config_v4';
   const STORAGE_PIN = 'votum_admin_pin_v1';
   const SESSION_UNLOCK = 'votum_admin_unlocked';
   const DEFAULT_PIN = '2026';
@@ -17,7 +17,7 @@
   const DEFAULT_PRICING = {
     euro_bcv_rate: 1012.83,
     pago_movil_factor_pct: 10.0,
-    cashea_base_factor_pct: 14.9425,
+    cashea_extra_pct: 5.0,
     iva_pct: 16.0,
     divisas_methods: ['Efectivo USD', 'Zelle', 'Zinli', 'Binance', 'Mercantil Panamá', 'Bancolombia'],
     updated_at: new Date().toISOString().slice(0, 10)
@@ -440,37 +440,48 @@
     return `${ip.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dp}`;
   };
 
+  const calcSampleFina = (divisasUsd, euroRate, pmPct, casheaExtraPct, ivaPct) => {
+    const ivaMult = 1 + ivaPct / 100;
+    const pmRef = round2(divisasUsd * (1 + pmPct / 100));
+    const pmBs = round2(pmRef * euroRate);
+    const casheaUsd = Math.round(divisasUsd * (1 + pmPct / 100) * (1 + casheaExtraPct / 100) * ivaMult);
+    const finaBase = round2(casheaUsd / ivaMult);
+    const casheaBs = round2(Math.max(casheaUsd, finaBase * ivaMult) * euroRate);
+    return { pmRef, pmBs, casheaUsd, casheaBs };
+  };
+
   const renderPricingUI = () => {
     const euroRate = Number(state.pricing.euro_bcv_rate ?? DEFAULT_PRICING.euro_bcv_rate);
     const pmPct = Number(state.pricing.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
-    const casheaBasePct = Number(state.pricing.cashea_base_factor_pct ?? DEFAULT_PRICING.cashea_base_factor_pct);
+    const casheaExtraPct = Number(state.pricing.cashea_extra_pct ?? DEFAULT_PRICING.cashea_extra_pct);
     const ivaPct = Number(state.pricing.iva_pct ?? DEFAULT_PRICING.iva_pct);
 
     if ($('#euroBcvInput')) $('#euroBcvInput').value = euroRate.toFixed(2);
     if ($('#pmFactorInput')) $('#pmFactorInput').value = String(pmPct);
-    if ($('#casheaBaseInput')) $('#casheaBaseInput').value = String(casheaBasePct);
+    if ($('#casheaExtraInput')) $('#casheaExtraInput').value = String(casheaExtraPct);
     if ($('#ivaPctInput')) $('#ivaPctInput').value = String(ivaPct);
 
     const preview = $('#fxPreview');
     if (preview) {
-      const sample = 30;
-      const pmBs = round2(round2(sample * (1 + pmPct / 100)) * euroRate);
-      const casheaRef = round2(sample * (1 + casheaBasePct / 100) * (1 + ivaPct / 100));
-      preview.innerHTML = `Ejemplo prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pago Móvil: <strong>Bs. ${fmtVE(pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(casheaRef)}</strong>`;
+      const s50 = calcSampleFina(50, euroRate, pmPct, casheaExtraPct, ivaPct);
+      const s30 = calcSampleFina(30, euroRate, pmPct, casheaExtraPct, ivaPct);
+      preview.innerHTML =
+        `Prenda <strong>$50</strong> &rarr; Divisas: <strong>$50,00</strong> | Pago Móvil: <strong>Bs. ${fmtVE(s50.pmBs)}</strong> (Ref. ${fmtVE(s50.pmRef)}) | Cashea: <strong>Ref. ${fmtVE(s50.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s50.casheaBs)}</strong>)<br />` +
+        `Prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pago Móvil: <strong>Bs. ${fmtVE(s30.pmBs)}</strong> (Ref. ${fmtVE(s30.pmRef)}) | Cashea: <strong>Ref. ${fmtVE(s30.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s30.casheaBs)}</strong>)`;
     }
   };
 
   const readPricingFromInputs = () => {
     const euroRate = parseFloat($('#euroBcvInput')?.value);
     const pmPct = parseFloat($('#pmFactorInput')?.value);
-    const casheaBasePct = parseFloat($('#casheaBaseInput')?.value);
+    const casheaExtraPct = parseFloat($('#casheaExtraInput')?.value);
     const ivaPct = parseFloat($('#ivaPctInput')?.value);
     state.pricing = {
       ...DEFAULT_PRICING,
       ...state.pricing,
       euro_bcv_rate: Number.isNaN(euroRate) ? DEFAULT_PRICING.euro_bcv_rate : Math.max(0, euroRate),
       pago_movil_factor_pct: Number.isNaN(pmPct) ? DEFAULT_PRICING.pago_movil_factor_pct : Math.max(0, pmPct),
-      cashea_base_factor_pct: Number.isNaN(casheaBasePct) ? DEFAULT_PRICING.cashea_base_factor_pct : Math.max(0, casheaBasePct),
+      cashea_extra_pct: Number.isNaN(casheaExtraPct) ? DEFAULT_PRICING.cashea_extra_pct : Math.max(0, casheaExtraPct),
       iva_pct: Number.isNaN(ivaPct) ? DEFAULT_PRICING.iva_pct : Math.max(0, ivaPct),
       updated_at: new Date().toISOString().slice(0, 10)
     };
@@ -987,8 +998,8 @@
       showToast('Google Sheets desconectado');
     });
 
-    // Daily Euro BCV & Option 3 Pricing controls
-    ['#euroBcvInput', '#pmFactorInput', '#casheaBaseInput', '#ivaPctInput'].forEach((sel) => {
+    // Daily Euro BCV & FINA Formula controls
+    ['#euroBcvInput', '#pmFactorInput', '#casheaExtraInput', '#ivaPctInput'].forEach((sel) => {
       $(sel)?.addEventListener('input', () => { readPricingFromInputs(); renderPricingUI(); });
     });
     $('#fetchBcvBtn')?.addEventListener('click', fetchAutomaticBcvRate);

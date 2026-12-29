@@ -2,31 +2,38 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /admin
 
 # Explicitly welcome AI Search & Answer Engines
 User-agent: GPTBot
 Allow: /
 Disallow: /admin.html
+Disallow: /admin
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin.html
+Disallow: /admin
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin.html
+Disallow: /admin
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin.html
+Disallow: /admin
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin.html
+Disallow: /admin
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin.html
+Disallow: /admin
 
-Sitemap: /sitemap.xml
-# AI Index: /llms.txt and /llms-full.txt
+Sitemap: https://votum.pages.dev/sitemap.xml
+# AI Index: https://votum.pages.dev/llms.txt and https://votum.pages.dev/llms-full.txt
