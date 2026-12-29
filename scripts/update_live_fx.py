@@ -170,6 +170,11 @@ def main() -> int:
         or existing_pricing.get("euro_bcv_rate")
         or 1012.83
     )
+    raw_cop = existing_live.get("cop_rate")
+    if raw_cop is None or float(raw_cop) <= 0:
+        raw_cop = existing_pricing.get("cop_rate", 3500)
+    cop_val_f = float(raw_cop) if float(raw_cop) > 0 else 3500.0
+    cop_rate: Any = int(cop_val_f) if cop_val_f.is_integer() else round(cop_val_f, 2)
     cushion_pct = float(existing_pricing.get("pm_cushion_pct", CUSHION_PCT))
     min_floor = float(existing_pricing.get("pm_min_floor_pct", MIN_PM_PCT))
     max_cap = float(existing_pricing.get("pm_max_cap_pct", MAX_PM_PCT))
@@ -196,9 +201,10 @@ def main() -> int:
     now_utc = datetime.now(timezone.utc)
     now_vet = now_utc.astimezone(VET_TZ)
 
-    # 3. Build strictly legally-neutral public payload
+    # 3. Build strictly legally-neutral public payload (preserving Isabel's manual cop_rate)
     live_payload: Dict[str, Any] = {
         "euro_bcv": round(euro_bcv, 2),
+        "cop_rate": cop_rate,
         "pm_pct": pm_pct,
         "base_pct": base_pct,
         "cushion_pct": round(cushion_pct, 2),
@@ -215,18 +221,19 @@ def main() -> int:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     LIVE_FX_PATH.write_text(serialized, encoding="utf-8")
-    print(f"[FX] Wrote {LIVE_FX_PATH} -> euro_bcv={live_payload['euro_bcv']} | base_pct={base_pct}% | pm_pct={pm_pct}%")
+    print(f"[FX] Wrote {LIVE_FX_PATH} -> euro_bcv={live_payload['euro_bcv']} | cop_rate={cop_rate} | base_pct={base_pct}% | pm_pct={pm_pct}%")
 
     # 4. Sync data/pricing_config.json mirror fields (preserving tarifario_fina & all other fields)
     if existing_pricing:
         existing_pricing["euro_bcv_rate"] = round(euro_bcv, 2)
+        existing_pricing["cop_rate"] = cop_rate
         existing_pricing["pago_movil_factor_pct"] = pm_pct
         existing_pricing["updated_at"] = now_vet.strftime("%Y-%m-%d")
         PRICING_CONFIG_PATH.write_text(
             json.dumps(existing_pricing, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
-        print(f"[FX] Synced {PRICING_CONFIG_PATH} (euro_bcv_rate={existing_pricing['euro_bcv_rate']}, pago_movil_factor_pct={pm_pct})")
+        print(f"[FX] Synced {PRICING_CONFIG_PATH} (euro_bcv_rate={existing_pricing['euro_bcv_rate']}, cop_rate={cop_rate}, pago_movil_factor_pct={pm_pct})")
 
     return 0
 

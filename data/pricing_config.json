@@ -216,5 +216,6 @@
       "subtotal_fina": 0.86,
       "total_iva": 1.0
     }
-  }
+  },
+  "cop_rate": 3500
 }
