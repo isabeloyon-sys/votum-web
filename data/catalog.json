@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798570795495
+    "saved_at_ms": 1798571263211
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -5744,7 +5744,7 @@
     {
       "id": 160,
       "sku": "VTM-0160",
-      "name": "Body de Rayas Borgoña",
+      "name": "Body de Rayas",
       "slug": "body-de-rayas-borgona",
       "category_id": 3,
       "category": "casual",
@@ -5770,7 +5770,9 @@
       "sizes": [
         "M - Amarillo",
         "L",
-        "M"
+        "M",
+        "Borgoña",
+        "Amarillo"
       ],
       "colors": [
         {
@@ -5789,9 +5791,9 @@
           "stock": 1
         },
         {
-          "label": "Talla L",
-          "color": "",
-          "color_name": "Único",
+          "label": "Borgoña · Talla L",
+          "color": "Borgoña",
+          "color_name": "Borgoña",
           "size": "L",
           "stock": 1
         }
@@ -5804,7 +5806,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 79,
-      "availability_summary": "Borgoña · Talla M - Amarillo • Talla L"
+      "availability_summary": "Borgoña: tallas M - Amarillo,L"
     },
     {
       "id": 161,
