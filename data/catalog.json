@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564759782
+    "saved_at_ms": 1798564873352
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2906,9 +2906,7 @@
       "description": "Pijama short Piel de Durazno rosa suave con estampado de ositos. Talla L.",
       "image": "assets/products_updated/pijama-piel-de-durazno-short-ositos-rosa.webp",
       "sizes": [
-        "M",
-        "L",
-        "XL"
+        "L"
       ],
       "colors": [
         {
@@ -2916,28 +2914,14 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 11,
+      "total_stock": 1,
       "variants": [
-        {
-          "label": "Santa Rosa · Talla M",
-          "color": "Santa Rosa",
-          "color_name": "Santa Rosa",
-          "size": "M",
-          "stock": 4
-        },
         {
           "label": "Santa Rosa · Talla L",
           "color": "Santa Rosa",
           "color_name": "Santa Rosa",
           "size": "L",
-          "stock": 4
-        },
-        {
-          "label": "Santa Rosa · Talla XL",
-          "color": "Santa Rosa",
-          "color_name": "Santa Rosa",
-          "size": "XL",
-          "stock": 3
+          "stock": 1
         }
       ],
       "cashea_usd": 35,
@@ -2953,7 +2937,7 @@
       "sort_rank": 36,
       "category": "pijamas",
       "stock": 11,
-      "availability_summary": "Santa Rosa: tallas M, L, XL"
+      "availability_summary": "Santa Rosa talla L"
     },
     {
       "id": 32,
