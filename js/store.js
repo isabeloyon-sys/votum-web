@@ -139,10 +139,86 @@
     ) || null;
   };
 
-  const buildSingleProductWaUrl = (p, size) => {
+  const getVariantColor = (v) => {
+    const raw = String(v?.color || v?.color_name || '').trim();
+    return /^(único|unico|estándar|estandar|varios|surtido|n\/a|-)$/i.test(raw) ? '' : raw;
+  };
+
+  const getVariantLabel = (v) => {
+    if (v?.label && String(v.label).trim()) return String(v.label).trim();
+    const color = getVariantColor(v);
+    const size = String(v?.size || '').trim();
+    const isUnica = !size || /^(única|unica)$/i.test(size);
+    if (color && !isUnica) return `${color} · Talla ${size}`;
+    if (color) return color;
+    if (!isUnica) return `Talla ${size}`;
+    return 'Talla Única';
+  };
+
+  const getAvailableVariants = (p) => {
+    if (!p || !Array.isArray(p.variants) || !p.variants.length) return [];
+    const inStock = p.variants.filter((v) => v && (v.stock == null || Number(v.stock) > 0));
+    return inStock.length ? inStock : p.variants.filter(Boolean);
+  };
+
+  const getAvailabilitySummary = (p) => {
+    if (p?.availability_summary && String(p.availability_summary).trim()) {
+      return String(p.availability_summary).trim();
+    }
+    const vars = getAvailableVariants(p);
+    if (!vars.length) {
+      const sz = (p?.sizes || []).filter(Boolean);
+      if (!sz.length) return '';
+      return sz.length === 1 && /^(única|unica)$/i.test(sz[0]) ? 'Talla Única' : `Tallas: ${sz.join(', ')}`;
+    }
+    const byColor = new Map();
+    let hasColor = false;
+    vars.forEach((v) => {
+      const col = getVariantColor(v);
+      const sz = String(v?.size || '').trim();
+      if (col) hasColor = true;
+      const key = col || '__SIZE__';
+      if (!byColor.has(key)) byColor.set(key, []);
+      if (sz && !byColor.get(key).includes(sz)) byColor.get(key).push(sz);
+    });
+    if (!hasColor) {
+      const allSz = byColor.get('__SIZE__') || [];
+      if (!allSz.length) return '';
+      return allSz.length === 1 && /^(única|unica)$/i.test(allSz[0]) ? 'Talla Única' : `Tallas: ${allSz.join(', ')}`;
+    }
+    const parts = [];
+    for (const [col, szList] of byColor.entries()) {
+      if (col === '__SIZE__') continue;
+      const cleanSz = szList.filter((s) => !/^(única|unica)$/i.test(s));
+      if (!cleanSz.length) parts.push(col);
+      else if (cleanSz.length === 1) parts.push(`${col} talla ${cleanSz[0]}`);
+      else parts.push(`${col}: ${cleanSz.join(', ')}`);
+    }
+    return parts.join(' · ');
+  };
+
+  const getDefaultVariantLabel = (p) => {
+    const vars = getAvailableVariants(p);
+    if (vars.length) return getVariantLabel(vars[0]);
+    return (p?.sizes && p.sizes[0]) || 'Única';
+  };
+
+  const isDescriptiveVariant = (label) => {
+    const s = String(label || '');
+    return s.includes('·') || /\btalla\b/i.test(s) || s.includes(' - ');
+  };
+
+  const formatBagVariantMeta = (label) => {
+    const clean = String(label || 'Única').trim();
+    return isDescriptiveVariant(clean) ? clean : `Talla: ${clean}`;
+  };
+
+  const buildSingleProductWaUrl = (p, sizeOrVariant) => {
     const waNum = state.brand?.contacts?.whatsapp_primary || '584221755223';
     const title = formatDisplayTitle(p.name);
-    const msg = `Hola Votum, quisiera consultar disponibilidad de *${title}* en talla ${size} (${fmtUSD(p.price_usd)} Divisas):\n${getProductShareUrl(p)}`;
+    const cleanVar = String(sizeOrVariant || getDefaultVariantLabel(p)).trim();
+    const spec = isDescriptiveVariant(cleanVar) ? `— ${cleanVar}` : `en talla ${cleanVar}`;
+    const msg = `Hola Votum, quisiera consultar disponibilidad de *${title}* ${spec} (${fmtUSD(p.price_usd)} Divisas):\n${getProductShareUrl(p)}`;
     return `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
   };
 
@@ -640,7 +716,7 @@
       showToast('Esta prenda está agotada actualmente');
       return;
     }
-    const chosenSize = size || (product.sizes && product.sizes[0]) || 'Única';
+    const chosenSize = size || getDefaultVariantLabel(product);
     const key = `${product.id}__${chosenSize}`;
     const existing = state.cart.find((item) => item.key === key);
 
@@ -731,8 +807,16 @@
         return false;
       }
       if (state.activeSize !== 'ALL') {
-        const sizes = (p.sizes || []).map((s) => s.toUpperCase());
-        if (!sizes.includes(state.activeSize.toUpperCase())) return false;
+        const targetSz = state.activeSize.toUpperCase();
+        const sizeSet = new Set((p.sizes || []).map((s) => String(s || '').trim().toUpperCase()));
+        if (Array.isArray(p.variants)) {
+          p.variants.forEach((v) => {
+            if (v && (v.stock == null || Number(v.stock) > 0) && v.size) {
+              sizeSet.add(String(v.size).trim().toUpperCase());
+            }
+          });
+        }
+        if (!sizeSet.has(targetSz)) return false;
       }
       if (q) {
         const hay = norm(`${p.name} ${p.category_name} ${p.sku} ${p.description || ''}`);
@@ -810,6 +894,7 @@
   /* -------------------- Rendering: Ultra-Clean Zara Product Grid -------------------- */
   const buildProductCard = (p, idx = 0) => {
     const avail = isAvailable(p);
+    const variants = getAvailableVariants(p);
     const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
     const title = formatDisplayTitle(p.name);
     const imgPriorityAttrs = idx < 4
@@ -826,11 +911,26 @@
       ? `<span class="scarcity-pill ${scarcity.cls}">${esc(scarcity.text)}</span>`
       : '';
 
+    const availSummary = getAvailabilitySummary(p);
+    const availSummaryHtml = availSummary
+      ? `<p class="product-availability">${esc(availSummary)}</p>`
+      : '';
+
+    const quickChoices = variants.length
+      ? variants.slice(0, 6).map((v) => {
+          const col = getVariantColor(v);
+          const sz = String(v.size || '').trim();
+          const val = getVariantLabel(v);
+          const text = col ? (sz && !/^(única|unica)$/i.test(sz) ? `${col} ${sz}` : col) : (sz || val);
+          return { val, text };
+        })
+      : sizes.map((sz) => ({ val: sz, text: sz }));
+
     const quickSizesHtml = avail ? `
-      <div class="quick-add-bar" aria-label="Agregar talla rápida">
+      <div class="quick-add-bar" aria-label="Agregar opción rápida">
         <div class="quick-sizes">
-          ${sizes.map((sz) => `
-            <button type="button" class="quick-size-btn" data-quick-add="${p.id}" data-size="${esc(sz)}">${esc(sz)}</button>
+          ${quickChoices.map((ch) => `
+            <button type="button" class="quick-size-btn" data-quick-add="${p.id}" data-size="${esc(ch.val)}">${esc(ch.text)}</button>
           `).join('')}
         </div>
       </div>
@@ -846,6 +946,7 @@
         <div class="product-info">
           <h3 class="product-name">${esc(title)}</h3>
           <span class="product-price tnum">${fmtUSD(p.price_usd)}<span class="price-tag-divisas">Divisas</span></span>
+          ${availSummaryHtml}
           ${scarcityHtml}
         </div>
       </article>
@@ -1038,7 +1139,7 @@
             <span class="bag-item-name">${esc(item.name)}</span>
             <button type="button" class="bag-item-remove" data-remove-key="${esc(item.key)}" aria-label="Quitar prenda">&times;</button>
           </div>
-          <div class="bag-item-meta">Talla: ${esc(item.size)}</div>
+          <div class="bag-item-meta">${esc(formatBagVariantMeta(item.size))}</div>
           <div class="bag-item-bottom">
             <div class="qty-control">
               <button type="button" class="qty-btn" data-qty-key="${esc(item.key)}" data-delta="-1" aria-label="Disminuir cantidad">&minus;</button>
@@ -1056,7 +1157,7 @@
     if (crossBlock && crossList && recs.length > 0) {
       crossBlock.hidden = false;
       crossList.innerHTML = recs.map((p) => {
-        const defaultSize = (p.sizes && p.sizes[0]) || 'Única';
+        const defaultSize = getDefaultVariantLabel(p);
         return `
           <div class="cross-sell-item">
             <div class="cross-sell-top">
@@ -1167,7 +1268,7 @@
 
     state.cart.forEach((item, idx) => {
       lines.push(`${idx + 1}. *${formatDisplayTitle(item.name)}*`);
-      lines.push(`   Talla: ${item.size} | Cant: ${item.qty} — ${fmtUSD(item.price_usd * item.qty)} (Divisas)`);
+      lines.push(`   ${formatBagVariantMeta(item.size)} | Cant: ${item.qty} — ${fmtUSD(item.price_usd * item.qty)} (Divisas)`);
       lines.push(`   ${getProductShareUrl(item)}`);
     });
 
@@ -1206,13 +1307,43 @@
   };
 
   /* -------------------- Product Detail Modal -------------------- */
+  const getModalExchangeNote = (p) => {
+    const slug = p.category_slug || p.category || '';
+    if (slug === 'votum-sport' || slug === 'deportivo') {
+      return 'Cambios hasta 48 horas · Prenda intacta con etiquetas originales.';
+    }
+    if (slug === 'pijamas' || slug === 'casual') {
+      return 'Cambios hasta 5 días · Prenda intacta con etiquetas originales.';
+    }
+    return 'Prenda intacta con etiquetas originales · Consulta cambios por WhatsApp.';
+  };
+
+  const updateModalUrgency = (p, variantStock = null) => {
+    const avail = isAvailable(p);
+    const stock = variantStock != null ? Number(variantStock) : getStockCount(p);
+    const urgStrip = $('#modalUrgencyStrip');
+    const urgText = $('#modalUrgencyText');
+    if (!urgStrip || !urgText) return;
+    if (avail && stock > 0 && stock <= 3) {
+      urgStrip.hidden = false;
+      urgText.textContent = stock === 1
+        ? 'Queda solo 1 unidad en esta opción — apártala hoy antes de que se agote.'
+        : `Quedan solo ${stock} unidades en esta opción — apártala hoy antes de que se agote.`;
+    } else {
+      urgStrip.hidden = true;
+    }
+  };
+
   const openProductModal = (productRef) => {
     const p = findProductByRef(productRef);
     if (!p) return;
 
     state.modalProduct = p;
+    const variants = getAvailableVariants(p);
     const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
-    state.modalSize = sizes[0];
+    state.modalSize = variants.length
+      ? getVariantLabel(variants[0])
+      : sizes[0];
 
     $('#modalImg').src = p.image;
     $('#modalImg').alt = formatDisplayTitle(p.name);
@@ -1230,27 +1361,50 @@
       valNote.hidden = !txt;
       valNote.textContent = txt;
     }
+    const policyNote = $('#modalPolicyNote');
+    if (policyNote) {
+      policyNote.textContent = getModalExchangeNote(p);
+    }
 
+    const headingEl = $('#modalSizeHeading');
+    const summaryEl = $('#modalAvailabilitySummary');
     const sizesWrap = $('#modalSizes');
-    sizesWrap.innerHTML = sizes.map((sz) => `
-      <button type="button" class="modal-size-btn ${sz === state.modalSize ? 'is-active' : ''}" data-modal-size="${esc(sz)}">${esc(sz)}</button>
-    `).join('');
+    const hasColors = variants.some((v) => Boolean(getVariantColor(v)));
+    const sumTxt = getAvailabilitySummary(p);
+
+    if (variants.length) {
+      if (headingEl) {
+        headingEl.textContent = hasColors ? 'Disponibilidad por color y talla' : 'Selecciona tu talla';
+      }
+      if (summaryEl) {
+        summaryEl.hidden = !sumTxt;
+        summaryEl.textContent = sumTxt ? `Disponible: ${sumTxt}` : '';
+      }
+      sizesWrap.innerHTML = variants.map((v, idx) => {
+        const lbl = getVariantLabel(v);
+        const stk = v.stock != null ? Number(v.stock) : null;
+        const lastHint = stk === 1 ? '<span class="variant-last-hint">(1)</span>' : '';
+        return `
+          <button type="button" class="modal-size-btn is-variant-pill ${idx === 0 ? 'is-active' : ''}" data-modal-size="${esc(lbl)}" data-variant-stock="${stk != null ? stk : ''}">
+            <span>${esc(lbl)}</span>${lastHint}
+          </button>
+        `;
+      }).join('');
+      updateModalUrgency(p, variants[0].stock != null ? variants[0].stock : null);
+    } else {
+      if (headingEl) headingEl.textContent = 'Selecciona tu talla';
+      if (summaryEl) {
+        summaryEl.hidden = !sumTxt;
+        summaryEl.textContent = sumTxt ? `Disponible: ${sumTxt}` : '';
+      }
+      sizesWrap.innerHTML = sizes.map((sz) => `
+        <button type="button" class="modal-size-btn ${sz === state.modalSize ? 'is-active' : ''}" data-modal-size="${esc(sz)}">${esc(sz)}</button>
+      `).join('');
+      updateModalUrgency(p, null);
+    }
 
     const addBtn = $('#modalAddBtn');
     const avail = isAvailable(p);
-    const stock = getStockCount(p);
-    const urgStrip = $('#modalUrgencyStrip');
-    const urgText = $('#modalUrgencyText');
-    if (urgStrip && urgText) {
-      if (avail && stock > 0 && stock <= 3) {
-        urgStrip.hidden = false;
-        urgText.textContent = stock === 1
-          ? 'Queda solo 1 unidad en tienda — apártala hoy antes de que se agote.'
-          : `Quedan solo ${stock} unidades en tienda — apártala hoy antes de que se agote.`;
-      } else {
-        urgStrip.hidden = true;
-      }
-    }
 
     addBtn.disabled = !avail;
     addBtn.textContent = avail ? 'Agregar a Tu Bolsa' : 'Prenda Agotada';
@@ -1536,6 +1690,8 @@
       if (!btn || !state.modalProduct) return;
       state.modalSize = btn.dataset.modalSize;
       $$('#modalSizes .modal-size-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      const vStk = btn.dataset.variantStock;
+      updateModalUrgency(state.modalProduct, vStk !== undefined && vStk !== '' ? Number(vStk) : null);
       $('#modalWaBtn').href = buildSingleProductWaUrl(state.modalProduct, state.modalSize);
     });
 
@@ -1855,7 +2011,7 @@
     addProductBySku: (skuOrId, size, openBag = true) => {
       const prod = findProductByRef(skuOrId);
       if (!prod) return false;
-      addToCart(prod, size || (prod.sizes && prod.sizes[0]) || 'Única');
+      addToCart(prod, size || getDefaultVariantLabel(prod));
       if (openBag) openBagDrawer();
       return true;
     },

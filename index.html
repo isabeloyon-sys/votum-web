@@ -103,10 +103,18 @@
           },
           {
             "@type": "Question",
-            "name": "¿Cómo elijo mi talla o realizo un cambio?",
+            "name": "¿Cuál es la política de cambios?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nuestra línea Votum Sport ofrece control de abdomen y caderas con total comodidad; nuestras pijamas de elástica suave tiro alto son ideales para regalo, post parto y post operatorio; y nuestra Ropa Casual es importada de Los Ángeles. Si dudas entre dos tallas, escríbenos por WhatsApp y medimos la prenda por ti. Cambios en tienda con etiqueta intacta y sin uso (excepto accesorios por higiene)."
+              "text": "Pijamas: hasta 5 días para cambio. Ropa Casual: hasta 5 días para cambio. Ropa Deportiva (Votum Sport y Otros Deportivos): hasta 48 horas para cambio. Condición: la prenda debe estar intacta, tal como salió de tienda, manteniendo sus etiquetas originales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo elijo mi talla?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nuestra línea Votum Sport ofrece control de abdomen y caderas con total comodidad; nuestras pijamas de elástica suave tiro alto son ideales para regalo, post parto y post operatorio; y nuestra Ropa Casual es importada de Los Ángeles. Si dudas entre dos tallas, escríbenos por WhatsApp y medimos la prenda por ti."
             }
           },
           {
@@ -445,11 +453,22 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Tallas y Cambios</span>
+              <span>Política de cambios</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              Nuestra línea deportiva ofrece control de abdomen y caderas; nuestras pijamas de elástica suave tiro alto son ideales para regalo, post parto y post operatorio; y nuestra Ropa Casual es importada de Los Ángeles. ¿Dudas entre dos tallas? Escríbenos por WhatsApp y medimos la prenda por ti. Cambios en tienda con prenda sin uso y etiqueta intacta (excepto accesorios por higiene).
+              <strong>Pijamas:</strong> hasta 5 días &middot; <strong>Ropa Casual:</strong> hasta 5 días &middot; <strong>Ropa Deportiva</strong> (Votum Sport y Otros Deportivos): hasta 48 horas.<br />
+              La prenda debe estar intacta, tal como salió de tienda, manteniendo sus etiquetas originales.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Guía de Tallas</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Nuestra línea deportiva ofrece control de abdomen y caderas; nuestras pijamas de elástica suave tiro alto son ideales para regalo, post parto y post operatorio; y nuestra Ropa Casual es importada de Los Ángeles. ¿Dudas entre dos tallas? Escríbenos por WhatsApp y medimos la prenda por ti.
               <table class="size-table tnum" style="margin-top:12px;">
                 <thead>
                   <tr><th>Talla</th><th>Busto</th><th>Cintura</th><th>Cadera</th></tr>
@@ -631,11 +650,13 @@
         <p class="modal-value-note" id="modalValueNote" hidden></p>
         <p class="modal-cashea">Pesos (COP), Cashea online y Pago Móvil disponibles.</p>
         <p class="modal-gift-note">Presentación de regalo disponible sin costo adicional.</p>
+        <p class="modal-policy-note" id="modalPolicyNote"></p>
 
         <div class="modal-label">
-          <span>Talla</span>
+          <span id="modalSizeHeading">Selecciona tu talla</span>
           <a href="#preguntas" id="modalSizeGuideLink" style="text-decoration:underline;color:var(--ink-carbon);">Guía</a>
         </div>
+        <p class="modal-availability-summary" id="modalAvailabilitySummary" hidden></p>
         <div class="modal-sizes" id="modalSizes"></div>
 
         <div class="modal-urgency-strip" id="modalUrgencyStrip" hidden>
