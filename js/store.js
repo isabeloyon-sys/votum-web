@@ -1959,11 +1959,37 @@
         }
       } catch { /* ignore */ }
 
-      const res = await fetch('data/catalog.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      let data = await res.json();
+      // Live catalog loader: pulls latest published catalog from GitHub Pages (~20s live updates) with instant local fallback
+      const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+      const liveCatalogBase = state.pricing?.live_catalog_url || 'https://isabeloyon-sys.github.io/votum-web/data/catalog.json';
+      const vBucket = Math.floor(Date.now() / 120000);
+      let data = null;
 
-      // Check for local advisor overrides saved in /admin.html
+      if (!isLocalHost && liveCatalogBase) {
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+          const liveRes = await fetch(`${liveCatalogBase}?v=${vBucket}`, {
+            cache: 'no-store',
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (timer) clearTimeout(timer);
+          if (liveRes.ok) {
+            const liveJson = await liveRes.json();
+            if (liveJson && Array.isArray(liveJson.products) && liveJson.products.length > 0) {
+              data = liveJson;
+            }
+          }
+        } catch { /* graceful fallback to local catalog.json */ }
+      }
+
+      if (!data) {
+        const res = await fetch(`data/catalog.json?v=${vBucket}`, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = await res.json();
+      }
+
+      // Apply local advisor draft overrides saved in /admin.html on this device (if present)
       try {
         const overrideRaw = localStorage.getItem(STORAGE_OVERRIDE);
         if (overrideRaw) {

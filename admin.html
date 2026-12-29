@@ -228,6 +228,79 @@
     }
     .inline-price-input:focus, .inline-sizes-input:focus { outline: none; }
     .inv-sizes-text { font-size: 11.5px; color: var(--ink-muted); }
+    .inv-avail-line {
+      font-size: 11.5px;
+      color: var(--mocha);
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+    .inline-stock-input {
+      width: 48px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-carbon);
+      padding-left: 4px;
+    }
+    .inline-stock-input:focus { outline: none; }
+
+    /* Live Publish Card */
+    .live-pub-card {
+      background: var(--white);
+      border: 1px solid var(--hairline-strong);
+      border-left: 3px solid var(--ink-carbon);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .live-pub-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .live-pub-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .live-pub-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      background: var(--bg-cream);
+      color: var(--mocha);
+      border: 1px solid var(--hairline);
+    }
+    .live-pub-badge.is-ready {
+      background: #EAF3EE;
+      color: var(--success);
+      border-color: var(--success);
+    }
+    .live-pub-key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .live-pub-key-row .field-input { flex: 1 1 220px; min-height: 40px; }
+    .live-pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .field-help {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
 
     .inv-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
     .avail-toggle {
@@ -682,10 +755,33 @@
       </section>
       <!-- TAB 1: INVENTORY MANAGER -->
       <section class="admin-panel is-active" id="tab-inventory">
-        <div class="status-banner" id="syncNotice" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <span>Edita fotos, precios, tallas o agotados al instante. Al terminar, descarga el paquete listo para subir a Cloudflare Pages.</span>
-          <button type="button" class="btn btn-primary btn-sm" id="quickZipExportBtn">Descargar Paquete Cloudflare (ZIP)</button>
-        </div>
+        <!-- Live Publish to All Customers Card (~20s, $0/month, Zero ZIPs) -->
+        <section class="live-pub-card" aria-labelledby="livePubHeading">
+          <div class="live-pub-head">
+            <div>
+              <span class="eyebrow">Actualización Directa &middot; $0/mes</span>
+              <h2 class="live-pub-title" id="livePubHeading">Publicación en Vivo (para todas las clientas)</h2>
+            </div>
+            <span class="live-pub-badge" id="livePubBadge">Vista previa local</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.45;">
+            Cambia tallas, colores, precios, stock o agotados abajo y pulsa <strong>Guardar y Publicar en Vivo</strong> para actualizar <strong>votum.pages.dev</strong> en ~20 segundos para todas las clientas.
+          </p>
+
+          <div class="live-pub-key-row">
+            <label for="livePubKeyInput" class="sr-only">Llave de publicación directa</label>
+            <input type="password" id="livePubKeyInput" class="field-input" placeholder="Llave de publicación directa (pegar solo 1 vez en este teléfono)" autocomplete="off" />
+            <button type="button" class="btn btn-outline btn-sm" id="savePubKeyBtn">Guardar Llave</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearPubKeyBtn" hidden>Quitar</button>
+          </div>
+
+          <div class="live-pub-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="publishLiveBtn">Guardar y Publicar en Vivo</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearLocalDraftBtn" hidden>Descartar borrador local</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="quickZipExportBtn">Exportar ZIP respaldo</button>
+          </div>
+          <div id="livePubStatus" class="status-banner" hidden style="margin-top:12px;margin-bottom:0;"></div>
+        </section>
 
         <div class="inv-filters">
           <input type="search" id="adminSearch" class="field-input" placeholder="Buscar por nombre o SKU..." />
@@ -748,14 +844,21 @@
             </div>
           </div>
 
-          <div class="form-field">
-            <label for="addComparePrice">Precio anterior USD (opcional, para tachado)</label>
-            <input type="number" id="addComparePrice" class="field-input" step="0.5" min="0" placeholder="Ej: 40.00" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="addStock">Stock total (uds)</label>
+              <input type="number" id="addStock" class="field-input tnum" min="0" step="1" value="5" />
+            </div>
+            <div class="form-field">
+              <label for="addComparePrice">Precio anterior USD (opcional)</label>
+              <input type="number" id="addComparePrice" class="field-input" step="0.5" min="0" placeholder="Ej: 40.00" />
+            </div>
           </div>
 
           <div class="form-field">
-            <label>Tallas disponibles</label>
-            <div class="size-picker" id="addSizePicker">
+            <label for="addSizesText">Tallas disponibles (ej: S, M, L o 5, 7, 9, 13)</label>
+            <input type="text" id="addSizesText" class="field-input" value="S, M, L" placeholder="S, M, L o 5, 7, 9, 13 o Única" />
+            <div class="size-picker" id="addSizePicker" style="margin-top:8px;">
               <button type="button" class="size-pill-check" data-sz="XS">XS</button>
               <button type="button" class="size-pill-check is-selected" data-sz="S">S</button>
               <button type="button" class="size-pill-check is-selected" data-sz="M">M</button>
@@ -763,6 +866,12 @@
               <button type="button" class="size-pill-check" data-sz="XL">XL</button>
               <button type="button" class="size-pill-check" data-sz="Única">Única</button>
             </div>
+          </div>
+
+          <div class="form-field">
+            <label for="addAvailabilitySummary">Disponibilidad por color y talla (opcional)</label>
+            <input type="text" id="addAvailabilitySummary" class="field-input" placeholder="Ej: Vinotinto talla S · Beige talla L" />
+            <span class="field-help">Si lo dejas vacío, se genera automáticamente desde las tallas de arriba.</span>
           </div>
 
           <div class="form-field">
@@ -782,7 +891,7 @@
           <p class="form-card-sub">Si prefieres cambiar precios o marcar <strong>Agotado</strong> desde la app de Google Sheets en tu teléfono, conecta tu hoja aquí y la tienda se actualizará en vivo.</p>
 
           <ol class="steps-list">
-            <li>Descarga abajo tu plantilla CSV con los <strong>212 productos reales</strong> e impórtala en Google Sheets.</li>
+            <li>Descarga abajo tu plantilla CSV con todas las <strong>prendas activas</strong> e impórtala en Google Sheets.</li>
             <li>En Google Sheets toca <strong>Archivo &rarr; Compartir &rarr; Publicar en la web</strong>, elige formato <strong>Valores separados por comas (.csv)</strong> y copia el enlace.</li>
             <li>Pega el enlace CSV aquí abajo y pulsa <strong>Conectar y Probar</strong>.</li>
           </ol>
@@ -796,7 +905,7 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn btn-primary" id="saveSheetsBtn">Conectar y Probar Google Sheets</button>
-            <button type="button" class="btn btn-outline" id="downloadCsvTemplateBtn">Descargar Plantilla CSV (125 productos)</button>
+            <button type="button" class="btn btn-outline" id="downloadCsvTemplateBtn">Descargar Plantilla CSV</button>
             <button type="button" class="btn btn-ghost" id="clearSheetsBtn">Desconectar</button>
           </div>
         </div>
@@ -892,13 +1001,27 @@
             <input type="number" id="editCasheaPrice" class="field-input" step="0.01" min="0" placeholder="Vacío = fórmula general" />
           </div>
         </div>
-        <div class="form-field">
-          <label for="editCategory">Categoría</label>
-          <select id="editCategory" class="field-select"></select>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="editCategory">Categoría</label>
+            <select id="editCategory" class="field-select"></select>
+          </div>
+          <div class="form-field">
+            <label for="editStock">Stock total (uds)</label>
+            <input type="number" id="editStock" class="field-input tnum" min="0" step="1" />
+          </div>
         </div>
         <div class="form-field">
-          <label>Tallas disponibles</label>
-          <div class="size-picker" id="editSizePicker">
+          <label for="editAvailable">Estado en tienda</label>
+          <select id="editAvailable" class="field-select">
+            <option value="true">Disponible</option>
+            <option value="false">Agotado</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="editSizesText">Tallas disponibles (ej: S, M, L o 5, 7, 9, 13)</label>
+          <input type="text" id="editSizesText" class="field-input" placeholder="S, M, L o 5, 7, 9, 13 o Única" />
+          <div class="size-picker" id="editSizePicker" style="margin-top:8px;">
             <button type="button" class="size-pill-check" data-sz="XS">XS</button>
             <button type="button" class="size-pill-check" data-sz="S">S</button>
             <button type="button" class="size-pill-check" data-sz="M">M</button>
@@ -906,6 +1029,12 @@
             <button type="button" class="size-pill-check" data-sz="XL">XL</button>
             <button type="button" class="size-pill-check" data-sz="Única">Única</button>
           </div>
+          <span class="field-help">Puedes tocar los botones rápidos o escribir cualquier talla numérica/personalizada separada por coma.</span>
+        </div>
+        <div class="form-field">
+          <label for="editAvailabilitySummary">Disponibilidad exacta por color y talla</label>
+          <input type="text" id="editAvailabilitySummary" class="field-input" placeholder="Ej: Vinotinto talla S · Beige talla L" />
+          <span class="field-help">Usa <code>·</code> para separar colores (ej: <em>Vinotinto talla S · Beige talla L</em> o <em>Denim Medio: tallas 5, 7, 9</em>). Se refleja directo en la tarjeta, modal y WhatsApp.</span>
         </div>
         <div class="form-field">
           <label for="editPhotoFile">Cambiar foto (opcional)</label>
@@ -915,9 +1044,10 @@
           <label for="editDesc">Descripción</label>
           <textarea id="editDesc" class="field-textarea"></textarea>
         </div>
-        <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button type="button" class="btn btn-ghost" id="cancelEditBtn">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelEditBtn">Cancelar</button>
+          <button type="submit" class="btn btn-outline btn-sm">Guardar Cambios</button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveAndPublishEditBtn">Guardar y Publicar en Vivo</button>
         </div>
       </form>
     </div>

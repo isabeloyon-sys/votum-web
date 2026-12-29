@@ -9,10 +9,14 @@
   const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
   const STORAGE_PRICING = 'votum_pricing_config_v4';
   const STORAGE_LIVE_FX = 'votum_live_fx_v1';
+  const STORAGE_GH_PUB_KEY = 'votum_gh_pub_key_v1';
   const STORAGE_PIN = 'votum_admin_pin_v1';
   const SESSION_UNLOCK = 'votum_admin_unlocked';
   const DEFAULT_PIN = '2026';
   const ADMIN_PAGE_SIZE = 30;
+  const LIVE_GH_REPO = 'isabeloyon-sys/votum-web';
+  const LIVE_GH_CATALOG_PATH = 'data/catalog.json';
+  const LIVE_CATALOG_URL = 'https://isabeloyon-sys.github.io/votum-web/data/catalog.json';
   const BCV_EURO_API_URL = 'https://ve.dolarapi.com/v1/euros/oficial';
   const CRIPTOYA_P2P_URL = 'https://criptoya.com/api/binancep2p/usdt/ves/1';
   const DOLARAPI_FALLBACK_URL = 'https://ve.dolarapi.com/v1/dolares/paralelo';
@@ -125,7 +129,229 @@
       showToast('Aviso: espacio local lleno. Descarga catalog.json para guardar.');
       console.warn(err);
     }
+    syncLivePubUI();
     renderStats();
+  };
+
+  /* -------------------- Variant & Availability Sync Engine -------------------- */
+  const parseSizesText = (str) => {
+    const raw = String(str || '').trim();
+    if (!raw) return [];
+    const out = [];
+    raw.split(/[,;|]+/).forEach((tok) => {
+      const clean = tok.trim().replace(/^tallas?\s*:?\s*/i, '').trim();
+      if (clean && !out.includes(clean)) out.push(clean);
+    });
+    return out;
+  };
+
+  const formatSizeDisplay = (sz) => {
+    const s = String(sz || '').trim();
+    if (!s || /^(única|unica)$/i.test(s)) return 'Única';
+    return s;
+  };
+
+  const getCleanVariantColor = (v) => {
+    const raw = String(v?.color || v?.color_name || '').trim();
+    return /^(único|unico|estándar|estandar|varios|surtido|n\/a|-)$/i.test(raw) ? '' : raw;
+  };
+
+  const computeProductAvailabilityText = (p) => {
+    if (p?.availability_summary && String(p.availability_summary).trim()) {
+      return String(p.availability_summary).trim();
+    }
+    if (Array.isArray(p?.variants) && p.variants.length) {
+      const byCol = new Map();
+      let hasColor = false;
+      p.variants.forEach((v) => {
+        if (!v || (v.stock != null && Number(v.stock) <= 0)) return;
+        const c = getCleanVariantColor(v);
+        const s = formatSizeDisplay(v.size);
+        if (c) hasColor = true;
+        const k = c || '__S__';
+        if (!byCol.has(k)) byCol.set(k, []);
+        if (!byCol.get(k).includes(s)) byCol.get(k).push(s);
+      });
+      if (hasColor) {
+        const parts = [];
+        for (const [col, szs] of byCol.entries()) {
+          if (col === '__S__') continue;
+          const nonU = szs.filter((x) => !/^(única|unica)$/i.test(x));
+          if (!nonU.length) parts.push(col);
+          else if (nonU.length === 1) parts.push(`${col} talla ${nonU[0]}`);
+          else parts.push(`${col}: tallas ${nonU.join(', ')}`);
+        }
+        if (parts.length) return parts.join(' · ');
+      }
+    }
+    const sz = (p?.sizes && p.sizes.length) ? p.sizes : ['Única'];
+    return (sz.length === 1 && /^(única|unica)$/i.test(sz[0])) ? 'Talla Única' : `Tallas: ${sz.join(', ')}`;
+  };
+
+  const parseAvailabilityToVariants = (availText, fallbackSizes, totalStock, isAvail) => {
+    const raw = String(availText || '').trim();
+    const variants = [];
+    const seen = new Set();
+
+    const pushVar = (color, size) => {
+      const cleanColor = String(color || '').trim().replace(/[:\-–—·]+$/, '').trim();
+      const cleanSize = formatSizeDisplay(size);
+      const isUnica = /^(única|unica)$/i.test(cleanSize);
+      const label = cleanColor
+        ? (isUnica ? cleanColor : `${cleanColor} · Talla ${cleanSize}`)
+        : (isUnica ? 'Talla Única' : `Talla ${cleanSize}`);
+      const key = `${cleanColor.toLowerCase()}__${cleanSize.toLowerCase()}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      variants.push({
+        label,
+        color: cleanColor,
+        color_name: cleanColor || 'Único',
+        size: cleanSize,
+        stock: isAvail ? 1 : 0
+      });
+    };
+
+    if (raw) {
+      // Split by middle-dot / bullet / pipe / semicolon, while keeping "Beige · Talla S" intact as 1 segment
+      const rawTokens = raw.split(/\s*(?:[·•|;]+|\n)\s*/).map((t) => t.trim()).filter(Boolean);
+      const segments = [];
+      for (let i = 0; i < rawTokens.length; i++) {
+        const cur = rawTokens[i];
+        const next = rawTokens[i + 1];
+        if (next && /^tallas?\b/i.test(next) && !/\btallas?\b/i.test(cur)) {
+          segments.push(`${cur} ${next}`);
+          i++;
+        } else {
+          segments.push(cur);
+        }
+      }
+
+      segments.forEach((seg) => {
+        // Pattern 1: "Color: tallas 5, 7, 9" or "Color tallas M, L" or "Color talla S"
+        const m = seg.match(/^(.+?)(?:\s*:\s*|\s+)tallas?\s*:?\s*(.+)$/i);
+        if (m) {
+          const colorPart = m[1].trim();
+          const szList = m[2].split(/\s*(?:,|\/|\by\b)\s*/i).map((x) => x.trim()).filter(Boolean);
+          if (szList.length) {
+            szList.forEach((sz) => pushVar(colorPart, sz));
+            return;
+          }
+        }
+        // Pattern 2: "Tallas: S, M, L" or "Talla S" (no color)
+        const mSizeOnly = seg.match(/^tallas?\s*:?\s*(.+)$/i);
+        if (mSizeOnly) {
+          const szList = mSizeOnly[1].split(/\s*(?:,|\by\b)\s*/i).map((x) => x.trim()).filter(Boolean);
+          szList.forEach((sz) => pushVar('', sz));
+          return;
+        }
+        // Pattern 3: "Color: S, M, L"
+        const mColon = seg.match(/^([^:]+):\s*(.+)$/);
+        if (mColon) {
+          const colorPart = mColon[1].trim();
+          const szList = mColon[2].split(/\s*(?:,|\by\b)\s*/i).map((x) => x.trim()).filter(Boolean);
+          if (szList.length) {
+            szList.forEach((sz) => pushVar(colorPart, sz));
+            return;
+          }
+        }
+        // Pattern 4: Pure color or single label
+        if (/^(xs|s|m|l|xl|xxl|xxs|\d{1,2}|s\/m|m\/l|l\/xl|única|unica)$/i.test(seg)) {
+          pushVar('', seg);
+        } else {
+          pushVar(seg, 'Única');
+        }
+      });
+    }
+
+    if (!variants.length) {
+      const szs = (fallbackSizes && fallbackSizes.length) ? fallbackSizes : ['Única'];
+      szs.forEach((sz) => pushVar('', sz));
+    }
+
+    // Distribute total stock cleanly across variants
+    const effTotal = isAvail ? Math.max(variants.length, Number(totalStock || 0) || variants.length) : 0;
+    if (isAvail && variants.length) {
+      const baseEach = Math.max(1, Math.floor(effTotal / variants.length));
+      let rem = Math.max(0, effTotal - baseEach * variants.length);
+      variants.forEach((v) => {
+        v.stock = baseEach + (rem > 0 ? 1 : 0);
+        if (rem > 0) rem--;
+      });
+    } else {
+      variants.forEach((v) => { v.stock = 0; });
+    }
+    return variants;
+  };
+
+  const rebuildProductVariants = (p, sizesText, availText, stockVal, forceAvailBool = null) => {
+    const parsedSizes = parseSizesText(sizesText);
+    const nextAvail = forceAvailBool !== null ? Boolean(forceAvailBool) : isAvailable(p);
+    const parsedStock = (stockVal !== undefined && stockVal !== '' && !Number.isNaN(Number(stockVal)))
+      ? Math.max(0, Math.round(Number(stockVal)))
+      : (nextAvail ? Math.max(1, Number(p.total_stock || 0) || 1) : 0);
+    const effectiveAvail = nextAvail && parsedStock > 0;
+
+    let cleanAvailText = String(availText ?? '').trim();
+
+    // If advisor only changed inline sizes (no explicit color text given), preserve single color if present
+    if (!cleanAvailText && parsedSizes.length) {
+      const existingColors = Array.from(new Set(
+        (Array.isArray(p.variants) ? p.variants : []).map(getCleanVariantColor).filter(Boolean)
+      ));
+      if (existingColors.length === 1) {
+        const col = existingColors[0];
+        const nonU = parsedSizes.filter((x) => !/^(única|unica)$/i.test(x));
+        if (!nonU.length) cleanAvailText = col;
+        else if (nonU.length === 1) cleanAvailText = `${col} talla ${nonU[0]}`;
+        else cleanAvailText = `${col}: tallas ${nonU.join(', ')}`;
+      } else {
+        cleanAvailText = (parsedSizes.length === 1 && /^(única|unica)$/i.test(parsedSizes[0]))
+          ? 'Talla Única'
+          : `Tallas: ${parsedSizes.join(', ')}`;
+      }
+    }
+
+    const rebuiltVariants = parseAvailabilityToVariants(
+      cleanAvailText,
+      parsedSizes.length ? parsedSizes : (p.sizes || ['Única']),
+      parsedStock,
+      effectiveAvail
+    );
+
+    const uniqueSizes = [];
+    rebuiltVariants.forEach((v) => {
+      if (v.size && !uniqueSizes.includes(v.size)) uniqueSizes.push(v.size);
+    });
+    parsedSizes.forEach((sz) => {
+      const f = formatSizeDisplay(sz);
+      if (!uniqueSizes.includes(f)) uniqueSizes.push(f);
+    });
+
+    p.sizes = uniqueSizes.length ? uniqueSizes : ['Única'];
+    p.variants = rebuiltVariants;
+    p.availability_summary = cleanAvailText || computeProductAvailabilityText(p);
+    p.total_stock = effectiveAvail ? Math.max(1, parsedStock) : 0;
+    p.available = effectiveAvail;
+  };
+
+  const syncSizePillsFromInput = (inputSel, pickerSel) => {
+    const tokens = new Set(parseSizesText($(inputSel)?.value || '').map((s) => s.toUpperCase()));
+    $$(`${pickerSel} .size-pill-check`).forEach((btn) => {
+      btn.classList.toggle('is-selected', tokens.has(btn.dataset.sz.toUpperCase()));
+    });
+  };
+
+  const toggleSizeInInput = (sz, inputSel, pickerSel) => {
+    const input = $(inputSel);
+    if (!input) return;
+    const current = parseSizesText(input.value);
+    const upper = sz.toUpperCase();
+    const idx = current.findIndex((x) => x.toUpperCase() === upper);
+    if (idx >= 0) current.splice(idx, 1);
+    else current.push(sz);
+    input.value = current.join(', ');
+    syncSizePillsFromInput(inputSel, pickerSel);
   };
 
   /* -------------------- Stats & Filters -------------------- */
@@ -194,6 +420,8 @@
     listEl.innerHTML = slice.map((p) => {
       const avail = isAvailable(p);
       const sizesTxt = (p.sizes && p.sizes.length) ? p.sizes.join(', ') : 'Única';
+      const availTxt = computeProductAvailabilityText(p);
+      const stockNum = Number(p.total_stock ?? (avail ? 1 : 0));
       return `
         <article class="inv-row ${avail ? '' : 'is-soldout'}" data-id="${p.id}">
           <div class="inv-thumb-col">
@@ -206,6 +434,7 @@
           <div>
             <div class="inv-meta-top">${esc(p.sku || '')} &middot; ${esc(p.category_name)}</div>
             <div class="inv-name">${esc(p.name)}</div>
+            <div class="inv-avail-line" id="avail-line-${p.id}">${esc(availTxt)}</div>
             <div class="inv-inline-controls">
               <label class="inline-price-wrap" title="Editar Precio Divisas (USD)">
                 <span>$</span>
@@ -215,9 +444,13 @@
                 <span>FINA:</span>
                 <input type="number" step="0.01" min="0" class="inline-price-input tnum" data-inline-cashea="${p.id}" value="${p.cashea_usd != null ? Number(p.cashea_usd).toFixed(2) : ''}" placeholder="Auto" aria-label="Precio Cashea FINA de ${esc(p.name)}" />
               </label>
-              <label class="inline-price-wrap" title="Editar tallas separadas por coma">
+              <label class="inline-price-wrap" title="Editar tallas separadas por coma (ej: S, M, L o 5, 7, 9)">
                 <span>Tallas:</span>
                 <input type="text" class="inline-sizes-input" data-inline-sizes="${p.id}" value="${esc(sizesTxt)}" placeholder="S, M, L" aria-label="Tallas de ${esc(p.name)}" />
+              </label>
+              <label class="inline-price-wrap" title="Editar unidades en stock">
+                <span>Uds:</span>
+                <input type="number" step="1" min="0" class="inline-stock-input tnum" data-inline-stock="${p.id}" value="${stockNum}" aria-label="Stock de ${esc(p.name)}" />
               </label>
             </div>
           </div>
@@ -264,11 +497,15 @@
       return;
     }
 
-    const catObj = state.categories.find((c) => c.slug === catSlug) || state.categories[0];
+    const catObj = OFFICIAL_CATEGORIES.find((c) => c.slug === catSlug)
+      || state.categories.find((c) => c.slug === catSlug)
+      || OFFICIAL_CATEGORIES[0];
     const maxId = state.products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
     const newId = maxId + 1;
     const sku = `VTM-${String(newId).padStart(4, '0')}`;
-    const sizes = getSelectedSizes('#addSizePicker');
+    const sizesText = $('#addSizesText')?.value.trim() || getSelectedSizes('#addSizePicker').join(', ');
+    const availText = $('#addAvailabilitySummary')?.value.trim() || '';
+    const stockNum = Math.max(0, parseInt($('#addStock')?.value || '5', 10) || 5);
     const image = state.pendingAddImageDataUrl || photoUrl || 'assets/brand/hero-8.webp';
 
     const newProduct = {
@@ -291,13 +528,17 @@
       badge: (!Number.isNaN(compare) && compare > price) ? `${Math.round((1 - price / compare) * 100)}% OFF` : null,
       badge_style: 'mocha',
       is_featured: true,
-      description: desc || `Nueva prenda ${name} disponible en Votum Store & Sport, C.C. Mykonos.`,
+      description: desc || `Nueva prenda ${name} disponible en Votum Store & Sport.`,
       image,
-      sizes,
+      sizes: ['Única'],
+      variants: [],
+      availability_summary: '',
       colors: [{ name: 'Único', hex: '#6A493A' }],
-      total_stock: 10,
-      available: true
+      total_stock: stockNum,
+      available: stockNum > 0
     };
+
+    rebuildProductVariants(newProduct, sizesText, availText, stockNum, stockNum > 0);
 
     state.products.unshift(newProduct);
     persistCatalog();
@@ -305,6 +546,8 @@
 
     // Reset form
     $('#addProductForm').reset();
+    if ($('#addSizesText')) $('#addSizesText').value = 'S, M, L';
+    syncSizePillsFromInput('#addSizesText', '#addSizePicker');
     state.pendingAddImageDataUrl = '';
     $('#addPhotoPreview').src = 'assets/brand/hero-8.webp';
     switchTab('inventory');
@@ -322,29 +565,41 @@
     if ($('#editCasheaPrice')) {
       $('#editCasheaPrice').value = p.cashea_usd != null ? Number(p.cashea_usd).toFixed(2) : '';
     }
-    $('#editCategory').value = p.category_slug;
+    $('#editCategory').value = p.category_slug || p.category || 'votum-sport';
+    if ($('#editStock')) {
+      $('#editStock').value = String(Number(p.total_stock ?? (isAvailable(p) ? 1 : 0)));
+    }
+    if ($('#editAvailable')) {
+      $('#editAvailable').value = isAvailable(p) ? 'true' : 'false';
+    }
+    if ($('#editSizesText')) {
+      $('#editSizesText').value = (p.sizes && p.sizes.length) ? p.sizes.join(', ') : 'Única';
+      syncSizePillsFromInput('#editSizesText', '#editSizePicker');
+    }
+    if ($('#editAvailabilitySummary')) {
+      $('#editAvailabilitySummary').value = computeProductAvailabilityText(p);
+    }
     $('#editDesc').value = p.description || '';
     $('#editPhotoFile').value = '';
-
-    const pSizes = new Set((p.sizes || []).map((s) => s.toUpperCase()));
-    $$('#editSizePicker .size-pill-check').forEach((btn) => {
-      btn.classList.toggle('is-selected', pSizes.has(btn.dataset.sz.toUpperCase()));
-    });
 
     $('#editModal').classList.add('is-open');
   };
 
-  const handleEditSubmit = (e) => {
-    e.preventDefault();
+  const applyEditModalChanges = () => {
     const id = Number($('#editId').value);
     const p = state.products.find((x) => Number(x.id) === id);
-    if (!p) return;
+    if (!p) return null;
 
     const catSlug = $('#editCategory').value;
-    const catObj = state.categories.find((c) => c.slug === catSlug);
+    const catObj = OFFICIAL_CATEGORIES.find((c) => c.slug === catSlug)
+      || state.categories.find((c) => c.slug === catSlug);
     const price = parseFloat($('#editPrice').value);
     const casheaRaw = $('#editCasheaPrice')?.value.trim();
     const casheaVal = casheaRaw ? parseFloat(casheaRaw) : NaN;
+    const stockVal = $('#editStock')?.value;
+    const availBool = $('#editAvailable') ? ($('#editAvailable').value === 'true') : isAvailable(p);
+    const sizesText = $('#editSizesText')?.value.trim() || getSelectedSizes('#editSizePicker').join(', ');
+    const availText = $('#editAvailabilitySummary')?.value.trim() || '';
 
     p.name = $('#editName').value.trim() || p.name;
     if (!Number.isNaN(price) && price > 0) p.price_usd = price;
@@ -364,7 +619,10 @@
       p.brand_own = catObj.slug === 'votum-sport';
       p.is_votum_sport = catObj.slug === 'votum-sport';
     }
-    p.sizes = getSelectedSizes('#editSizePicker');
+
+    const finalStock = availBool ? Math.max(1, parseInt(stockVal || '1', 10) || 1) : 0;
+    rebuildProductVariants(p, sizesText, availText, finalStock, availBool);
+
     p.description = $('#editDesc').value.trim();
     if (state.pendingEditImageDataUrl) {
       p.image = state.pendingEditImageDataUrl;
@@ -377,7 +635,13 @@
     persistCatalog();
     renderInventory();
     $('#editModal').classList.remove('is-open');
-    showToast(`Actualizada: ${p.name}`);
+    return p;
+  };
+
+  const handleEditSubmit = (e) => {
+    e.preventDefault();
+    const p = applyEditModalChanges();
+    if (p) showToast(`Actualizada: ${p.name} (${p.availability_summary})`);
   };
 
   /* -------------------- Cloudflare Ready ZIP Package Export -------------------- */
@@ -887,25 +1151,70 @@
     }
   };
 
-  /* -------------------- Optional 1-Click GitHub Publish -------------------- */
-  const publishToGitHub = async () => {
-    const repo = $('#ghRepo').value.trim();
-    const path = $('#ghPath').value.trim() || 'data/catalog.json';
-    const token = $('#ghToken').value.trim();
-    const box = $('#ghPublishStatus');
-    box.hidden = false;
+  /* -------------------- Live Publish to GitHub Pages (~20s Live for All Customers) -------------------- */
+  const getSavedPubKey = () => {
+    try { return (localStorage.getItem(STORAGE_GH_PUB_KEY) || '').trim(); }
+    catch { return ''; }
+  };
 
-    if (!repo || !repo.includes('/') || !token) {
-      box.className = 'status-banner is-err';
-      box.textContent = 'Completa el repositorio (usuario/repo) y tu GitHub Token para publicar directo.';
-      return;
+  const syncLivePubUI = () => {
+    const hasKey = Boolean(getSavedPubKey());
+    const hasDraft = Boolean(localStorage.getItem(STORAGE_OVERRIDE));
+    const badge = $('#livePubBadge');
+    const clearKeyBtn = $('#clearPubKeyBtn');
+    const clearDraftBtn = $('#clearLocalDraftBtn');
+    const keyInput = $('#livePubKeyInput');
+
+    if (badge) {
+      badge.classList.toggle('is-ready', hasKey);
+      badge.textContent = hasKey
+        ? 'Publicación en vivo lista'
+        : 'Vista previa local';
+    }
+    if (clearKeyBtn) clearKeyBtn.hidden = !hasKey;
+    if (clearDraftBtn) clearDraftBtn.hidden = !hasDraft;
+    if (keyInput && hasKey && !keyInput.value) {
+      keyInput.placeholder = 'Llave guardada en este dispositivo (lista para publicar)';
+    }
+  };
+
+  const utf8ToBase64 = (str) => {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const chunkSize = 8192;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(bin);
+  };
+
+  const publishCatalogLive = async (explicitToken = null, explicitRepo = LIVE_GH_REPO, explicitPath = LIVE_GH_CATALOG_PATH, statusBoxSel = '#livePubStatus') => {
+    persistCatalog();
+    const box = $(statusBoxSel);
+    const token = (explicitToken || $('#livePubKeyInput')?.value.trim() || getSavedPubKey()).trim();
+
+    if (!token) {
+      const msg = 'Guardado en vista previa de este teléfono. Para publicarlo a todas las clientas, pega tu Llave de Publicación arriba (solo 1 vez) o usa /talla en Telegram.';
+      if (box) {
+        box.hidden = false;
+        box.className = 'status-banner';
+        box.textContent = msg;
+      }
+      showToast('Guardado en vista previa local (falta Llave para publicar en vivo)');
+      return false;
     }
 
-    box.className = 'status-banner';
-    box.textContent = 'Publicando data/catalog.json en GitHub...';
+    if (box) {
+      box.hidden = false;
+      box.className = 'status-banner';
+      box.textContent = 'Publicando cambios en vivo para todas las clientas...';
+    }
+
+    const btn = $('#publishLiveBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Publicando en vivo...'; }
 
     try {
-      const apiBase = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const apiBase = `https://api.github.com/repos/${explicitRepo}/contents/${explicitPath}`;
       const headers = {
         Authorization: `Bearer ${token}`,
         Accept: 'application/vnd.github+json',
@@ -917,20 +1226,18 @@
       if (getRes.ok) {
         const existing = await getRes.json();
         sha = existing.sha;
+      } else if (getRes.status === 401 || getRes.status === 403) {
+        throw new Error('Llave de publicación inválida o sin permiso de escritura');
       }
 
-      persistCatalog();
-      const jsonStr = JSON.stringify(state.catalog, null, 2);
-      const bytes = new TextEncoder().encode(jsonStr);
-      let bin = '';
-      bytes.forEach((b) => { bin += String.fromCharCode(b); });
-      const contentB64 = btoa(bin);
+      const jsonStr = JSON.stringify(state.catalog, null, 2) + '\n';
+      const contentB64 = utf8ToBase64(jsonStr);
 
       const putRes = await fetch(apiBase, {
         method: 'PUT',
         headers,
         body: JSON.stringify({
-          message: `Actualizar catálogo Votum (${state.products.length} prendas)`,
+          message: `Panel Asesoras: actualizar catálogo Votum (${state.products.length} prendas)`,
           content: contentB64,
           sha
         })
@@ -941,13 +1248,33 @@
         throw new Error(errBody.message || `HTTP ${putRes.status}`);
       }
 
-      box.className = 'status-banner is-ok';
-      box.textContent = '¡Publicado en GitHub! Cloudflare Pages actualizará la tienda automáticamente en ~30 segundos.';
-      showToast('Catálogo publicado en vivo');
+      try { localStorage.removeItem(STORAGE_OVERRIDE); } catch { /* ignore */ }
+      syncLivePubUI();
+
+      if (box) {
+        box.className = 'status-banner is-ok';
+        box.textContent = '¡Publicado en vivo! Todas las clientas verán los cambios en votum.pages.dev en ~20 segundos.';
+      }
+      showToast('¡Publicado en vivo para todas las clientas!');
+      return true;
     } catch (err) {
-      box.className = 'status-banner is-err';
-      box.textContent = `Error al publicar: ${err.message}. Puedes usar "Descargar catalog.json" como alternativa instantánea.`;
+      if (box) {
+        box.className = 'status-banner is-err';
+        box.textContent = `No se pudo publicar en vivo (${err.message}). Tus cambios siguen guardados en vista previa local.`;
+      }
+      showToast(`Error publicando: ${err.message}`);
+      return false;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Guardar y Publicar en Vivo'; }
     }
+  };
+
+  /* -------------------- Optional 1-Click GitHub Publish (Tab 4) -------------------- */
+  const publishToGitHub = async () => {
+    const repo = $('#ghRepo')?.value.trim() || LIVE_GH_REPO;
+    const path = $('#ghPath')?.value.trim() || LIVE_GH_CATALOG_PATH;
+    const token = $('#ghToken')?.value.trim() || getSavedPubKey();
+    return publishCatalogLive(token, repo, path, '#ghPublishStatus');
   };
 
   /* -------------------- Tabs & PIN Gate -------------------- */
@@ -1022,8 +1349,8 @@
         const p = state.products.find((x) => Number(x.id) === id);
         if (!p) return;
         const nextAvail = !isAvailable(p);
-        p.available = nextAvail;
-        p.total_stock = nextAvail ? Math.max(5, Number(p.total_stock || 0)) : 0;
+        const nextStock = nextAvail ? Math.max(5, Number(p.total_stock || 0)) : 0;
+        rebuildProductVariants(p, (p.sizes || []).join(', '), computeProductAvailabilityText(p), nextStock, nextAvail);
         persistCatalog();
         renderInventory();
         showToast(`${p.name}: ${nextAvail ? 'Disponible' : 'Agotado'}`);
@@ -1090,11 +1417,25 @@
         const id = Number(sizesInput.dataset.inlineSizes);
         const p = state.products.find((x) => Number(x.id) === id);
         if (!p) return;
-        const parsed = sizesInput.value.split(/[,|/;]+/).map((s) => s.trim()).filter(Boolean);
-        p.sizes = parsed.length ? parsed : ['Única'];
+        rebuildProductVariants(p, sizesInput.value, '', p.total_stock, isAvailable(p));
         sizesInput.value = p.sizes.join(', ');
+        const availLine = $(`#avail-line-${p.id}`);
+        if (availLine) availLine.textContent = p.availability_summary;
         persistCatalog();
-        showToast(`Tallas actualizadas: ${p.sizes.join(', ')}`);
+        showToast(`Tallas actualizadas: ${p.availability_summary}`);
+        return;
+      }
+
+      const stockInput = e.target.closest('[data-inline-stock]');
+      if (stockInput) {
+        const id = Number(stockInput.dataset.inlineStock);
+        const p = state.products.find((x) => Number(x.id) === id);
+        if (!p) return;
+        const n = Math.max(0, parseInt(stockInput.value || '0', 10) || 0);
+        rebuildProductVariants(p, (p.sizes || []).join(', '), computeProductAvailabilityText(p), n, n > 0);
+        persistCatalog();
+        renderInventory();
+        showToast(`Stock actualizado: ${p.name} (${n} uds)`);
         return;
       }
 
@@ -1123,13 +1464,55 @@
       }
     });
 
-    // Size picker toggles (Add & Edit)
-    ['#addSizePicker', '#editSizePicker'].forEach((sel) => {
-      $(sel)?.addEventListener('click', (e) => {
-        const btn = e.target.closest('.size-pill-check');
-        if (!btn) return;
-        btn.classList.toggle('is-selected');
-      });
+    // Size picker toggles synced bidirectionally with freeform sizes text inputs
+    $('#addSizePicker')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.size-pill-check');
+      if (!btn) return;
+      toggleSizeInInput(btn.dataset.sz, '#addSizesText', '#addSizePicker');
+    });
+    $('#addSizesText')?.addEventListener('input', () => syncSizePillsFromInput('#addSizesText', '#addSizePicker'));
+
+    $('#editSizePicker')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.size-pill-check');
+      if (!btn) return;
+      toggleSizeInInput(btn.dataset.sz, '#editSizesText', '#editSizePicker');
+    });
+    $('#editSizesText')?.addEventListener('input', () => syncSizePillsFromInput('#editSizesText', '#editSizePicker'));
+
+    // Live Publish Key & Action buttons
+    $('#savePubKeyBtn')?.addEventListener('click', () => {
+      const val = $('#livePubKeyInput')?.value.trim() || '';
+      if (!val) {
+        showToast('Pega tu Llave de Publicación primero');
+        return;
+      }
+      try { localStorage.setItem(STORAGE_GH_PUB_KEY, val); } catch { /* ignore */ }
+      if ($('#livePubKeyInput')) $('#livePubKeyInput').value = '';
+      syncLivePubUI();
+      showToast('Llave guardada en este teléfono — lista para publicar en vivo');
+    });
+
+    $('#clearPubKeyBtn')?.addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_GH_PUB_KEY); } catch { /* ignore */ }
+      if ($('#livePubKeyInput')) {
+        $('#livePubKeyInput').value = '';
+        $('#livePubKeyInput').placeholder = 'Llave de publicación directa (pegar solo 1 vez en este teléfono)';
+      }
+      syncLivePubUI();
+      showToast('Llave eliminada de este dispositivo');
+    });
+
+    $('#publishLiveBtn')?.addEventListener('click', () => publishCatalogLive());
+
+    $('#clearLocalDraftBtn')?.addEventListener('click', () => {
+      if (!window.confirm('¿Descartar el borrador local y recargar el catálogo publicado?')) return;
+      try { localStorage.removeItem(STORAGE_OVERRIDE); } catch { /* ignore */ }
+      window.location.reload();
+    });
+
+    $('#saveAndPublishEditBtn')?.addEventListener('click', async () => {
+      const p = applyEditModalChanges();
+      if (p) await publishCatalogLive();
     });
 
     // Photo pickers with instant preview & compression
@@ -1253,9 +1636,28 @@
       renderPricingUI();
       refreshLiveRatesAdmin(false);
 
-      const res = await fetch('data/catalog.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      let data = await res.json();
+      const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+      const liveUrl = state.pricing?.live_catalog_url || LIVE_CATALOG_URL;
+      const vBucket = Math.floor(Date.now() / 120000);
+      let data = null;
+
+      if (!isLocalHost && liveUrl) {
+        try {
+          const liveRes = await fetch(`${liveUrl}?v=${vBucket}`, { cache: 'no-store' });
+          if (liveRes.ok) {
+            const liveJson = await liveRes.json();
+            if (liveJson && Array.isArray(liveJson.products) && liveJson.products.length > 0) {
+              data = liveJson;
+            }
+          }
+        } catch { /* fallback to local catalog.json */ }
+      }
+
+      if (!data) {
+        const res = await fetch(`data/catalog.json?v=${vBucket}`, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = await res.json();
+      }
 
       try {
         const overrideRaw = localStorage.getItem(STORAGE_OVERRIDE);
@@ -1269,6 +1671,8 @@
       state.categories = data.categories || [];
       state.products = data.products || [];
 
+      if ($('#ghRepo') && !$('#ghRepo').value) $('#ghRepo').value = LIVE_GH_REPO;
+      syncLivePubUI();
       populateCategorySelects();
       renderStats();
       renderInventory();
