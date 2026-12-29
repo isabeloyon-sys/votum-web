@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798574296640
+    "saved_at_ms": 1798574364976
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -6727,7 +6727,6 @@
       "price_usd": 24,
       "compare_price_usd": null,
       "currency": "USD",
-      "cashea_base_usd": 27.59,
       "cashea_usd": 32,
       "pago_movil_usd": 26.4,
       "iva_pct": 16,
@@ -6737,8 +6736,10 @@
       "description": "Disponible en Crema L y Negro XL. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: L, XL.",
       "image": "assets/products/vtm_casual_042.jpg",
       "sizes": [
-        "L",
-        "XL"
+        "S",
+        "Crema",
+        "XL",
+        "negro"
       ],
       "colors": [
         {
@@ -6754,22 +6755,32 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Crema · Talla L",
-          "color": "Crema",
-          "color_name": "Crema",
-          "color_hex": "#EFE8DF",
-          "size": "L",
-          "stock": 1,
-          "sku": "VTM-0174-CREMA-L"
+          "label": "Talla S",
+          "color": "",
+          "color_name": "Único",
+          "size": "S",
+          "stock": 1
         },
         {
-          "label": "Negro · Talla XL",
-          "color": "Negro",
-          "color_name": "Negro",
-          "color_hex": "#1D1B1C",
+          "label": "Talla Crema",
+          "color": "",
+          "color_name": "Único",
+          "size": "Crema",
+          "stock": 1
+        },
+        {
+          "label": "Talla XL",
+          "color": "",
+          "color_name": "Único",
           "size": "XL",
-          "stock": 1,
-          "sku": "VTM-0174-NEGRO-XL"
+          "stock": 1
+        },
+        {
+          "label": "Talla negro",
+          "color": "",
+          "color_name": "Único",
+          "size": "negro",
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -6781,7 +6792,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 93,
-      "availability_summary": "Crema talla L · Negro talla XL"
+      "availability_summary": "Tallas: S, Crema, XL, negro"
     },
     {
       "id": 175,
