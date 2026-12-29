@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564414711
+    "saved_at_ms": 1798564440243
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2802,31 +2802,24 @@
           "label": "Lila Marino · Talla M",
           "color": "Lila Marino",
           "color_name": "Lila Marino",
-          "color_hex": "#C5A8D9",
           "size": "M",
-          "stock": 2,
-          "sku": "VTM-0043-LILAMARINO-M"
+          "stock": 0
         },
         {
           "label": "Lila Marino · Talla L",
           "color": "Lila Marino",
           "color_name": "Lila Marino",
-          "color_hex": "#C5A8D9",
           "size": "L",
-          "stock": 7,
-          "sku": "VTM-0043-LILAMARINO-L"
+          "stock": 0
         },
         {
           "label": "Lila Marino · Talla XL",
           "color": "Lila Marino",
           "color_name": "Lila Marino",
-          "color_hex": "#C5A8D9",
           "size": "XL",
-          "stock": 2,
-          "sku": "VTM-0043-LILAMARINO-XL"
+          "stock": 0
         }
       ],
-      "cashea_base_usd": 30.17,
       "cashea_usd": 35,
       "in_stock": true,
       "available": false,
