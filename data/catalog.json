@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798573948548
+    "saved_at_ms": 1798574296640
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -6656,7 +6656,7 @@
     {
       "id": 173,
       "sku": "VTM-0173",
-      "name": "Pantalón de Vestir Milk Honey Beige",
+      "name": "Pantalón de Vestir Salvaje Beige",
       "slug": "pantalon-de-vestir-milk-honey-beige",
       "category_id": 3,
       "category": "casual",
@@ -6671,17 +6671,16 @@
       "price_usd": 25,
       "compare_price_usd": null,
       "currency": "USD",
-      "cashea_base_usd": 28.45,
       "cashea_usd": 33,
       "pago_movil_usd": 27.5,
       "iva_pct": 16,
       "badge": "Importada · Los Ángeles",
       "badge_style": "mocha",
       "is_featured": false,
-      "description": "Corte vestir beige talla S. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: S.",
+      "description": "Corte vestir beige talla S. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: XL.",
       "image": "assets/products/vtm_casual_043.jpg",
       "sizes": [
-        "S"
+        "XL"
       ],
       "colors": [
         {
@@ -6693,13 +6692,11 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Beige · Talla S",
+          "label": "Beige · Talla XL",
           "color": "Beige",
           "color_name": "Beige",
-          "color_hex": "#D8C7B2",
-          "size": "S",
-          "stock": 1,
-          "sku": "VTM-0173-BEIGE-S"
+          "size": "XL",
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -6710,7 +6707,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 92,
-      "availability_summary": "Beige · Talla S"
+      "availability_summary": "Beige talla XL"
     },
     {
       "id": 174,
