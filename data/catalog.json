@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798571322338
+    "saved_at_ms": 1798571390692
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -5783,30 +5783,30 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Borgoña · Talla M",
-          "color": "Borgoña",
-          "color_name": "Borgoña",
+          "label": "Talla M",
+          "color": "",
+          "color_name": "Único",
           "size": "M",
           "stock": 1
         },
         {
-          "label": "Borgoña · Talla Borgoña",
-          "color": "Borgoña",
-          "color_name": "Borgoña",
+          "label": "Talla Borgoña",
+          "color": "",
+          "color_name": "Único",
           "size": "Borgoña",
           "stock": 1
         },
         {
-          "label": "Borgoña · Talla L",
-          "color": "Borgoña",
-          "color_name": "Borgoña",
+          "label": "Talla L",
+          "color": "",
+          "color_name": "Único",
           "size": "L",
           "stock": 1
         },
         {
-          "label": "Borgoña · Talla Amarillo",
-          "color": "Borgoña",
-          "color_name": "Borgoña",
+          "label": "Talla Amarillo",
+          "color": "",
+          "color_name": "Único",
           "size": "Amarillo",
           "stock": 1
         }
@@ -5819,7 +5819,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 79,
-      "availability_summary": "Borgoña: tallas M, Borgoña, L, Amarillo"
+      "availability_summary": "tallas M, Borgoña, L, Amarillo"
     },
     {
       "id": 161,
