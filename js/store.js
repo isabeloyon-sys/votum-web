@@ -1610,10 +1610,179 @@
     });
   };
 
+  /* -------------------- Editorial 3-Act Crossfade Hero -------------------- */
+  const HERO_ACTS = [
+    {
+      indexLabel: '01 / 03',
+      eyebrow: 'Marca Propia · Logo V',
+      titleHtml: 'Votum <em>Sport</em>',
+      sub: 'Control de abdomen y caderas · Comodidad y seguridad para acompañarte en el gym y todo tu día.',
+      scarcity: 'Ediciones limitadas · Pocas unidades por talla',
+      cta: 'Explorar Votum Sport',
+      category: 'votum-sport'
+    },
+    {
+      indexLabel: '02 / 03',
+      eyebrow: 'Regalo sin costo · Post parto y post operatorio',
+      titleHtml: 'Pijamas <em>para Dama</em>',
+      sub: 'Elástica suave tiro alto y tela gentil con tu piel · Presentación de regalo sin costo adicional.',
+      scarcity: 'Las más buscadas en tienda · Pocas unidades por talla',
+      cta: 'Ver Pijamas',
+      category: 'pijamas'
+    },
+    {
+      indexLabel: '03 / 03',
+      eyebrow: 'Importada de Los Ángeles',
+      titleHtml: 'Ropa <em>Casual</em>',
+      sub: 'Jeans, bodies, vestidos y sets seleccionados para hacerte sentir segura y radiante.',
+      scarcity: 'Piezas seleccionadas · Stock limitado por talla',
+      cta: 'Descubrir Ropa Casual',
+      category: 'casual'
+    }
+  ];
+
+  let heroCurrent = 0;
+  let heroTimer = null;
+  let heroManual = false;
+  let heroPaused = false;
+  const HERO_DURATION_MS = 6500;
+
+  const renderHeroAct = (idx, isManual = false) => {
+    const heroEl = $('#editorialHero');
+    if (!heroEl) return;
+
+    const nextIdx = ((idx % HERO_ACTS.length) + HERO_ACTS.length) % HERO_ACTS.length;
+    heroCurrent = nextIdx;
+    const act = HERO_ACTS[nextIdx];
+
+    // Crossfade portrait slides
+    $$('#heroMediaStage .hero-slide').forEach((slide, i) => {
+      const active = i === nextIdx;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+
+    // Update chapter buttons & restart progress bar cleanly
+    $$('#heroChapters .hero-chapter-btn').forEach((btn, i) => {
+      const active = i === nextIdx;
+      btn.classList.remove('is-active');
+      btn.setAttribute('aria-selected', String(active));
+      if (active) {
+        void btn.offsetWidth;
+        btn.classList.add('is-active');
+      }
+    });
+
+    const stage = $('#heroActStage');
+    const applyCopy = () => {
+      const eyebrowEl = $('#heroActEyebrow');
+      const titleEl = $('#heroActTitle');
+      const subEl = $('#heroActSub');
+      const scarcityEl = $('#heroActScarcity');
+      const ctaEl = $('#heroPrimaryCta');
+      const idxEl = $('#heroSlideIndex');
+
+      if (eyebrowEl) eyebrowEl.textContent = act.eyebrow;
+      if (titleEl) titleEl.innerHTML = act.titleHtml;
+      if (subEl) subEl.textContent = act.sub;
+      if (scarcityEl) {
+        const span = scarcityEl.querySelector('span:last-child');
+        if (span) span.textContent = act.scarcity;
+      }
+      if (ctaEl) {
+        ctaEl.textContent = act.cta;
+        ctaEl.dataset.heroCat = act.category;
+      }
+      if (idxEl) idxEl.textContent = act.indexLabel;
+    };
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (stage && !reducedMotion && isManual !== null) {
+      stage.classList.add('is-switching');
+      setTimeout(() => {
+        applyCopy();
+        stage.classList.remove('is-switching');
+      }, 160);
+    } else {
+      applyCopy();
+    }
+
+    if (isManual) {
+      heroManual = true;
+      heroEl.classList.add('is-manual');
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+  };
+
+  const initEditorialHero = () => {
+    const heroEl = $('#editorialHero');
+    if (!heroEl) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderHeroAct(0, null);
+
+    // Chapter tabs click
+    $('#heroChapters')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-hero-slide]');
+      if (!btn) return;
+      renderHeroAct(Number(btn.dataset.heroSlide), true);
+    });
+
+    // Primary CTA filters straight to active world
+    $('#heroPrimaryCta')?.addEventListener('click', (e) => {
+      const cat = e.currentTarget.dataset.heroCat || HERO_ACTS[heroCurrent].category;
+      jumpToCategory(cat);
+    });
+
+    // Pause on hover (desktop)
+    heroEl.addEventListener('mouseenter', () => {
+      if (heroManual) return;
+      heroPaused = true;
+      heroEl.classList.add('is-paused');
+    });
+    heroEl.addEventListener('mouseleave', () => {
+      if (heroManual) return;
+      heroPaused = false;
+      heroEl.classList.remove('is-paused');
+    });
+
+    // Smooth touch swipe left/right on mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    heroEl.addEventListener('touchstart', (e) => {
+      const t = e.touches && e.touches[0];
+      if (!t) return;
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+    }, { passive: true });
+
+    heroEl.addEventListener('touchend', (e) => {
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        renderHeroAct(dx < 0 ? heroCurrent + 1 : heroCurrent - 1, true);
+      }
+    }, { passive: true });
+
+    // Gentle 6.5s auto crossfade (unless reduced motion)
+    if (!reducedMotion) {
+      heroTimer = setInterval(() => {
+        if (heroManual || heroPaused || document.hidden) return;
+        renderHeroAct(heroCurrent + 1, false);
+      }, HERO_DURATION_MS);
+    } else {
+      heroEl.classList.add('is-manual');
+    }
+  };
+
   /* -------------------- Bootstrap -------------------- */
   const init = async () => {
     loadCart();
     bindEvents();
+    initEditorialHero();
 
     try {
       // Load daily pricing config (file + localStorage override from /admin.html)
@@ -1692,7 +1861,8 @@
     },
     openProduct: (skuOrId) => openProductModal(skuOrId),
     triggerProof: () => showSocialProofItem(true),
-    triggerBoutiqueSheet: () => openBoutiqueSheet(true)
+    triggerBoutiqueSheet: () => openBoutiqueSheet(true),
+    setHeroSlide: (idx) => renderHeroAct(idx, true)
   };
 
   document.addEventListener('DOMContentLoaded', init);

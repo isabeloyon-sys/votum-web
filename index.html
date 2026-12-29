@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Votum Store &amp; Sport — Moda Femenina, Deportiva y Pijamas</title>
   <meta name="description" content="Votum Store & Sport en San Cristóbal, Venezuela. Moda femenina, ropa deportiva Votum Sport y pijamas Piel de Durazno. Precio Especial en Divisas, Cashea online y Pago Móvil." />
-  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="theme-color" content="#FAF7F2" />
 
   <!-- Icons (Clean Relative Paths for Cloudflare & GitHub Pages) -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
@@ -166,32 +166,158 @@
   </header>
 
   <main id="top">
-    <!-- Compact Editorial Hero (48vh mobile -> Catalog immediately visible!) -->
-    <section class="hero" aria-label="Votum Store & Sport">
-      <div class="hero-panel">
-        <img src="assets/brand/hero-8.webp" alt="Votum Store — Moda Femenina" class="hero-img hero-img-primary" />
-        <div class="hero-scrim"></div>
-      </div>
-      <div class="hero-panel hero-panel-secondary">
-        <img src="assets/products/bandolera-mimbre.webp" alt="Votum Store — Detalle Boutique" class="hero-img hero-img-secondary" />
-        <div class="hero-scrim"></div>
-      </div>
+    <!-- Full-Height Asymmetric Editorial 3-Act Crossfade Hero (Massimo Dutti × Alo Yoga) -->
+    <section class="hero-editorial" id="editorialHero" aria-label="Editorial Votum Store &amp; Sport">
+      <div class="hero-copy-col">
+        <div class="hero-copy-inner">
+          <div class="hero-brand-whisper">Votum Store &amp; Sport &middot; San Cristóbal</div>
 
-      <div class="hero-overlay">
-        <div class="container">
-          <div class="hero-content">
-            <h1 class="display-title hero-title">Votum &middot; <em>Tu hogar de moda</em></h1>
-            <div class="hero-actions-row">
-              <a href="#coleccion" class="btn btn-light">Ver catálogo</a>
-              <div class="hero-pillars" aria-label="Pilares Votum">
-                <button type="button" class="hero-pillar-link" data-jump-category="votum-sport">Votum Sport</button>
-                <span aria-hidden="true">&middot;</span>
-                <button type="button" class="hero-pillar-link" data-jump-category="pijamas">Pijamas</button>
-                <span aria-hidden="true">&middot;</span>
-                <button type="button" class="hero-pillar-link" data-jump-category="casual">Ropa Casual</button>
-              </div>
+          <div class="hero-act-stage" id="heroActStage" aria-live="polite">
+            <span class="hero-act-eyebrow" id="heroActEyebrow">Marca Propia &middot; Logo V</span>
+            <h1 class="display-title hero-act-title" id="heroActTitle">Votum <em>Sport</em></h1>
+            <p class="hero-act-sub" id="heroActSub">
+              Control de abdomen y caderas &middot; Comodidad y seguridad para acompañarte en el gym y todo tu día.
+            </p>
+            <p class="hero-scarcity-whisper" id="heroActScarcity">
+              <span class="hero-scarcity-dot" aria-hidden="true"></span>
+              <span>Ediciones limitadas &middot; Pocas unidades por talla</span>
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary hero-primary-cta" id="heroPrimaryCta" data-hero-cat="votum-sport">
+                Explorar Votum Sport
+              </button>
+              <a href="#coleccion" class="hero-secondary-link">Ver todo el catálogo</a>
             </div>
           </div>
+
+          <div class="hero-chapters" id="heroChapters" role="tablist" aria-label="Capítulos editoriales">
+            <button type="button" role="tab" aria-selected="true" class="hero-chapter-btn is-active" data-hero-slide="0">
+              <span class="hero-chapter-label"><span class="tnum">01</span> Votum Sport</span>
+              <span class="hero-chapter-bar"><span class="hero-chapter-fill"></span></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="hero-chapter-btn" data-hero-slide="1">
+              <span class="hero-chapter-label"><span class="tnum">02</span> Pijamas</span>
+              <span class="hero-chapter-bar"><span class="hero-chapter-fill"></span></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="hero-chapter-btn" data-hero-slide="2">
+              <span class="hero-chapter-label"><span class="tnum">03</span> Ropa Casual</span>
+              <span class="hero-chapter-bar"><span class="hero-chapter-fill"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media-col" id="heroMediaStage">
+        <figure class="hero-slide is-active" data-slide-idx="0">
+          <img
+            src="assets/hero/hero_votum_sport.jpg"
+            data-fallback="assets/products_updated/set-mei.webp"
+            alt="Votum Sport — Marca Propia con control de abdomen y caderas"
+            class="hero-slide-img"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+          />
+        </figure>
+        <figure class="hero-slide" data-slide-idx="1" aria-hidden="true">
+          <img
+            src="assets/hero/hero_pijamas.jpg"
+            data-fallback="assets/products_updated/pijama-piel-de-durazno-pantalon-corazones-crema.webp"
+            alt="Pijamas para Dama Votum — Regalo sin costo, post parto y post operatorio"
+            class="hero-slide-img"
+            loading="eager"
+            decoding="async"
+            onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+          />
+        </figure>
+        <figure class="hero-slide" data-slide-idx="2" aria-hidden="true">
+          <img
+            src="assets/hero/hero_casual.jpg"
+            data-fallback="assets/products/vtm_casual_010.jpg"
+            alt="Ropa Casual Votum — Moda femenina importada de Los Ángeles"
+            class="hero-slide-img"
+            loading="eager"
+            decoding="async"
+            onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+          />
+        </figure>
+        <div class="hero-mobile-veil" aria-hidden="true"></div>
+        <span class="hero-slide-index tnum" id="heroSlideIndex" aria-hidden="true">01 / 03</span>
+      </div>
+    </section>
+
+    <!-- Minimalist 3-World Editorial Triptych (Explora por Mundo) -->
+    <section class="worlds-section" aria-label="Explora por Mundo">
+      <div class="container">
+        <div class="worlds-header">
+          <span class="eyebrow">Explora por Mundo</span>
+          <span class="worlds-whisper">Tres universos pensados para acompañarte</span>
+        </div>
+
+        <div class="worlds-grid">
+          <button type="button" class="world-card" data-jump-category="votum-sport">
+            <div class="world-media">
+              <img
+                src="assets/hero/hero_votum_sport.jpg"
+                data-fallback="assets/products_updated/set-mei.webp"
+                alt="Mundo Votum Sport — Marca Propia"
+                class="world-img"
+                loading="lazy"
+                decoding="async"
+                onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+              />
+            </div>
+            <div class="world-caption">
+              <div class="world-caption-top">
+                <span class="world-title">01 &middot; Votum Sport</span>
+                <span class="world-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <span class="world-meta">Marca Propia &middot; Últimas tallas</span>
+            </div>
+          </button>
+
+          <button type="button" class="world-card" data-jump-category="pijamas">
+            <div class="world-media">
+              <img
+                src="assets/hero/hero_pijamas.jpg"
+                data-fallback="assets/products_updated/pijama-piel-de-durazno-pantalon-corazones-crema.webp"
+                alt="Mundo Pijamas — Regalo sin costo"
+                class="world-img"
+                loading="lazy"
+                decoding="async"
+                onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+              />
+            </div>
+            <div class="world-caption">
+              <div class="world-caption-top">
+                <span class="world-title">02 &middot; Pijamas</span>
+                <span class="world-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <span class="world-meta">Regalo sin costo &middot; #1 en tienda</span>
+            </div>
+          </button>
+
+          <button type="button" class="world-card" data-jump-category="casual">
+            <div class="world-media">
+              <img
+                src="assets/hero/hero_casual.jpg"
+                data-fallback="assets/products/vtm_casual_010.jpg"
+                alt="Mundo Ropa Casual — Importada de Los Ángeles"
+                class="world-img"
+                loading="lazy"
+                decoding="async"
+                onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}"
+              />
+            </div>
+            <div class="world-caption">
+              <div class="world-caption-top">
+                <span class="world-title">03 &middot; Ropa Casual</span>
+                <span class="world-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <span class="world-meta">Importada de Los Ángeles &middot; Pocas unidades</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
