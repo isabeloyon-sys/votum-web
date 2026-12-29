@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798581963224
+    "saved_at_ms": 1798582112120
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3454,7 +3454,7 @@
       "badge_style": "mocha",
       "is_featured": true,
       "description": "Corte baggy balloon Most Wanted. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: 3,5,7,9,11 y 13.",
-      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-most-wanted-1-1798581070933.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-most-wanted-1-1798582108251.jpg",
       "sizes": [
         "3",
         "5",
@@ -3524,9 +3524,10 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 46,
-      "availability_summary": "Denim: tallas 3, 5, 7, 9, 11 y 13",
+      "availability_summary": "Denim: tallas 3, 5, 7, 9, 11, 13, 11 y 13",
       "images": [
-        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-most-wanted-1-1798581070933.jpg"
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-most-wanted-1-1798582108251.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-balloon-most-wanted-2-1798582110583.jpg"
       ]
     },
     {
