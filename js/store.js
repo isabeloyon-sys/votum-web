@@ -11,6 +11,7 @@
   const STORAGE_OVERRIDE = 'votum_catalog_override_v1';
   const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
   const STORAGE_PRICING = 'votum_pricing_config_v4';
+  const STORAGE_LIVE_FX = 'votum_live_fx_v1';
   const PUBLIC_SITE_BASE = 'https://votum.pages.dev';
   const PAGE_SIZE = 24;
 
@@ -19,6 +20,12 @@
     pago_movil_factor_pct: 10.0,
     cashea_extra_pct: 5.0,
     iva_pct: 16.0,
+    auto_live_fx: true,
+    fx_cache_minutes: 60,
+    pm_cushion_pct: 0.5,
+    pm_min_floor_pct: 5.0,
+    pm_max_cap_pct: 35.0,
+    cashea_follows_live_fx: false,
     divisas_methods: ['Efectivo USD', 'Zelle', 'Zinli', 'Binance', 'Mercantil Panamá', 'Bancolombia']
   };
 
@@ -29,6 +36,7 @@
     products: [],
     filtered: [],
     pricing: { ...DEFAULT_PRICING },
+    liveFx: null,
     activeCategory: 'all',
     activeSize: 'ALL',
     searchQuery: '',
@@ -130,9 +138,96 @@
     return { casheaUsd, finaBase, casheaBsBasis };
   };
 
+  const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  const computeEffectiveLivePmPct = (rawPct) => {
+    const cushion = Number(state.pricing?.pm_cushion_pct ?? DEFAULT_PRICING.pm_cushion_pct);
+    const floorPct = Number(state.pricing?.pm_min_floor_pct ?? DEFAULT_PRICING.pm_min_floor_pct);
+    const capPct = Number(state.pricing?.pm_max_cap_pct ?? DEFAULT_PRICING.pm_max_cap_pct);
+    return round2(clampNum(Number(rawPct || 0) + cushion, floorPct, capPct));
+  };
+
+  const refreshLiveFxIfNeeded = async () => {
+    if (state.pricing?.auto_live_fx === false) {
+      state.liveFx = null;
+      return;
+    }
+
+    const ttlMs = Math.max(5, Number(state.pricing?.fx_cache_minutes ?? 60)) * 60 * 1000;
+    try {
+      const cached = JSON.parse(localStorage.getItem(STORAGE_LIVE_FX) || 'null');
+      if (cached && cached.euro_bcv > 0 && cached.ts && (Date.now() - cached.ts) < ttlMs) {
+        state.liveFx = {
+          ...cached,
+          live_pm_pct: computeEffectiveLivePmPct(cached.raw_pct)
+        };
+        if (state.cart.length) renderBag();
+        return;
+      }
+    } catch { /* ignore cache parse */ }
+
+    try {
+      const epEur = 'https://ve.dolarapi.com/v1/euros/oficial';
+      const epRefA = 'https://criptoya.com/api/binancep2p/usdt/ves/1';
+      const epRefB = 'https://ve.dolarapi.com/v1/dolares/' + 'para' + 'lelo';
+
+      const [eurRes, refResA] = await Promise.all([
+        fetch(epEur, { cache: 'no-store' }).catch(() => null),
+        fetch(epRefA, { cache: 'no-store' }).catch(() => null)
+      ]);
+
+      let euroBcv = Number(state.pricing?.euro_bcv_rate || DEFAULT_PRICING.euro_bcv_rate);
+      if (eurRes && eurRes.ok) {
+        const eurData = await eurRes.json();
+        const parsedEur = Number(eurData?.promedio);
+        if (parsedEur > 0) euroBcv = parsedEur;
+      }
+
+      let marketRef = null;
+      if (refResA && refResA.ok) {
+        const refDataA = await refResA.json();
+        const valA = Number(refDataA?.totalAsk || refDataA?.ask);
+        if (valA > 0) marketRef = valA;
+      }
+
+      if (!marketRef) {
+        const refResB = await fetch(epRefB, { cache: 'no-store' }).catch(() => null);
+        if (refResB && refResB.ok) {
+          const refDataB = await refResB.json();
+          const valB = Number(refDataB?.promedio);
+          if (valB > 0) marketRef = valB;
+        }
+      }
+
+      if (euroBcv > 0 && marketRef > 0) {
+        const rawPct = round2(((marketRef / euroBcv) - 1) * 100);
+        const livePmPct = computeEffectiveLivePmPct(rawPct);
+        const payload = {
+          euro_bcv: euroBcv,
+          ref_buy: marketRef,
+          raw_pct: rawPct,
+          live_pm_pct: livePmPct,
+          ts: Date.now(),
+          updated_at: new Date().toISOString()
+        };
+        state.liveFx = payload;
+        try { localStorage.setItem(STORAGE_LIVE_FX, JSON.stringify(payload)); } catch { /* ignore */ }
+        if (state.cart.length) renderBag();
+      }
+    } catch {
+      /* Silent fallback to pricing_config.json defaults */
+    }
+  };
+
   const calcCartOption3Pricing = (cartItems, shippingCostUsd = 0) => {
-    const euroRate = Number(state.pricing?.euro_bcv_rate || DEFAULT_PRICING.euro_bcv_rate);
-    const pmPct = Number(state.pricing?.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
+    const useLive = state.pricing?.auto_live_fx !== false && Boolean(state.liveFx?.euro_bcv > 0);
+    const euroRate = useLive
+      ? Number(state.liveFx.euro_bcv)
+      : Number(state.pricing?.euro_bcv_rate || DEFAULT_PRICING.euro_bcv_rate);
+
+    const staticPmPct = Number(state.pricing?.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
+    const effectivePmPct = useLive ? Number(state.liveFx.live_pm_pct) : staticPmPct;
+    const casheaPmPct = (useLive && Boolean(state.pricing?.cashea_follows_live_fx)) ? effectivePmPct : staticPmPct;
     const casheaExtraPct = Number(state.pricing?.cashea_extra_pct ?? DEFAULT_PRICING.cashea_extra_pct);
     const ivaPct = Number(state.pricing?.iva_pct ?? DEFAULT_PRICING.iva_pct);
 
@@ -145,23 +240,23 @@
       const qty = Number(item.qty || 1);
       const unitDivisas = Number(item.price_usd || liveProd.price_usd || 0);
 
-      // Pago Móvil (+10% default or custom pmPct)
-      const isDefaultPm = Math.abs(pmPct - 10) < 0.001;
-      const unitPmRef = (isDefaultPm && liveProd.pago_movil_usd != null && Number(liveProd.pago_movil_usd) > 0)
+      // Pago Móvil: uses live hourly factor when auto_live_fx is active; falls back cleanly to static
+      const isStatic10 = !useLive && Math.abs(effectivePmPct - 10) < 0.001;
+      const unitPmRef = (isStatic10 && liveProd.pago_movil_usd != null && Number(liveProd.pago_movil_usd) > 0)
         ? Number(liveProd.pago_movil_usd)
-        : round2(unitDivisas * (1 + pmPct / 100));
+        : round2(unitDivisas * (1 + effectivePmPct / 100));
       pmRefExact += unitPmRef * qty;
 
-      // Exact FINA Cashea tier / formula (1.10 * 1.05 * 1.16)
-      const u = computeFinaCasheaUnit(unitDivisas, liveProd, pmPct, casheaExtraPct, ivaPct);
+      // Cashea: keeps Isabel's 48 official tiers unless cashea_follows_live_fx is explicitly ON
+      const u = computeFinaCasheaUnit(unitDivisas, liveProd, casheaPmPct, casheaExtraPct, ivaPct);
       casheaRefTotal += u.casheaUsd * qty;
       casheaBsBasisTotal += u.casheaBsBasis * qty;
     }
 
     const ship = Number(shippingCostUsd || 0);
     if (ship > 0) {
-      pmRefExact += round2(ship * (1 + pmPct / 100));
-      const su = computeFinaCasheaUnit(ship, null, pmPct, casheaExtraPct, ivaPct);
+      pmRefExact += round2(ship * (1 + effectivePmPct / 100));
+      const su = computeFinaCasheaUnit(ship, null, casheaPmPct, casheaExtraPct, ivaPct);
       casheaRefTotal += su.casheaUsd;
       casheaBsBasisTotal += su.casheaBsBasis;
     }
@@ -1191,6 +1286,9 @@
       renderCategories();
       applyFilters(true);
       renderBag();
+
+      // Non-blocking 1-hour live FX refresh for Pago Móvil
+      refreshLiveFxIfNeeded();
 
       // Deep-link support: /?prenda=VTM-0035 opens the exact product modal automatically
       const prendaParam = new URLSearchParams(window.location.search).get('prenda');

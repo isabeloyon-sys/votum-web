@@ -3,6 +3,12 @@
   "pago_movil_factor_pct": 10.0,
   "cashea_extra_pct": 5.0,
   "iva_pct": 16.0,
+  "auto_live_fx": true,
+  "fx_cache_minutes": 60,
+  "pm_cushion_pct": 0.5,
+  "pm_min_floor_pct": 5.0,
+  "pm_max_cap_pct": 35.0,
+  "cashea_follows_live_fx": false,
   "divisas_methods": [
     "Efectivo USD",
     "Zelle",

@@ -427,11 +427,36 @@
       gap: 8px;
     }
 
+    .fx-live-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--bg-cream);
+      border: 1px solid var(--hairline);
+    }
+    .fx-live-cell { display: flex; flex-direction: column; gap: 2px; }
+    .fx-live-lbl { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+    .fx-live-val { font-size: 14px; font-weight: 600; color: var(--ink-carbon); }
+    .fx-toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .fx-clamps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
     @media (max-width: 720px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stat-box:nth-child(2) { border-right: none; }
       .stat-box:nth-child(1), .stat-box:nth-child(2) { border-bottom: 1px solid var(--hairline); }
-      .inv-filters, .form-grid, .fx-grid { grid-template-columns: 1fr; }
+      .inv-filters, .form-grid, .fx-grid, .fx-toggles-grid, .fx-clamps-grid { grid-template-columns: 1fr; }
+      .fx-live-strip { grid-template-columns: 1fr 1fr; }
       .fx-bcv-row { flex-direction: column; }
       .inv-row { grid-template-columns: 56px 1fr; }
       .inv-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--hairline); }
@@ -508,26 +533,57 @@
     </nav>
 
     <main class="container">
-      <!-- Daily Euro BCV Rate & Pricing Configuration Card (PIN-Protected Only) -->
+      <!-- Daily Euro BCV & 1-Hour Live FX Pricing Card (PIN-Protected Only) -->
       <section class="fx-card" aria-labelledby="fxHeading">
         <div class="fx-header">
           <div>
             <span class="eyebrow">Control Privado · Equipo Votum</span>
-            <h2 class="fx-title" id="fxHeading">Configuración de Precios y Tasa Euro BCV</h2>
+            <h2 class="fx-title" id="fxHeading">Configuración de Precios y Tasas En Vivo (1h)</h2>
           </div>
-          <span class="admin-badge" id="fxStatusPill">Opción 3 Activa</span>
+          <button type="button" class="btn btn-outline btn-sm" id="refreshLiveFxBtn">Refrescar Tasas En Vivo Ahora</button>
+        </div>
+
+        <div class="fx-live-strip tnum" id="fxLiveStrip">
+          <div class="fx-live-cell">
+            <span class="fx-live-lbl">Euro BCV en vivo</span>
+            <span class="fx-live-val" id="liveEuroVal">Bs. 1.012,83</span>
+          </div>
+          <div class="fx-live-cell">
+            <span class="fx-live-lbl">USDT Binance P2P (CriptoYa)</span>
+            <span class="fx-live-val" id="liveUsdtVal">Consultando...</span>
+          </div>
+          <div class="fx-live-cell">
+            <span class="fx-live-lbl">% Automático hoy</span>
+            <span class="fx-live-val" id="livePctVal" style="color:var(--success);">—</span>
+          </div>
+          <div class="fx-live-cell">
+            <span class="fx-live-lbl">Última sync (cada 60m)</span>
+            <span class="fx-live-val" id="liveTimeVal">—</span>
+          </div>
+        </div>
+
+        <div class="fx-toggles-grid">
+          <div class="fx-toggle-row" style="margin-bottom:0;">
+            <label class="fx-toggle-label" for="autoLiveFxToggle">
+              <input type="checkbox" id="autoLiveFxToggle" checked />
+              <span>Actualización automática cada hora (Pago Móvil)</span>
+            </label>
+          </div>
+          <div class="fx-toggle-row" style="margin-bottom:0;">
+            <label class="fx-toggle-label" for="casheaLiveToggle">
+              <input type="checkbox" id="casheaLiveToggle" />
+              <span>Aplicar también a Cashea</span>
+            </label>
+          </div>
         </div>
 
         <div class="fx-grid">
           <div class="form-field" style="margin-bottom:0;">
-            <label for="euroBcvInput">Tasa Euro BCV (Bs / €)</label>
-            <div class="fx-bcv-row">
-              <input type="number" id="euroBcvInput" class="field-input tnum" step="0.01" min="0" value="1012.83" />
-              <button type="button" class="btn btn-outline btn-sm" id="fetchBcvBtn">Traer Tasa Euro BCV Automática</button>
-            </div>
+            <label for="euroBcvInput">Tasa Euro BCV respaldo (Bs / €)</label>
+            <input type="number" id="euroBcvInput" class="field-input tnum" step="0.01" min="0" value="1012.83" />
           </div>
           <div class="form-field" style="margin-bottom:0;">
-            <label for="pmFactorInput">% Factor Pago Móvil</label>
+            <label for="pmFactorInput">% Factor Pago Móvil (respaldo)</label>
             <input type="number" id="pmFactorInput" class="field-input tnum" step="0.5" min="0" max="100" value="10" />
           </div>
           <div class="form-field" style="margin-bottom:0;">
@@ -537,6 +593,21 @@
           <div class="form-field" style="margin-bottom:0;">
             <label for="ivaPctInput">% IVA</label>
             <input type="number" id="ivaPctInput" class="field-input tnum" step="0.5" min="0" max="50" value="16" />
+          </div>
+        </div>
+
+        <div class="fx-clamps-grid">
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="pmCushionInput">% Colchón redondeo</label>
+            <input type="number" id="pmCushionInput" class="field-input tnum" step="0.1" min="0" max="10" value="0.5" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="pmFloorInput">% Piso mínimo seguridad</label>
+            <input type="number" id="pmFloorInput" class="field-input tnum" step="0.5" min="0" max="50" value="5" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="pmCapInput">% Tope máximo seguridad</label>
+            <input type="number" id="pmCapInput" class="field-input tnum" step="1" min="5" max="100" value="35" />
           </div>
         </div>
 

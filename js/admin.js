@@ -8,17 +8,26 @@
   const STORAGE_OVERRIDE = 'votum_catalog_override_v1';
   const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
   const STORAGE_PRICING = 'votum_pricing_config_v4';
+  const STORAGE_LIVE_FX = 'votum_live_fx_v1';
   const STORAGE_PIN = 'votum_admin_pin_v1';
   const SESSION_UNLOCK = 'votum_admin_unlocked';
   const DEFAULT_PIN = '2026';
   const ADMIN_PAGE_SIZE = 30;
   const BCV_EURO_API_URL = 'https://ve.dolarapi.com/v1/euros/oficial';
+  const CRIPTOYA_P2P_URL = 'https://criptoya.com/api/binancep2p/usdt/ves/1';
+  const DOLARAPI_FALLBACK_URL = 'https://ve.dolarapi.com/v1/dolares/paralelo';
 
   const DEFAULT_PRICING = {
     euro_bcv_rate: 1012.83,
     pago_movil_factor_pct: 10.0,
     cashea_extra_pct: 5.0,
     iva_pct: 16.0,
+    auto_live_fx: true,
+    fx_cache_minutes: 60,
+    pm_cushion_pct: 0.5,
+    pm_min_floor_pct: 5.0,
+    pm_max_cap_pct: 35.0,
+    cashea_follows_live_fx: false,
     divisas_methods: ['Efectivo USD', 'Zelle', 'Zinli', 'Binance', 'Mercantil Panamá', 'Bancolombia'],
     updated_at: new Date().toISOString().slice(0, 10)
   };
@@ -28,6 +37,7 @@
     products: [],
     categories: [],
     pricing: { ...DEFAULT_PRICING },
+    liveFx: null,
     search: '',
     catFilter: 'all',
     statusFilter: 'all',
@@ -440,34 +450,74 @@
     return `${ip.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${dp}`;
   };
 
-  const calcSampleFina = (divisasUsd, euroRate, pmPct, casheaExtraPct, ivaPct) => {
+  const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  const calcSampleFina = (divisasUsd, euroRate, pmPct, casheaPmPct, casheaExtraPct, ivaPct) => {
     const ivaMult = 1 + ivaPct / 100;
     const pmRef = round2(divisasUsd * (1 + pmPct / 100));
     const pmBs = round2(pmRef * euroRate);
-    const casheaUsd = Math.round(divisasUsd * (1 + pmPct / 100) * (1 + casheaExtraPct / 100) * ivaMult);
+    const casheaUsd = Math.round(divisasUsd * (1 + casheaPmPct / 100) * (1 + casheaExtraPct / 100) * ivaMult);
     const finaBase = round2(casheaUsd / ivaMult);
     const casheaBs = round2(Math.max(casheaUsd, finaBase * ivaMult) * euroRate);
     return { pmRef, pmBs, casheaUsd, casheaBs };
   };
 
+  const computeEffectiveLivePct = (rawPct) => {
+    const cushion = Number(state.pricing.pm_cushion_pct ?? 0.5);
+    const floorPct = Number(state.pricing.pm_min_floor_pct ?? 5.0);
+    const capPct = Number(state.pricing.pm_max_cap_pct ?? 35.0);
+    return round2(clampNum(Number(rawPct || 0) + cushion, floorPct, capPct));
+  };
+
   const renderPricingUI = () => {
-    const euroRate = Number(state.pricing.euro_bcv_rate ?? DEFAULT_PRICING.euro_bcv_rate);
-    const pmPct = Number(state.pricing.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
+    const staticEuro = Number(state.pricing.euro_bcv_rate ?? DEFAULT_PRICING.euro_bcv_rate);
+    const staticPmPct = Number(state.pricing.pago_movil_factor_pct ?? DEFAULT_PRICING.pago_movil_factor_pct);
     const casheaExtraPct = Number(state.pricing.cashea_extra_pct ?? DEFAULT_PRICING.cashea_extra_pct);
     const ivaPct = Number(state.pricing.iva_pct ?? DEFAULT_PRICING.iva_pct);
+    const autoLive = state.pricing.auto_live_fx !== false;
+    const casheaFollows = Boolean(state.pricing.cashea_follows_live_fx);
+    const cushion = Number(state.pricing.pm_cushion_pct ?? 0.5);
+    const floorPct = Number(state.pricing.pm_min_floor_pct ?? 5.0);
+    const capPct = Number(state.pricing.pm_max_cap_pct ?? 35.0);
 
-    if ($('#euroBcvInput')) $('#euroBcvInput').value = euroRate.toFixed(2);
-    if ($('#pmFactorInput')) $('#pmFactorInput').value = String(pmPct);
+    if ($('#euroBcvInput')) $('#euroBcvInput').value = staticEuro.toFixed(2);
+    if ($('#pmFactorInput')) $('#pmFactorInput').value = String(staticPmPct);
     if ($('#casheaExtraInput')) $('#casheaExtraInput').value = String(casheaExtraPct);
     if ($('#ivaPctInput')) $('#ivaPctInput').value = String(ivaPct);
+    if ($('#autoLiveFxToggle')) $('#autoLiveFxToggle').checked = autoLive;
+    if ($('#casheaLiveToggle')) $('#casheaLiveToggle').checked = casheaFollows;
+    if ($('#pmCushionInput')) $('#pmCushionInput').value = String(cushion);
+    if ($('#pmFloorInput')) $('#pmFloorInput').value = String(floorPct);
+    if ($('#pmCapInput')) $('#pmCapInput').value = String(capPct);
+
+    const hasLive = Boolean(state.liveFx && state.liveFx.euro_bcv > 0 && state.liveFx.ref_buy > 0);
+    const livePmPct = hasLive ? computeEffectiveLivePct(state.liveFx.raw_pct) : null;
+
+    if ($('#liveEuroVal')) $('#liveEuroVal').textContent = `Bs. ${fmtVE(hasLive ? state.liveFx.euro_bcv : staticEuro)}`;
+    if ($('#liveUsdtVal')) $('#liveUsdtVal').textContent = hasLive ? `Bs. ${fmtVE(state.liveFx.ref_buy)}` : 'Sin conexión (respaldo)';
+    if ($('#livePctVal')) {
+      $('#livePctVal').textContent = hasLive
+        ? `+${livePmPct.toFixed(2)}% (base +${Number(state.liveFx.raw_pct).toFixed(2)}%)`
+        : `${staticPmPct.toFixed(1)}% (manual)`;
+    }
+    if ($('#liveTimeVal')) {
+      $('#liveTimeVal').textContent = (hasLive && state.liveFx.ts)
+        ? new Date(state.liveFx.ts).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+        : '—';
+    }
+
+    const useLiveNow = autoLive && hasLive;
+    const effEuro = useLiveNow ? state.liveFx.euro_bcv : staticEuro;
+    const effPm = useLiveNow ? livePmPct : staticPmPct;
+    const effCasheaPm = (useLiveNow && casheaFollows) ? livePmPct : staticPmPct;
 
     const preview = $('#fxPreview');
     if (preview) {
-      const s50 = calcSampleFina(50, euroRate, pmPct, casheaExtraPct, ivaPct);
-      const s30 = calcSampleFina(30, euroRate, pmPct, casheaExtraPct, ivaPct);
+      const s50 = calcSampleFina(50, effEuro, effPm, effCasheaPm, casheaExtraPct, ivaPct);
+      const s30 = calcSampleFina(30, effEuro, effPm, effCasheaPm, casheaExtraPct, ivaPct);
       preview.innerHTML =
-        `Prenda <strong>$50</strong> &rarr; Divisas: <strong>$50,00</strong> | Pago Móvil: <strong>Bs. ${fmtVE(s50.pmBs)}</strong> (Ref. ${fmtVE(s50.pmRef)}) | Cashea: <strong>Ref. ${fmtVE(s50.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s50.casheaBs)}</strong>)<br />` +
-        `Prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pago Móvil: <strong>Bs. ${fmtVE(s30.pmBs)}</strong> (Ref. ${fmtVE(s30.pmRef)}) | Cashea: <strong>Ref. ${fmtVE(s30.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s30.casheaBs)}</strong>)`;
+        `Prenda <strong>$50</strong> &rarr; Divisas: <strong>$50,00</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s50.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s50.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s50.casheaBs)}</strong>)<br />` +
+        `Prenda <strong>$30</strong> &rarr; Divisas: <strong>$30,00</strong> | Pago Móvil (${effPm.toFixed(2)}%): <strong>Bs. ${fmtVE(s30.pmBs)}</strong> | Cashea: <strong>Ref. ${fmtVE(s30.casheaUsd)}</strong> (<strong>Bs. ${fmtVE(s30.casheaBs)}</strong>)`;
     }
   };
 
@@ -476,6 +526,9 @@
     const pmPct = parseFloat($('#pmFactorInput')?.value);
     const casheaExtraPct = parseFloat($('#casheaExtraInput')?.value);
     const ivaPct = parseFloat($('#ivaPctInput')?.value);
+    const cushion = parseFloat($('#pmCushionInput')?.value);
+    const floorPct = parseFloat($('#pmFloorInput')?.value);
+    const capPct = parseFloat($('#pmCapInput')?.value);
     state.pricing = {
       ...DEFAULT_PRICING,
       ...state.pricing,
@@ -483,6 +536,11 @@
       pago_movil_factor_pct: Number.isNaN(pmPct) ? DEFAULT_PRICING.pago_movil_factor_pct : Math.max(0, pmPct),
       cashea_extra_pct: Number.isNaN(casheaExtraPct) ? DEFAULT_PRICING.cashea_extra_pct : Math.max(0, casheaExtraPct),
       iva_pct: Number.isNaN(ivaPct) ? DEFAULT_PRICING.iva_pct : Math.max(0, ivaPct),
+      auto_live_fx: Boolean($('#autoLiveFxToggle')?.checked),
+      cashea_follows_live_fx: Boolean($('#casheaLiveToggle')?.checked),
+      pm_cushion_pct: Number.isNaN(cushion) ? 0.5 : Math.max(0, cushion),
+      pm_min_floor_pct: Number.isNaN(floorPct) ? 5.0 : Math.max(0, floorPct),
+      pm_max_cap_pct: Number.isNaN(capPct) ? 35.0 : Math.max(1, capPct),
       updated_at: new Date().toISOString().slice(0, 10)
     };
   };
@@ -493,30 +551,72 @@
       localStorage.setItem(STORAGE_PRICING, JSON.stringify(state.pricing));
     } catch { /* ignore */ }
     renderPricingUI();
-    if (!silent) showToast('Configuración de precios y Tasa Euro BCV guardada');
+    if (!silent) showToast('Configuración de precios y tasas guardada');
   };
 
-  const fetchAutomaticBcvRate = async () => {
-    const btn = $('#fetchBcvBtn');
-    if (btn) {
+  const refreshLiveRatesAdmin = async (force = true) => {
+    const btn = $('#refreshLiveFxBtn');
+    if (btn && force) {
       btn.disabled = true;
-      btn.textContent = 'Consultando Euro BCV...';
+      btn.textContent = 'Consultando APIs...';
     }
     try {
-      const res = await fetch(BCV_EURO_API_URL, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const rate = parseFloat(data.promedio ?? data.venta ?? data.compra);
-      if (Number.isNaN(rate) || rate <= 0) throw new Error('Tasa inválida recibida');
-      if ($('#euroBcvInput')) $('#euroBcvInput').value = rate.toFixed(2);
-      persistPricing(true);
-      showToast(`Tasa Euro BCV oficial cargada: Bs. ${fmtVE(rate)}`);
+      if (!force) {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_LIVE_FX) || 'null');
+        const ttlMs = Math.max(5, Number(state.pricing.fx_cache_minutes ?? 60)) * 60 * 1000;
+        if (cached && cached.euro_bcv > 0 && cached.ts && (Date.now() - cached.ts) < ttlMs) {
+          state.liveFx = cached;
+          renderPricingUI();
+          return;
+        }
+      }
+
+      const [eurRes, p2pRes] = await Promise.all([
+        fetch(BCV_EURO_API_URL, { cache: 'no-store' }),
+        fetch(CRIPTOYA_P2P_URL, { cache: 'no-store' }).catch(() => null)
+      ]);
+      if (!eurRes.ok) throw new Error(`Euro BCV HTTP ${eurRes.status}`);
+      const eurData = await eurRes.json();
+      const euroBcv = Number(eurData?.promedio);
+      if (!euroBcv || euroBcv <= 0) throw new Error('Euro BCV inválido');
+
+      let usdtBuy = null;
+      if (p2pRes && p2pRes.ok) {
+        const p2pData = await p2pRes.json();
+        const v = Number(p2pData?.totalAsk || p2pData?.ask);
+        if (v > 0) usdtBuy = v;
+      }
+      if (!usdtBuy) {
+        const fbRes = await fetch(DOLARAPI_FALLBACK_URL, { cache: 'no-store' });
+        if (fbRes.ok) {
+          const fbData = await fbRes.json();
+          const v = Number(fbData?.promedio);
+          if (v > 0) usdtBuy = v;
+        }
+      }
+      if (!usdtBuy) throw new Error('USDT no disponible');
+
+      const rawPct = round2(((usdtBuy / euroBcv) - 1) * 100);
+      const livePmPct = computeEffectiveLivePct(rawPct);
+      state.liveFx = {
+        euro_bcv: euroBcv,
+        ref_buy: usdtBuy,
+        raw_pct: rawPct,
+        live_pm_pct: livePmPct,
+        ts: Date.now(),
+        updated_at: new Date().toISOString()
+      };
+      if ($('#euroBcvInput')) $('#euroBcvInput').value = euroBcv.toFixed(2);
+      try { localStorage.setItem(STORAGE_LIVE_FX, JSON.stringify(state.liveFx)); } catch { /* ignore */ }
+      renderPricingUI();
+      if (force) showToast(`Tasas en vivo actualizadas: Euro Bs. ${fmtVE(euroBcv)} · PM +${livePmPct.toFixed(2)}%`);
     } catch (err) {
-      showToast(`No se pudo consultar Euro BCV (${err.message}). Puedes editarla manual.`);
+      if (force) showToast(`No se pudo actualizar en vivo (${err.message}). Usando respaldo.`);
+      renderPricingUI();
     } finally {
       if (btn) {
         btn.disabled = false;
-        btn.textContent = 'Traer Tasa Euro BCV Automática';
+        btn.textContent = 'Refrescar Tasas En Vivo Ahora';
       }
     }
   };
@@ -998,11 +1098,14 @@
       showToast('Google Sheets desconectado');
     });
 
-    // Daily Euro BCV & FINA Formula controls
-    ['#euroBcvInput', '#pmFactorInput', '#casheaExtraInput', '#ivaPctInput'].forEach((sel) => {
+    // Daily Euro BCV & 1-Hour Live FX controls
+    ['#euroBcvInput', '#pmFactorInput', '#casheaExtraInput', '#ivaPctInput', '#pmCushionInput', '#pmFloorInput', '#pmCapInput'].forEach((sel) => {
       $(sel)?.addEventListener('input', () => { readPricingFromInputs(); renderPricingUI(); });
     });
-    $('#fetchBcvBtn')?.addEventListener('click', fetchAutomaticBcvRate);
+    ['#autoLiveFxToggle', '#casheaLiveToggle'].forEach((sel) => {
+      $(sel)?.addEventListener('change', () => persistPricing(false));
+    });
+    $('#refreshLiveFxBtn')?.addEventListener('click', () => refreshLiveRatesAdmin(true));
     $('#savePricingBtn')?.addEventListener('click', () => persistPricing(false));
     $('#downloadPricingBtn')?.addEventListener('click', downloadPricingJson);
 
@@ -1058,6 +1161,7 @@
         }
       } catch { /* ignore */ }
       renderPricingUI();
+      refreshLiveRatesAdmin(false);
 
       const res = await fetch('data/catalog.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
