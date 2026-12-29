@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798563255101
+    "saved_at_ms": 1798563343720
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2210,43 +2210,14 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 26,
+      "total_stock": 1,
       "variants": [
         {
           "label": "Rosa Corazones · Talla S",
           "color": "Rosa Corazones",
           "color_name": "Rosa Corazones",
-          "color_hex": "#E8B7C2",
           "size": "S",
-          "stock": 5,
-          "sku": "VTM-0040-ROSACORAZO-S"
-        },
-        {
-          "label": "Rosa Corazones · Talla M",
-          "color": "Rosa Corazones",
-          "color_name": "Rosa Corazones",
-          "color_hex": "#E8B7C2",
-          "size": "M",
-          "stock": 2,
-          "sku": "VTM-0040-ROSACORAZO-M"
-        },
-        {
-          "label": "Rosa Corazones · Talla L",
-          "color": "Rosa Corazones",
-          "color_name": "Rosa Corazones",
-          "color_hex": "#E8B7C2",
-          "size": "L",
-          "stock": 9,
-          "sku": "VTM-0040-ROSACORAZO-L"
-        },
-        {
-          "label": "Rosa Corazones · Talla XL",
-          "color": "Rosa Corazones",
-          "color_name": "Rosa Corazones",
-          "color_hex": "#E8B7C2",
-          "size": "XL",
-          "stock": 10,
-          "sku": "VTM-0040-ROSACORAZO-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 40,
@@ -2262,7 +2233,7 @@
       "sort_rank": 24,
       "category": "pijamas",
       "stock": 26,
-      "availability_summary": "Rosa Corazones: tallas S, M, L, XL"
+      "availability_summary": "Rosa Corazones talla S"
     },
     {
       "id": 38,
