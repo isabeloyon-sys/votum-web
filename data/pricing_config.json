@@ -1,7 +1,7 @@
 {
   "euro_bcv_rate": 1013.56,
   "cop_rate": 3500,
-  "pago_movil_factor_pct": 9.76,
+  "pago_movil_factor_pct": 9.74,
   "cashea_extra_pct": 5.0,
   "iva_pct": 16.0,
   "auto_live_fx": true,
