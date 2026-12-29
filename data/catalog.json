@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798566115490
+    "saved_at_ms": 1798566925648
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -993,115 +993,91 @@
           "hex": "#A8C6DF"
         }
       ],
-      "total_stock": 38,
+      "total_stock": 27,
       "variants": [
         {
           "label": "Negro · Talla S",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "S",
-          "stock": 2,
-          "sku": "VTM-0073-NEGRO-S"
+          "stock": 3
         },
         {
           "label": "Negro · Talla M",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "M",
-          "stock": 3,
-          "sku": "VTM-0073-NEGRO-M"
+          "stock": 3
         },
         {
           "label": "Negro · Talla L",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "L",
-          "stock": 2,
-          "sku": "VTM-0073-NEGRO-L"
+          "stock": 3
         },
         {
           "label": "Negro · Talla XL",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "XL",
-          "stock": 1,
-          "sku": "VTM-0073-NEGRO-XL"
+          "stock": 2
         },
         {
           "label": "Rosa · Talla S",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
           "size": "S",
-          "stock": 8,
-          "sku": "VTM-0073-ROSA-S"
+          "stock": 2
         },
         {
           "label": "Rosa · Talla M",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
           "size": "M",
-          "stock": 9,
-          "sku": "VTM-0073-ROSA-M"
+          "stock": 2
         },
         {
           "label": "Rosa · Talla L",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
           "size": "L",
-          "stock": 4,
-          "sku": "VTM-0073-ROSA-L"
+          "stock": 2
         },
         {
           "label": "Rosa · Talla XL",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
           "size": "XL",
-          "stock": 2,
-          "sku": "VTM-0073-ROSA-XL"
+          "stock": 2
         },
         {
           "label": "Azul Bebé · Talla S",
           "color": "Azul Bebé",
           "color_name": "Azul Bebé",
-          "color_hex": "#A8C6DF",
           "size": "S",
-          "stock": 1,
-          "sku": "VTM-0073-AZULBEBE-S"
+          "stock": 2
         },
         {
           "label": "Azul Bebé · Talla M",
           "color": "Azul Bebé",
           "color_name": "Azul Bebé",
-          "color_hex": "#A8C6DF",
           "size": "M",
-          "stock": 3,
-          "sku": "VTM-0073-AZULBEBE-M"
+          "stock": 2
         },
         {
           "label": "Azul Bebé · Talla L",
           "color": "Azul Bebé",
           "color_name": "Azul Bebé",
-          "color_hex": "#A8C6DF",
           "size": "L",
-          "stock": 2,
-          "sku": "VTM-0073-AZULBEBE-L"
+          "stock": 2
         },
         {
           "label": "Azul Bebé · Talla XL",
           "color": "Azul Bebé",
           "color_name": "Azul Bebé",
-          "color_hex": "#A8C6DF",
           "size": "XL",
-          "stock": 1,
-          "sku": "VTM-0073-AZULBEBE-XL"
+          "stock": 2
         }
       ],
       "cashea_base_usd": 28.45,
