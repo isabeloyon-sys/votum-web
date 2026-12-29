@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798566357219
+    "saved_at_ms": 1798565987394
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3018,34 +3018,14 @@
           "hex": "#3B6E4C"
         }
       ],
-      "total_stock": 11,
+      "total_stock": 1,
       "variants": [
-        {
-          "label": "Verde Perritos · Talla M",
-          "color": "Verde Perritos",
-          "color_name": "Verde Perritos",
-          "color_hex": "#3B6E4C",
-          "size": "M",
-          "stock": 2,
-          "sku": "VTM-0020-VERDEPERRI-M"
-        },
         {
           "label": "Verde Perritos · Talla L",
           "color": "Verde Perritos",
           "color_name": "Verde Perritos",
-          "color_hex": "#3B6E4C",
           "size": "L",
-          "stock": 7,
-          "sku": "VTM-0020-VERDEPERRI-L"
-        },
-        {
-          "label": "Verde Perritos · Talla XL",
-          "color": "Verde Perritos",
-          "color_name": "Verde Perritos",
-          "color_hex": "#3B6E4C",
-          "size": "XL",
-          "stock": 2,
-          "sku": "VTM-0020-VERDEPERRI-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 35,
@@ -3061,7 +3041,7 @@
       "sort_rank": 38,
       "category": "pijamas",
       "stock": 11,
-      "availability_summary": "Verde Perritos: tallas M, L, XL"
+      "availability_summary": "Verde Perritos talla L"
     },
     {
       "id": 29,
@@ -6153,10 +6133,10 @@
       "description": "Chaleco mocca con bolsillos y cinturon talla M, y negro con bolsillos y cinturón talla L. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: S.",
       "image": "assets/products/vtm_casual_035.jpg",
       "sizes": [
-        "M",
-        "- Mocca",
-        "Negro",
-        "L"
+        "M - Negro",
+        "L",
+        "Mocca y Negro",
+        "M"
       ],
       "colors": [
         {
@@ -6168,30 +6148,16 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Mocca · Talla M",
+          "label": "Mocca · Talla M - Negro",
           "color": "Mocca",
           "color_name": "Mocca",
-          "size": "M",
+          "size": "M - Negro",
           "stock": 1
         },
         {
-          "label": "Mocca · Talla - Mocca",
-          "color": "Mocca",
-          "color_name": "Mocca",
-          "size": "- Mocca",
-          "stock": 1
-        },
-        {
-          "label": "Mocca · Talla Negro",
-          "color": "Mocca",
-          "color_name": "Mocca",
-          "size": "Negro",
-          "stock": 1
-        },
-        {
-          "label": "Mocca · Talla L",
-          "color": "Mocca",
-          "color_name": "Mocca",
+          "label": "Talla L",
+          "color": "",
+          "color_name": "Único",
           "size": "L",
           "stock": 1
         }
@@ -6204,7 +6170,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 84,
-      "availability_summary": "Mocca: tallas M, - Mocca, Negro, L"
+      "availability_summary": "Mocca · Talla M - Negro · Talla L"
     },
     {
       "id": 166,
