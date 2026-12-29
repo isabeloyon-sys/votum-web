@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798575123083
+    "saved_at_ms": 1798575275797
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7986,8 +7986,8 @@
       "description": "Enterizo largo KB con cremallera frontal y detalle en espalda. Disponible en Azul, Mocca y Uva talla Única.",
       "image": "assets/products_updated/enterizo-kb-cierre-frontal.webp",
       "sizes": [
-        "M",
-        "Única"
+        "Única",
+        "U"
       ],
       "colors": [
         {
@@ -8006,36 +8006,29 @@
       "total_stock": 3,
       "variants": [
         {
-          "label": "Azul Petróleo · Talla Única",
+          "label": "Azul Petróleo",
           "color": "Azul Petróleo",
           "color_name": "Azul Petróleo",
-          "color_hex": "#265564",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0123-AZULPETROL-NICA"
+          "stock": 1
         },
         {
-          "label": "Mocca · Talla M",
+          "label": "Mocca · Talla U",
           "color": "Mocca",
           "color_name": "Mocca",
-          "color_hex": "#6A493A",
-          "size": "M",
-          "stock": 1,
-          "sku": "VTM-0123-MOCCA-M"
+          "size": "U",
+          "stock": 1
         },
         {
-          "label": "Uva · Talla Única",
+          "label": "Uva",
           "color": "Uva",
           "color_name": "Uva",
-          "color_hex": "#5D3058",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0123-UVA-NICA"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 62.07,
       "cashea_usd": 72,
       "pago_movil_usd": 59.4,
       "subcategory_slug": "votum-sport",
@@ -8047,7 +8040,7 @@
       "sort_rank": 113,
       "category": "deportivo",
       "stock": 3,
-      "availability_summary": "Azul Petróleo talla Única · Mocca talla M · Uva talla Única"
+      "availability_summary": "Azul Petróleo talla Única · Mocca talla U · Uva talla Única"
     },
     {
       "id": 114,
