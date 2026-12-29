@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564315074
+    "saved_at_ms": 1798564414711
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2735,34 +2735,21 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 11,
+      "total_stock": 3,
       "variants": [
         {
           "label": "Cuadros Rojos · Talla M",
           "color": "Cuadros Rojos",
           "color_name": "Cuadros Rojos",
-          "color_hex": "#9E1F29",
           "size": "M",
-          "stock": 2,
-          "sku": "VTM-0023-CUADROSROJ-M"
+          "stock": 2
         },
         {
           "label": "Cuadros Rojos · Talla L",
           "color": "Cuadros Rojos",
           "color_name": "Cuadros Rojos",
-          "color_hex": "#9E1F29",
           "size": "L",
-          "stock": 7,
-          "sku": "VTM-0023-CUADROSROJ-L"
-        },
-        {
-          "label": "Cuadros Rojos · Talla XL",
-          "color": "Cuadros Rojos",
-          "color_name": "Cuadros Rojos",
-          "color_hex": "#9E1F29",
-          "size": "XL",
-          "stock": 2,
-          "sku": "VTM-0023-CUADROSROJ-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 35,
@@ -2778,7 +2765,7 @@
       "sort_rank": 33,
       "category": "pijamas",
       "stock": 11,
-      "availability_summary": "Cuadros Rojos: tallas M, L, XL"
+      "availability_summary": "Cuadros Rojos: tallas M, L"
     },
     {
       "id": 43,
