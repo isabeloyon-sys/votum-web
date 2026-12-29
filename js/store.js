@@ -21,6 +21,9 @@
     cashea_extra_pct: 5.0,
     iva_pct: 16.0,
     auto_live_fx: true,
+    auto_fx_feed_url: 'https://isabeloyon-sys.github.io/votum-web/data/live_fx.json',
+    auto_fx_start_hour_vet: 8,
+    auto_fx_end_hour_vet: 20,
     fx_cache_minutes: 60,
     pm_cushion_pct: 0.5,
     pm_min_floor_pct: 5.0,
@@ -140,8 +143,16 @@
 
   const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-  const computeEffectiveLivePmPct = (rawPct) => {
-    const cushion = Number(state.pricing?.pm_cushion_pct ?? DEFAULT_PRICING.pm_cushion_pct);
+  const getVetClock = () => {
+    const now = new Date();
+    const vetHour = (now.getUTCHours() + 20) % 24;
+    const vetDate = new Date(now.getTime() - 4 * 3600 * 1000);
+    const ymdh = vetDate.toISOString().slice(0, 13).replace(/[-T]/g, '');
+    return { vetHour, ymdh };
+  };
+
+  const computeEffectiveLivePmPct = (rawPct, alreadyIncludesCushion = false) => {
+    const cushion = alreadyIncludesCushion ? 0 : Number(state.pricing?.pm_cushion_pct ?? DEFAULT_PRICING.pm_cushion_pct);
     const floorPct = Number(state.pricing?.pm_min_floor_pct ?? DEFAULT_PRICING.pm_min_floor_pct);
     const capPct = Number(state.pricing?.pm_max_cap_pct ?? DEFAULT_PRICING.pm_max_cap_pct);
     return round2(clampNum(Number(rawPct || 0) + cushion, floorPct, capPct));
@@ -154,18 +165,75 @@
     }
 
     const ttlMs = Math.max(5, Number(state.pricing?.fx_cache_minutes ?? 60)) * 60 * 1000;
+    const { vetHour, ymdh } = getVetClock();
+    const startH = Number(state.pricing?.auto_fx_start_hour_vet ?? 8);
+    const endH = Number(state.pricing?.auto_fx_end_hour_vet ?? 20);
+    const inActiveVetWindow = vetHour >= startH && vetHour < endH;
+
+    let cached = null;
     try {
-      const cached = JSON.parse(localStorage.getItem(STORAGE_LIVE_FX) || 'null');
+      cached = JSON.parse(localStorage.getItem(STORAGE_LIVE_FX) || 'null');
       if (cached && cached.euro_bcv > 0 && cached.ts && (Date.now() - cached.ts) < ttlMs) {
-        state.liveFx = {
-          ...cached,
-          live_pm_pct: computeEffectiveLivePmPct(cached.raw_pct)
-        };
+        const pct = cached.raw_pct != null
+          ? computeEffectiveLivePmPct(cached.raw_pct, false)
+          : computeEffectiveLivePmPct(cached.live_pm_pct, true);
+        state.liveFx = { ...cached, live_pm_pct: pct };
         if (state.cart.length) renderBag();
         return;
       }
-    } catch { /* ignore cache parse */ }
+    } catch { cached = null; }
 
+    // 1. Primary automatic hourly cloud feed (updated 8:00 AM - 8:00 PM VET; frozen closing rate overnight)
+    const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+    const remoteFeed = state.pricing?.auto_fx_feed_url || DEFAULT_PRICING.auto_fx_feed_url;
+    const feedCandidates = isLocalHost
+      ? [`data/live_fx.json?h=${ymdh}`]
+      : [remoteFeed ? `${remoteFeed}?h=${ymdh}` : null, `data/live_fx.json?h=${ymdh}`].filter(Boolean);
+
+    for (const feedUrl of feedCandidates) {
+      try {
+        const res = await fetch(feedUrl, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const d = await res.json();
+        const euroBcv = Number(d?.euro_bcv);
+        const rawBase = d?.base_pct != null ? Number(d.base_pct) : null;
+        const feedPm = Number(d?.pm_pct);
+        if (euroBcv > 0 && (rawBase != null || feedPm > 0)) {
+          const livePmPct = rawBase != null
+            ? computeEffectiveLivePmPct(rawBase, false)
+            : computeEffectiveLivePmPct(feedPm, true);
+          const payload = {
+            euro_bcv: euroBcv,
+            raw_pct: rawBase != null ? round2(rawBase) : round2(feedPm),
+            live_pm_pct: livePmPct,
+            updated_vet: d.updated_vet || '',
+            mode: d.mode || 'auto-hourly-vet',
+            ts: Date.now(),
+            updated_at: d.updated_iso || new Date().toISOString()
+          };
+          state.liveFx = payload;
+          try { localStorage.setItem(STORAGE_LIVE_FX, JSON.stringify(payload)); } catch { /* ignore */ }
+          if (state.cart.length) renderBag();
+          return;
+        }
+      } catch { /* try next candidate */ }
+    }
+
+    // 2. Outside 8:00 AM - 8:00 PM VET: hold frozen last cached rate (or static config) — never overnight P2P noise
+    if (!inActiveVetWindow) {
+      if (cached && cached.euro_bcv > 0) {
+        state.liveFx = {
+          ...cached,
+          live_pm_pct: cached.raw_pct != null
+            ? computeEffectiveLivePmPct(cached.raw_pct, false)
+            : computeEffectiveLivePmPct(cached.live_pm_pct, true)
+        };
+        if (state.cart.length) renderBag();
+      }
+      return;
+    }
+
+    // 3. Fallback ONLY if cloud feed fails AND inside 8:00 AM - 8:00 PM VET
     try {
       const epEur = 'https://ve.dolarapi.com/v1/euros/oficial';
       const epRefA = 'https://criptoya.com/api/binancep2p/usdt/ves/1';
@@ -201,12 +269,12 @@
 
       if (euroBcv > 0 && marketRef > 0) {
         const rawPct = round2(((marketRef / euroBcv) - 1) * 100);
-        const livePmPct = computeEffectiveLivePmPct(rawPct);
+        const livePmPct = computeEffectiveLivePmPct(rawPct, false);
         const payload = {
           euro_bcv: euroBcv,
-          ref_buy: marketRef,
           raw_pct: rawPct,
           live_pm_pct: livePmPct,
+          mode: 'live-cors-fallback',
           ts: Date.now(),
           updated_at: new Date().toISOString()
         };
