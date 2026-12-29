@@ -142,8 +142,8 @@
           </div>
           <div class="photo-slot-actions">
             <label class="photo-slot-upload">
-              ${hasPhoto ? 'Cambiar' : 'Subir'}
-              <input type="file" accept="image/*" multiple data-slot-upload="${mode}" data-slot-idx="${idx}" style="display:none;" />
+              <span>${hasPhoto ? 'Cambiar' : '+ Subir'}</span>
+              <input type="file" accept="image/*" multiple data-slot-upload="${mode}" data-slot-idx="${idx}" aria-label="${labels[idx]}" />
             </label>
             <button type="button" class="photo-slot-remove" data-slot-remove="${mode}" data-slot-idx="${idx}" ${hasPhoto ? '' : 'hidden'}>&times; Quitar</button>
           </div>
@@ -519,10 +519,9 @@
         <article class="inv-row ${avail ? '' : 'is-soldout'}" data-id="${p.id}">
           <div class="inv-thumb-col">
             <img src="${esc(primaryImg)}" alt="${esc(p.name)}" class="inv-thumb" id="thumb-${p.id}" loading="lazy" />
-            <label class="photo-replace-btn" title="Reemplazar foto principal desde galería">
-              Cambiar Foto
-              <input type="file" accept="image/*" data-replace-photo="${p.id}" style="display:none;" />
-            </label>
+            <button type="button" class="photo-replace-btn" data-edit-id="${p.id}" title="Gestionar hasta 3 fotos de esta prenda">
+              + Fotos (${imgs.length}/3)
+            </button>
           </div>
           <div>
             <div class="inv-meta-top">${esc(p.sku || '')} &middot; ${esc(p.category_name)}${photoBadge}</div>
@@ -708,6 +707,8 @@
     $('#editDesc').value = p.description || '';
 
     $('#editModal').classList.add('is-open');
+    const modalBox = $('#editModal .edit-modal-box');
+    if (modalBox) modalBox.scrollTop = 0;
   };
 
   const applyEditModalChanges = () => {
