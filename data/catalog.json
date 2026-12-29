@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564973976
+    "saved_at_ms": 1798566322677
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -6153,10 +6153,10 @@
       "description": "Chaleco mocca con bolsillos y cinturon talla M, y negro con bolsillos y cinturón talla L. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: S.",
       "image": "assets/products/vtm_casual_035.jpg",
       "sizes": [
-        "M - Negro",
-        "L",
-        "Mocca y Negro",
-        "M"
+        "M",
+        "- Mocca",
+        "Negro",
+        "L"
       ],
       "colors": [
         {
@@ -6168,16 +6168,30 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Mocca · Talla M - Negro",
+          "label": "Mocca · Talla M",
           "color": "Mocca",
           "color_name": "Mocca",
-          "size": "M - Negro",
+          "size": "M",
           "stock": 1
         },
         {
-          "label": "Talla L",
-          "color": "",
-          "color_name": "Único",
+          "label": "Mocca · Talla - Mocca",
+          "color": "Mocca",
+          "color_name": "Mocca",
+          "size": "- Mocca",
+          "stock": 1
+        },
+        {
+          "label": "Mocca · Talla Negro",
+          "color": "Mocca",
+          "color_name": "Mocca",
+          "size": "Negro",
+          "stock": 1
+        },
+        {
+          "label": "Mocca · Talla L",
+          "color": "Mocca",
+          "color_name": "Mocca",
           "size": "L",
           "stock": 1
         }
@@ -6190,7 +6204,7 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 84,
-      "availability_summary": "Mocca · Talla M - Negro · Talla L"
+      "availability_summary": "Mocca: tallas M, - Mocca, Negro, L"
     },
     {
       "id": 166,
