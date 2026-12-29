@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798564070280
+    "saved_at_ms": 1798564160845
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2571,43 +2571,21 @@
           "hex": "#3B6E4C"
         }
       ],
-      "total_stock": 26,
+      "total_stock": 2,
       "variants": [
-        {
-          "label": "Verde Navidad · Talla S",
-          "color": "Verde Navidad",
-          "color_name": "Verde Navidad",
-          "color_hex": "#3B6E4C",
-          "size": "S",
-          "stock": 5,
-          "sku": "VTM-0042-VERDENAVID-S"
-        },
         {
           "label": "Verde Navidad · Talla M",
           "color": "Verde Navidad",
           "color_name": "Verde Navidad",
-          "color_hex": "#3B6E4C",
           "size": "M",
-          "stock": 2,
-          "sku": "VTM-0042-VERDENAVID-M"
-        },
-        {
-          "label": "Verde Navidad · Talla L",
-          "color": "Verde Navidad",
-          "color_name": "Verde Navidad",
-          "color_hex": "#3B6E4C",
-          "size": "L",
-          "stock": 9,
-          "sku": "VTM-0042-VERDENAVID-L"
+          "stock": 1
         },
         {
           "label": "Verde Navidad · Talla XL",
           "color": "Verde Navidad",
           "color_name": "Verde Navidad",
-          "color_hex": "#3B6E4C",
           "size": "XL",
-          "stock": 10,
-          "sku": "VTM-0042-VERDENAVID-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 40,
@@ -2623,7 +2601,7 @@
       "sort_rank": 30,
       "category": "pijamas",
       "stock": 26,
-      "availability_summary": "Verde Navidad: tallas S, M, L, XL"
+      "availability_summary": "Verde Navidad: tallas M, XL"
     },
     {
       "id": 17,
