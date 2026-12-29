@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798563971326
+    "saved_at_ms": 1798564070280
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2511,43 +2511,21 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 26,
+      "total_stock": 2,
       "variants": [
         {
           "label": "Rojo Navidad · Talla S",
           "color": "Rojo Navidad",
           "color_name": "Rojo Navidad",
-          "color_hex": "#9E1F29",
           "size": "S",
-          "stock": 5,
-          "sku": "VTM-0019-ROJONAVIDA-S"
+          "stock": 1
         },
         {
           "label": "Rojo Navidad · Talla M",
           "color": "Rojo Navidad",
           "color_name": "Rojo Navidad",
-          "color_hex": "#9E1F29",
           "size": "M",
-          "stock": 2,
-          "sku": "VTM-0019-ROJONAVIDA-M"
-        },
-        {
-          "label": "Rojo Navidad · Talla L",
-          "color": "Rojo Navidad",
-          "color_name": "Rojo Navidad",
-          "color_hex": "#9E1F29",
-          "size": "L",
-          "stock": 9,
-          "sku": "VTM-0019-ROJONAVIDA-L"
-        },
-        {
-          "label": "Rojo Navidad · Talla XL",
-          "color": "Rojo Navidad",
-          "color_name": "Rojo Navidad",
-          "color_hex": "#9E1F29",
-          "size": "XL",
-          "stock": 10,
-          "sku": "VTM-0019-ROJONAVIDA-XL"
+          "stock": 1
         }
       ],
       "cashea_usd": 40,
@@ -2563,7 +2541,7 @@
       "sort_rank": 29,
       "category": "pijamas",
       "stock": 26,
-      "availability_summary": "Rojo Navidad: tallas S, M, L, XL"
+      "availability_summary": "Rojo Navidad: tallas S, M"
     },
     {
       "id": 42,
