@@ -12,8 +12,14 @@
   const STORAGE_SHEETS_URL = 'votum_sheets_csv_url';
   const STORAGE_PRICING = 'votum_pricing_config_v4';
   const STORAGE_LIVE_FX = 'votum_live_fx_v1';
+  const SESSION_SHEET = 'votum_boutique_sheet_v1';
+  const SESSION_RESERVE_EXP = 'votum_cart_reserve_exp_v1';
   const PUBLIC_SITE_BASE = 'https://votum.pages.dev';
   const PAGE_SIZE = 24;
+
+  const FINA_BESTSELLERS = new Set([
+    'VTM-0061', 'VTM-0054', 'VTM-0065', 'VTM-0018', 'VTM-0047', 'VTM-0040', 'VTM-0055'
+  ]);
 
   const DEFAULT_PRICING = {
     euro_bcv_rate: 1012.83,
@@ -50,9 +56,18 @@
     cart: [],
     delivery: 'pickup',
     paymentMode: 'divisas',
+    giftWrap: false,
     modalProduct: null,
     modalSize: null,
-    toastTimer: null
+    toastTimer: null,
+    reserveInterval: null,
+    spTimeout: null,
+    spHideTimeout: null,
+    spIndex: 0,
+    spShownCount: 0,
+    spDismissed: false,
+    spCurrentSku: null,
+    pageLoadedAt: Date.now()
   };
 
   /* -------------------- Utilities -------------------- */
@@ -423,9 +438,24 @@
     state.toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2400);
   };
 
+  const getStockCount = (p) => {
+    const raw = p?.total_stock ?? p?.stock ?? p?.fina_stock ?? p?.stock_qty;
+    return raw == null ? 5 : Number(raw);
+  };
+
   const isAvailable = (p) => {
-    if (typeof p.available === 'boolean') return p.available;
-    return Number(p.total_stock ?? 1) > 0;
+    if (typeof p.available === 'boolean') return p.available && getStockCount(p) > 0;
+    return getStockCount(p) > 0;
+  };
+
+  const getScarcityBadge = (p) => {
+    if (!isAvailable(p)) return null;
+    const stock = getStockCount(p);
+    const sku = String(p.sku || '').toUpperCase();
+    if (stock === 1) return { cls: 'is-urgent', text: 'Última disponible' };
+    if (stock === 2 || stock === 3) return { cls: 'is-low', text: `Últimas ${stock} uds` };
+    if (FINA_BESTSELLERS.has(sku) && stock > 3) return { cls: 'is-hot', text: 'Más buscada' };
+    return null;
   };
 
   /* Clean category-specific editorial description (replaces repetitive boilerplate) */
@@ -651,17 +681,14 @@
     renderBag();
   };
 
-  const MUJER_SLUGS = new Set(['blusas-tops-bodys', 'conjuntos-sets', 'vestidos-enterizos', 'jeans-pantalones']);
-
-  /* -------------------- Filtering & Sorting -------------------- */
+  /* -------------------- Filtering & Sorting (5 Strategic Pillars · Sort Rank 1..125) -------------------- */
   const applyFilters = (resetPage = true) => {
     if (resetPage) state.visibleCount = PAGE_SIZE;
 
     const q = norm(state.searchQuery);
     let list = state.products.filter((p) => {
-      if (state.activeCategory === 'mujer') {
-        if (!MUJER_SLUGS.has(p.category_slug)) return false;
-      } else if (state.activeCategory !== 'all' && p.category_slug !== state.activeCategory) {
+      const slug = p.category_slug || p.category;
+      if (state.activeCategory !== 'all' && slug !== state.activeCategory) {
         return false;
       }
       if (state.activeSize !== 'ALL') {
@@ -686,11 +713,7 @@
         list.sort((a, b) => String(a.name).localeCompare(String(b.name), 'es'));
         break;
       default:
-        list.sort((a, b) => {
-          const avDiff = Number(isAvailable(b)) - Number(isAvailable(a));
-          if (avDiff !== 0) return avDiff;
-          return getEditorialRank(a) - getEditorialRank(b);
-        });
+        list.sort((a, b) => (a.sort_rank ?? 999) - (b.sort_rank ?? 999));
     }
 
     state.filtered = list;
@@ -698,43 +721,37 @@
     syncNavActiveState();
   };
 
-  /* -------------------- Rendering: Concise Mobile-First Category Tabs -------------------- */
-  const SHORT_CAT_LABELS = {
-    'votum-sport': 'Deportiva',
-    'pijamas-homewear': 'Pijamas',
-    'accesorios-belleza': 'Accesorios',
-    'bolsos-carteras': 'Bolsos',
-    'calzado-adidas': 'Calzado',
-    'linea-caballero': 'Caballero'
-  };
+  /* -------------------- Rendering: Strategic 5-Pillar Category Tabs -------------------- */
+  const STRATEGIC_TABS = [
+    { slug: 'all', name: 'Todo' },
+    { slug: 'votum-sport', name: 'Votum Sport' },
+    { slug: 'pijamas', name: 'Pijamas' },
+    { slug: 'casual', name: 'Ropa Casual' },
+    { slug: 'deportivo', name: 'Otros Deportivos' },
+    { slug: 'franelas-y-otros', name: 'Franelas y Otros' }
+  ];
 
   const renderCategories = () => {
     const wrap = $('#categoryTabs');
     if (!wrap) return;
 
     const counts = new Map();
-    let mujerCount = 0;
     for (const p of state.products) {
-      counts.set(p.category_slug, (counts.get(p.category_slug) || 0) + 1);
-      if (MUJER_SLUGS.has(p.category_slug)) mujerCount++;
+      const s = p.category_slug || p.category;
+      counts.set(s, (counts.get(s) || 0) + 1);
     }
 
-    const tabs = [
-      { slug: 'all', name: 'Todo', count: state.products.length },
-      { slug: 'votum-sport', name: 'Deportiva', count: counts.get('votum-sport') || 0 },
-      { slug: 'pijamas-homewear', name: 'Pijamas', count: counts.get('pijamas-homewear') || 0 },
-      { slug: 'mujer', name: 'Mujer', count: mujerCount },
-      { slug: 'accesorios-belleza', name: 'Accesorios', count: counts.get('accesorios-belleza') || 0 },
-      { slug: 'bolsos-carteras', name: 'Bolsos', count: counts.get('bolsos-carteras') || 0 },
-      { slug: 'calzado-adidas', name: 'Calzado', count: counts.get('calzado-adidas') || 0 },
-      { slug: 'linea-caballero', name: 'Caballero', count: counts.get('linea-caballero') || 0 }
-    ].filter((t) => t.slug === 'all' || t.count > 0);
+    const tabs = STRATEGIC_TABS.map((t) => ({
+      slug: t.slug,
+      name: t.name,
+      count: t.slug === 'all' ? state.products.length : (counts.get(t.slug) || 0)
+    })).filter((t) => t.slug === 'all' || t.count > 0);
 
     wrap.innerHTML = tabs.map((t) => `
       <button type="button" role="tab" aria-selected="${state.activeCategory === t.slug}"
         class="cat-pill ${state.activeCategory === t.slug ? 'is-active' : ''}"
         data-cat="${esc(t.slug)}">
-        ${esc(SHORT_CAT_LABELS[t.slug] || t.name)}<span class="cat-pill-count tnum">${t.count}</span>
+        ${esc(t.name)}<span class="cat-pill-count tnum">${t.count}</span>
       </button>
     `).join('');
   };
@@ -757,8 +774,14 @@
     const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Única'];
     const title = formatDisplayTitle(p.name);
 
+    const isOwn = Boolean(p.brand_own || p.is_votum_sport);
     const badgeHtml = !avail
       ? `<span class="product-badge-soldout">Agotado</span>`
+      : (isOwn ? `<span class="product-badge-own">Votum Sport</span>` : '');
+
+    const scarcity = getScarcityBadge(p);
+    const scarcityHtml = scarcity
+      ? `<span class="scarcity-pill ${scarcity.cls}">${esc(scarcity.text)}</span>`
       : '';
 
     const quickSizesHtml = avail ? `
@@ -781,6 +804,7 @@
         <div class="product-info">
           <h3 class="product-name">${esc(title)}</h3>
           <span class="product-price tnum">${fmtUSD(p.price_usd)}<span class="price-tag-divisas">Divisas</span></span>
+          ${scarcityHtml}
         </div>
       </article>
     `;
@@ -828,30 +852,95 @@
     }
   };
 
-  /* -------------------- Rendering: Slide-Over Bag & Cross-Sell -------------------- */
+  /* -------------------- Rendering: Slide-Over Bag, 15:00 Timer, Cross-Sell & Sticky Bar -------------------- */
+  const syncReservationTimer = () => {
+    const bar = $('#cartReserveBar');
+    const timerEl = $('#cartReserveTimer');
+    if (state.cart.length === 0) {
+      if (state.reserveInterval) { clearInterval(state.reserveInterval); state.reserveInterval = null; }
+      try { sessionStorage.removeItem(SESSION_RESERVE_EXP); } catch { /* ignore */ }
+      if (bar) bar.hidden = true;
+      return;
+    }
+
+    let expTs = 0;
+    try { expTs = Number(sessionStorage.getItem(SESSION_RESERVE_EXP) || 0); } catch { expTs = 0; }
+    if (!expTs || expTs < Date.now()) {
+      expTs = Date.now() + 15 * 60 * 1000;
+      try { sessionStorage.setItem(SESSION_RESERVE_EXP, String(expTs)); } catch { /* ignore */ }
+    }
+
+    const paint = () => {
+      const leftMs = Math.max(0, expTs - Date.now());
+      const totalSec = Math.ceil(leftMs / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      if (timerEl) timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (leftMs <= 0 && state.reserveInterval) {
+        clearInterval(state.reserveInterval);
+        state.reserveInterval = null;
+      }
+    };
+
+    if (bar) bar.hidden = false;
+    paint();
+    if (!state.reserveInterval) {
+      state.reserveInterval = setInterval(paint, 1000);
+    }
+  };
+
+  const isAnyOverlayOpen = () => Boolean(
+    $('#bagDrawer')?.classList.contains('is-open') ||
+    $('#mobileDrawer')?.classList.contains('is-open') ||
+    $('#productModal')?.classList.contains('is-open') ||
+    !$('#boutiqueSheet')?.hidden
+  );
+
+  const syncFloatingBagBar = () => {
+    const bar = $('#floatingBagBar');
+    const summary = $('#floatingBagSummary');
+    if (!bar || !summary) return;
+    const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+    const { subtotal } = computeTotals();
+    const shouldShow = totalQty > 0 && !isAnyOverlayOpen();
+    bar.hidden = !shouldShow;
+    if (shouldShow) {
+      summary.textContent = `Tu bolsa (${totalQty}) · $${fmtVENum(subtotal)}`;
+    }
+    $('#socialProofToast')?.classList.toggle('has-floating-bar', shouldShow);
+  };
+
   const getCrossSellRecommendations = () => {
     if (!state.products.length) return [];
     const inBagIds = new Set(state.cart.map((i) => i.id));
+    const inBagSkus = new Set(state.cart.map((i) => String(i.sku || '').toUpperCase()));
     const inBagCats = new Set(state.cart.map((i) => i.category_slug));
 
-    // Complementary category priority to lift average ticket (AOV)
-    const priorityCats = ['pijamas-homewear', 'accesorios-belleza', 'votum-sport', 'bolsos-carteras', 'conjuntos-sets'];
-    const preferred = priorityCats.filter((c) => !inBagCats.has(c));
+    const hasSport = inBagCats.has('votum-sport') || inBagCats.has('deportivo');
+    const hasPijama = inBagCats.has('pijamas');
 
-    const candidates = state.products.filter((p) => isAvailable(p) && !inBagIds.has(p.id));
+    let skuOrder;
+    if (hasSport) {
+      skuOrder = ['VTM-0070', 'VTM-0071', 'VTM-0063', 'VTM-0055'];
+    } else if (hasPijama) {
+      skuOrder = ['VTM-0048', 'VTM-0050', 'VTM-0052', 'VTM-0053', 'VTM-0039', 'VTM-0017', 'VTM-0063'];
+    } else {
+      skuOrder = ['VTM-0073', 'VTM-0063', 'VTM-0070', 'VTM-0055'];
+    }
+
     const picks = [];
-
-    for (const cat of preferred) {
-      const match = candidates.find((p) => p.category_slug === cat && p.price_usd >= 8 && p.price_usd <= 45);
-      if (match && !picks.some((x) => x.id === match.id)) {
-        picks.push(match);
+    for (const sku of skuOrder) {
+      if (inBagSkus.has(sku)) continue;
+      const p = findProductByRef(sku);
+      if (p && isAvailable(p) && !inBagIds.has(p.id) && !picks.some((x) => x.id === p.id)) {
+        picks.push(p);
+        if (picks.length >= 2) break;
       }
-      if (picks.length >= 2) break;
     }
 
     if (picks.length < 2) {
-      for (const p of candidates) {
-        if (!inBagCats.has(p.category_slug) && !picks.some((x) => x.id === p.id)) {
+      for (const p of state.products) {
+        if (isAvailable(p) && !inBagIds.has(p.id) && !picks.some((x) => x.id === p.id)) {
           picks.push(p);
           if (picks.length >= 2) break;
         }
@@ -904,6 +993,8 @@
       `;
       if (footer) footer.hidden = true;
       if (crossBlock) crossBlock.hidden = true;
+      syncReservationTimer();
+      syncFloatingBagBar();
       return;
     }
 
@@ -928,7 +1019,7 @@
       </div>
     `).join('');
 
-    // Ticket-Promedio Cross-Sell ("Completa tu look")
+    // Ticket-Promedio Cross-Sell ("Completa tu look" 1-Tap Horizontal Strip)
     const recs = getCrossSellRecommendations();
     if (crossBlock && crossList && recs.length > 0) {
       crossBlock.hidden = false;
@@ -936,10 +1027,12 @@
         const defaultSize = (p.sizes && p.sizes[0]) || 'Única';
         return `
           <div class="cross-sell-item">
-            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="cross-sell-img" />
-            <div>
-              <div class="cross-sell-name">${esc(p.name)}</div>
-              <div class="cross-sell-cat">${esc(p.category_name)} &middot; <span class="tnum">${fmtUSD(p.price_usd)}</span></div>
+            <div class="cross-sell-top">
+              <img src="${esc(p.image)}" alt="${esc(formatDisplayTitle(p.name))}" class="cross-sell-img" />
+              <div>
+                <div class="cross-sell-name">${esc(formatDisplayTitle(p.name))}</div>
+                <div class="cross-sell-cat tnum">${fmtUSD(p.price_usd)}</div>
+              </div>
             </div>
             <button type="button" class="cross-sell-btn" data-cross-add="${p.id}" data-size="${esc(defaultSize)}">+ Agregar</button>
           </div>
@@ -1015,6 +1108,9 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-checked', String(active));
     });
+
+    syncReservationTimer();
+    syncFloatingBagBar();
   };
 
   /* -------------------- WhatsApp Checkout Builder -------------------- */
@@ -1045,6 +1141,9 @@
 
     lines.push('');
     lines.push(`Entrega elegida: *${deliveryNames[state.delivery] || state.delivery}*`);
+    if (state.giftWrap) {
+      lines.push('🎁 Presentación de regalo: Sí (sin costo adicional)');
+    }
 
     if (state.paymentMode === 'divisas') {
       lines.push(`Método de pago: *Divisas — Precio Especial* (${methodsList})`);
@@ -1085,6 +1184,8 @@
 
     $('#modalImg').src = p.image;
     $('#modalImg').alt = formatDisplayTitle(p.name);
+    const ownBadge = $('#modalOwnBadge');
+    if (ownBadge) ownBadge.hidden = !Boolean(p.brand_own || p.is_votum_sport);
     $('#modalTitle').textContent = formatDisplayTitle(p.name);
     $('#modalPrice').innerHTML = `${fmtUSD(p.price_usd)} <span class="price-tag-divisas" style="font-size:10px;">Precio Especial Divisas</span>`;
 
@@ -1095,15 +1196,101 @@
 
     const addBtn = $('#modalAddBtn');
     const avail = isAvailable(p);
+    const stock = getStockCount(p);
+    const urgStrip = $('#modalUrgencyStrip');
+    const urgText = $('#modalUrgencyText');
+    if (urgStrip && urgText) {
+      if (avail && stock > 0 && stock <= 3) {
+        urgStrip.hidden = false;
+        urgText.textContent = stock === 1
+          ? 'Queda solo 1 unidad en tienda — apártala hoy antes de que se agote.'
+          : `Quedan solo ${stock} unidades en tienda — apártala hoy antes de que se agote.`;
+      } else {
+        urgStrip.hidden = true;
+      }
+    }
+
     addBtn.disabled = !avail;
     addBtn.textContent = avail ? 'Agregar a Tu Bolsa' : 'Prenda Agotada';
     addBtn.style.opacity = avail ? '1' : '0.5';
 
     $('#modalWaBtn').href = buildSingleProductWaUrl(p, state.modalSize);
 
+    hideSocialProofToast();
     $('#productModal').classList.add('is-open');
     $('#drawerBackdrop').classList.add('is-open');
     document.body.classList.add('no-scroll');
+    syncFloatingBagBar();
+  };
+
+  /* -------------------- Editorial Social Proof Toast & Luxury Boutique Sheet -------------------- */
+  const SOCIAL_PROOF_ITEMS = [
+    { sku: 'VTM-0061', title: 'Set Mei · Votum Sport', meta: 'Queda 1 unidad en tienda' },
+    { sku: 'VTM-0018', title: 'Pijama Piel de Durazno', meta: 'La más buscada esta semana' },
+    { sku: 'VTM-0054', title: 'Set Indy · Marca Propia', meta: 'Muy solicitado en San Cristóbal' },
+    { sku: 'VTM-0055', title: 'Trip Bag · Logo V', meta: 'Ideal para completar tu look' }
+  ];
+
+  const hideSocialProofToast = () => {
+    const el = $('#socialProofToast');
+    if (!el) return;
+    el.classList.remove('is-visible');
+    clearTimeout(state.spHideTimeout);
+    state.spHideTimeout = setTimeout(() => { el.hidden = true; }, 320);
+  };
+
+  const showSocialProofItem = (force = false) => {
+    if (!force && (state.spDismissed || state.spShownCount >= 4 || isAnyOverlayOpen())) return;
+    const item = SOCIAL_PROOF_ITEMS[state.spIndex % SOCIAL_PROOF_ITEMS.length];
+    const prod = findProductByRef(item.sku);
+    if (!prod || !isAvailable(prod)) return;
+
+    state.spCurrentSku = prod.sku || String(prod.id);
+    const el = $('#socialProofToast');
+    if (!el) return;
+    if ($('#spThumb')) {
+      $('#spThumb').src = prod.image;
+      $('#spThumb').alt = item.title;
+    }
+    if ($('#spTitle')) $('#spTitle').textContent = item.title;
+    if ($('#spMeta')) {
+      const stk = getStockCount(prod);
+      $('#spMeta').textContent = stk === 1 ? 'Queda 1 unidad en tienda' : item.meta;
+    }
+
+    el.hidden = false;
+    syncFloatingBagBar();
+    requestAnimationFrame(() => el.classList.add('is-visible'));
+
+    state.spIndex += 1;
+    state.spShownCount += 1;
+    clearTimeout(state.spHideTimeout);
+    state.spHideTimeout = setTimeout(() => hideSocialProofToast(), 5000);
+  };
+
+  const scheduleSocialProof = () => {
+    clearTimeout(state.spTimeout);
+    if (state.spDismissed || state.spShownCount >= 4) return;
+    const delay = state.spShownCount === 0 ? 12000 : 35000;
+    state.spTimeout = setTimeout(() => {
+      showSocialProofItem(false);
+      scheduleSocialProof();
+    }, delay);
+  };
+
+  const openBoutiqueSheet = (force = false) => {
+    if (!force) {
+      if (state.cart.length > 0 || isAnyOverlayOpen()) return;
+      try { if (sessionStorage.getItem(SESSION_SHEET) === '1') return; } catch { /* ignore */ }
+    }
+    const sheet = $('#boutiqueSheet');
+    if (!sheet) return;
+    try { sessionStorage.setItem(SESSION_SHEET, '1'); } catch { /* ignore */ }
+    hideSocialProofToast();
+    sheet.hidden = false;
+    $('#drawerBackdrop')?.classList.add('is-open');
+    document.body.classList.add('no-scroll');
+    syncFloatingBagBar();
   };
 
   /* -------------------- Drawers & Overlays -------------------- */
@@ -1113,24 +1300,30 @@
     $('#mobileDrawer')?.classList.remove('is-open');
     $('#mobileDrawer')?.setAttribute('aria-hidden', 'true');
     $('#productModal')?.classList.remove('is-open');
+    if ($('#boutiqueSheet')) $('#boutiqueSheet').hidden = true;
     $('#drawerBackdrop')?.classList.remove('is-open');
     document.body.classList.remove('no-scroll');
+    syncFloatingBagBar();
   };
 
   const openBagDrawer = () => {
     closeAllOverlays();
+    hideSocialProofToast();
     $('#bagDrawer')?.classList.add('is-open');
     $('#bagDrawer')?.setAttribute('aria-hidden', 'false');
     $('#drawerBackdrop')?.classList.add('is-open');
     document.body.classList.add('no-scroll');
+    syncFloatingBagBar();
   };
 
   const openMobileNav = () => {
     closeAllOverlays();
+    hideSocialProofToast();
     $('#mobileDrawer')?.classList.add('is-open');
     $('#mobileDrawer')?.setAttribute('aria-hidden', 'false');
     $('#drawerBackdrop')?.classList.add('is-open');
     document.body.classList.add('no-scroll');
+    syncFloatingBagBar();
   };
 
   const jumpToCategory = (slug) => {
@@ -1147,11 +1340,37 @@
   const bindEvents = () => {
     // Header & Overlays
     $('#openBagBtn')?.addEventListener('click', openBagDrawer);
+    $('#floatingBagTrigger')?.addEventListener('click', openBagDrawer);
     $('#closeBagBtn')?.addEventListener('click', closeAllOverlays);
     $('#openMobileNav')?.addEventListener('click', openMobileNav);
     $('#closeMobileNav')?.addEventListener('click', closeAllOverlays);
     $('#closeProductModal')?.addEventListener('click', closeAllOverlays);
+    $('#closeBoutiqueSheet')?.addEventListener('click', closeAllOverlays);
     $('#drawerBackdrop')?.addEventListener('click', closeAllOverlays);
+
+    // Boutique Sheet CTA -> jump straight to Votum Sport (Marca Propia)
+    $('#sheetVotumSportBtn')?.addEventListener('click', () => {
+      closeAllOverlays();
+      jumpToCategory('votum-sport');
+    });
+
+    // Social Proof Toast clicks
+    $('#spCloseBtn')?.addEventListener('click', () => {
+      state.spDismissed = true;
+      clearTimeout(state.spTimeout);
+      hideSocialProofToast();
+    });
+    $('#spCardBtn')?.addEventListener('click', () => {
+      if (state.spCurrentSku) openProductModal(state.spCurrentSku);
+    });
+
+    // Desktop exit-intent (after 8s) & 22s luxury boutique sheet trigger (once/session)
+    document.addEventListener('mouseleave', (e) => {
+      if (window.innerWidth > 820 && e.clientY <= 12 && (Date.now() - state.pageLoadedAt) >= 8000) {
+        openBoutiqueSheet(false);
+      }
+    });
+    setTimeout(() => openBoutiqueSheet(false), 22000);
 
     $('#headerSearchBtn')?.addEventListener('click', () => {
       const input = $('#catalogSearch');
@@ -1327,6 +1546,10 @@
       renderBag();
     });
 
+    $('#giftWrapCheck')?.addEventListener('change', (e) => {
+      state.giftWrap = Boolean(e.target.checked);
+    });
+
     $('#whatsappCheckoutBtn')?.addEventListener('click', openWhatsAppCheckout);
 
     // FAQ Accordion
@@ -1398,8 +1621,9 @@
       applyFilters(true);
       renderBag();
 
-      // Non-blocking 1-hour live FX refresh for Pago Móvil
+      // Non-blocking 1-hour live FX refresh for Pago Móvil & subtle social proof schedule
       refreshLiveFxIfNeeded();
+      scheduleSocialProof();
 
       // Deep-link support: /?prenda=VTM-0035 opens the exact product modal automatically
       const prendaParam = new URLSearchParams(window.location.search).get('prenda');
@@ -1421,7 +1645,7 @@
     }
   };
 
-  /* Public API bridge for modular showcases (e.g., Apple Parallax Set Deconstruction) */
+  /* Public API bridge for conversion testing & external triggers */
   window.VotumStore = {
     addProductBySku: (skuOrId, size, openBag = true) => {
       const prod = findProductByRef(skuOrId);
@@ -1430,7 +1654,9 @@
       if (openBag) openBagDrawer();
       return true;
     },
-    openProduct: (skuOrId) => openProductModal(skuOrId)
+    openProduct: (skuOrId) => openProductModal(skuOrId),
+    triggerProof: () => showSocialProofItem(true),
+    triggerBoutiqueSheet: () => openBoutiqueSheet(true)
   };
 
   document.addEventListener('DOMContentLoaded', init);

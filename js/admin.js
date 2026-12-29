@@ -143,8 +143,17 @@
     $('#statAvg').textContent = `$${avg.toFixed(0)}`;
   };
 
+  const OFFICIAL_CATEGORIES = [
+    { id: 1, slug: 'votum-sport', name: 'Votum Sport', brand_line: 'sport' },
+    { id: 2, slug: 'pijamas', name: 'Pijamas', brand_line: 'store' },
+    { id: 3, slug: 'casual', name: 'Ropa Casual', brand_line: 'store' },
+    { id: 4, slug: 'deportivo', name: 'Otros Deportivos', brand_line: 'sport' },
+    { id: 5, slug: 'franelas-y-otros', name: 'Franelas y Otros', brand_line: 'store' }
+  ];
+
   const populateCategorySelects = () => {
-    const opts = state.categories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
+    const cats = state.categories.length ? state.categories : OFFICIAL_CATEGORIES;
+    const opts = cats.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('');
     $('#adminCatFilter').innerHTML = `<option value="all">Todas las categorías</option>${opts}`;
     $('#addCategory').innerHTML = opts;
     $('#editCategory').innerHTML = opts;
@@ -262,10 +271,14 @@
       sku,
       name,
       slug: norm(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `prenda-${newId}`,
-      category_id: catObj ? catObj.id : 4,
-      category_name: catObj ? catObj.name : 'Blusas, Tops & Bodys',
-      category_slug: catObj ? catObj.slug : 'blusas-tops-bodys',
+      category_id: catObj ? catObj.id : 1,
+      category: catObj ? catObj.slug : 'votum-sport',
+      category_name: catObj ? catObj.name : 'Votum Sport',
+      category_slug: catObj ? catObj.slug : 'votum-sport',
       brand_line: catObj && catObj.brand_line === 'sport' ? 'sport' : 'store',
+      brand_own: Boolean(catObj && catObj.slug === 'votum-sport'),
+      is_votum_sport: Boolean(catObj && catObj.slug === 'votum-sport'),
+      sort_rank: 0,
       price_usd: price,
       cashea_usd: (!Number.isNaN(casheaVal) && casheaVal > 0) ? casheaVal : null,
       compare_price_usd: (!Number.isNaN(compare) && compare > price) ? compare : null,
@@ -339,9 +352,12 @@
     }
     if (catObj) {
       p.category_id = catObj.id;
+      p.category = catObj.slug;
       p.category_name = catObj.name;
       p.category_slug = catObj.slug;
       p.brand_line = catObj.brand_line === 'sport' ? 'sport' : 'store';
+      p.brand_own = catObj.slug === 'votum-sport';
+      p.is_votum_sport = catObj.slug === 'votum-sport';
     }
     p.sizes = getSelectedSizes('#editSizePicker');
     p.description = $('#editDesc').value.trim();

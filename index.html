@@ -95,10 +95,10 @@
           },
           {
             "@type": "Question",
-            "name": "¿Cómo funcionan los envíos y retiros?",
+            "name": "¿Cómo funcionan los envíos, retiros y presentación de regalo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Concreta tu compra por WhatsApp para Retiro en Tienda, Delivery en San Cristóbal (según zona), Envío Nacional por MRW o Zoom, y Envíos a Colombia por Interrapidísimo (2 veces por semana)."
+              "text": "Concreta tu compra por WhatsApp para Retiro en Tienda, Delivery en San Cristóbal (según zona), Envío Nacional por MRW o Zoom, y Envíos a Colombia por Interrapidísimo (2 veces por semana). Presentación de regalo disponible sin costo adicional."
             }
           },
           {
@@ -138,8 +138,9 @@
 
         <nav class="nav-desktop" aria-label="Navegación principal">
           <a href="#coleccion" class="nav-link is-active" data-nav-filter="all">Catálogo</a>
-          <a href="#coleccion" class="nav-link" data-nav-filter="votum-sport">Deportiva</a>
-          <a href="#coleccion" class="nav-link" data-nav-filter="pijamas-homewear">Pijamas</a>
+          <a href="#coleccion" class="nav-link" data-nav-filter="votum-sport">Votum Sport</a>
+          <a href="#coleccion" class="nav-link" data-nav-filter="pijamas">Pijamas</a>
+          <a href="#coleccion" class="nav-link" data-nav-filter="casual">Ropa Casual</a>
           <a href="#boutique" class="nav-link">Tienda</a>
         </nav>
       </div>
@@ -180,7 +181,16 @@
         <div class="container">
           <div class="hero-content">
             <h1 class="display-title hero-title">Votum &middot; <em>Tu hogar de moda</em></h1>
-            <a href="#coleccion" class="btn btn-light">Ver catálogo</a>
+            <div class="hero-actions-row">
+              <a href="#coleccion" class="btn btn-light">Ver catálogo</a>
+              <div class="hero-pillars" aria-label="Pilares Votum">
+                <button type="button" class="hero-pillar-link" data-jump-category="votum-sport">Votum Sport</button>
+                <span aria-hidden="true">&middot;</span>
+                <button type="button" class="hero-pillar-link" data-jump-category="pijamas">Pijamas</button>
+                <span aria-hidden="true">&middot;</span>
+                <button type="button" class="hero-pillar-link" data-jump-category="casual">Ropa Casual</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -213,7 +223,7 @@
 
               <label for="catalogSort" class="sr-only">Ordenar</label>
               <select id="catalogSort" class="sort-select">
-                <option value="featured">Destacadas</option>
+                <option value="featured">Orden Votum</option>
                 <option value="price-asc">Menor precio</option>
                 <option value="price-desc">Mayor precio</option>
               </select>
@@ -265,6 +275,10 @@
               <span class="store-info-icon" aria-hidden="true">📦</span>
               <span>Concreta por WhatsApp: Retiro en Tienda &middot; Delivery San Cristóbal (según zona) &middot; Venezuela (MRW o Zoom) &middot; Colombia por Interrapidísimo (2 veces/semana).</span>
             </div>
+            <div class="store-info-row">
+              <span class="store-info-icon" aria-hidden="true">🎁</span>
+              <span>Presentación de regalo sin costo adicional.</span>
+            </div>
           </div>
 
           <a href="https://wa.me/584221755223?text=Hola%20Votum%2C%20quisiera%20asesor%C3%ADa%20con%20una%20prenda." target="_blank" rel="noopener" class="btn btn-primary">
@@ -296,7 +310,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              Concreta tu pedido por WhatsApp para Retiro en Tienda, Delivery en San Cristóbal (según zona), Envíos Nacionales por MRW o Zoom, y Envíos a Colombia por Interrapidísimo (2 veces por semana).
+              Concreta tu pedido por WhatsApp para Retiro en Tienda, Delivery en San Cristóbal (según zona), Envíos Nacionales por MRW o Zoom, y Envíos a Colombia por Interrapidísimo (2 veces por semana). Presentación de regalo disponible sin costo adicional.
             </div>
           </div>
 
@@ -367,11 +381,11 @@
     </div>
     <nav class="mobile-nav-list">
       <button type="button" data-mobile-cat="all">Todo</button>
-      <button type="button" data-mobile-cat="votum-sport">Deportiva</button>
-      <button type="button" data-mobile-cat="pijamas-homewear">Pijamas</button>
-      <button type="button" data-mobile-cat="mujer">Mujer</button>
-      <button type="button" data-mobile-cat="accesorios-belleza">Accesorios</button>
-      <button type="button" data-mobile-cat="bolsos-carteras">Bolsos</button>
+      <button type="button" data-mobile-cat="votum-sport">Votum Sport</button>
+      <button type="button" data-mobile-cat="pijamas">Pijamas</button>
+      <button type="button" data-mobile-cat="casual">Ropa Casual</button>
+      <button type="button" data-mobile-cat="deportivo">Otros Deportivos</button>
+      <button type="button" data-mobile-cat="franelas-y-otros">Franelas y Otros</button>
       <a href="#boutique" class="mobile-close-link">Tienda y Horario</a>
       <a href="#preguntas" class="mobile-close-link">Preguntas Frecuentes</a>
       <a href="admin.html">Panel de Asesoras</a>
@@ -383,6 +397,12 @@
     <div class="drawer-header">
       <h2 class="drawer-title">Tu Bolsa <span class="tnum" id="drawerBagCount" style="font-size:15px;color:var(--ink-muted);">(0)</span></h2>
       <button type="button" class="icon-close" id="closeBagBtn" aria-label="Cerrar bolsa">&times;</button>
+    </div>
+
+    <!-- Soft-Reservation 15:00 Countdown Bar -->
+    <div class="cart-reserve-bar" id="cartReserveBar" hidden>
+      <span class="reserve-dot" aria-hidden="true"></span>
+      <span>Tu talla queda reservada por <strong class="tnum" id="cartReserveTimer">15:00</strong> &middot; Concreta por WhatsApp para asegurar disponibilidad.</span>
     </div>
 
     <div class="drawer-body">
@@ -454,6 +474,11 @@
         </div>
       </div>
 
+      <label class="gift-wrap-row" for="giftWrapCheck">
+        <input type="checkbox" id="giftWrapCheck" />
+        <span>Presentación de regalo sin costo adicional</span>
+      </label>
+
       <button type="button" class="btn btn-whatsapp" id="whatsappCheckoutBtn">
         Pedir por WhatsApp
       </button>
@@ -468,9 +493,11 @@
         <img id="modalImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Prenda Votum" />
       </div>
       <div class="modal-body">
+        <span class="modal-own-badge" id="modalOwnBadge" hidden>Votum Sport &middot; Marca Propia</span>
         <h2 class="modal-title" id="modalTitle"></h2>
         <div class="modal-price tnum" id="modalPrice"></div>
         <p class="modal-cashea">Pesos (COP), Cashea online y Pago Móvil disponibles.</p>
+        <p class="modal-gift-note">Presentación de regalo disponible sin costo adicional.</p>
 
         <div class="modal-label">
           <span>Talla</span>
@@ -478,10 +505,53 @@
         </div>
         <div class="modal-sizes" id="modalSizes"></div>
 
+        <div class="modal-urgency-strip" id="modalUrgencyStrip" hidden>
+          <span class="urgency-dot" aria-hidden="true"></span>
+          <span id="modalUrgencyText"></span>
+        </div>
+
         <div class="modal-actions">
           <button type="button" class="btn btn-primary" id="modalAddBtn" style="width:100%;">Agregar a Tu Bolsa</button>
           <a href="#" target="_blank" rel="noopener" class="btn btn-outline" id="modalWaBtn" style="width:100%;">Consultar por WhatsApp</a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Sticky Bottom Checkout Bar -->
+  <div class="floating-bag-bar" id="floatingBagBar" hidden>
+    <button type="button" class="floating-bag-inner" id="floatingBagTrigger" aria-label="Finalizar compra en Tu Bolsa">
+      <span class="floating-bag-summary tnum" id="floatingBagSummary">Tu bolsa (0) &middot; $0,00</span>
+      <span class="floating-bag-cta">Finalizar por WhatsApp &rarr;</span>
+    </button>
+  </div>
+
+  <!-- Subtle Editorial Bestseller / Scarcity Toast (Honest FINA Data) -->
+  <aside class="social-proof-toast" id="socialProofToast" role="region" aria-label="Prenda destacada" hidden>
+    <button type="button" class="sp-main" id="spCardBtn">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" class="sp-thumb" id="spThumb" />
+      <span class="sp-copy">
+        <span class="sp-title" id="spTitle"></span>
+        <span class="sp-meta" id="spMeta"></span>
+      </span>
+    </button>
+    <button type="button" class="sp-close" id="spCloseBtn" aria-label="Cerrar aviso">&times;</button>
+  </aside>
+
+  <!-- Smart Luxury Boutique Sheet (Once per session) -->
+  <div class="boutique-sheet" id="boutiqueSheet" role="dialog" aria-modal="true" aria-labelledby="sheetHeading" hidden>
+    <div class="boutique-sheet-card">
+      <button type="button" class="sheet-close" id="closeBoutiqueSheet" aria-label="Cerrar">&times;</button>
+      <span class="eyebrow">Votum Store &amp; Sport &middot; Edición Limitada</span>
+      <h2 class="display-title sheet-title" id="sheetHeading">Las tallas más buscadas vuelan rápido &mdash; <em>aparta tu favorita hoy.</em></h2>
+      <ul class="sheet-highlights">
+        <li>Presentación de regalo sin costo adicional en todos tus pedidos</li>
+        <li>Divisas, Pesos (COP), Pago Móvil o Cashea Online</li>
+        <li>Retiro hoy en Barrio Obrero &middot; MRW/Zoom y Colombia por Interrapidísimo</li>
+      </ul>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-primary" id="sheetVotumSportBtn" style="width:100%;">Ver Votum Sport (Marca Propia)</button>
+        <a href="https://wa.me/584221755223?text=Hola%20Votum%2C%20quisiera%20asesor%C3%ADa%20de%20tallas%20y%20disponibilidad." target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Asesoría directa por WhatsApp</a>
       </div>
     </div>
   </div>
