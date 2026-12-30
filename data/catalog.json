@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798660413204
+    "saved_at_ms": 1798662267241
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -9576,26 +9576,26 @@
           "hex": "#4A2F23"
         }
       ],
-      "total_stock": 1,
+      "total_stock": 0,
       "variants": [
         {
           "label": "Marrón Oscuro · Talla 37",
           "color": "Marrón Oscuro",
           "color_name": "Marrón Oscuro",
           "size": "37",
-          "stock": 1
+          "stock": 0
         },
         {
           "label": "Marrón Oscuro · Talla 38 (1 ud)",
           "color": "Marrón Oscuro",
           "color_name": "Marrón Oscuro",
           "size": "38 (1 ud)",
-          "stock": 1
+          "stock": 0
         }
       ],
       "cashea_usd": 27,
       "in_stock": true,
-      "available": true,
+      "available": false,
       "pago_movil_usd": 22,
       "subcategory_slug": "calzado-adidas",
       "subcategory_name": "Calzado & Pantuflas",
