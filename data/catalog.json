@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798654087657
+    "saved_at_ms": 1798655957600
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -5899,6 +5899,7 @@
       "description": "Disponible en color Blanco. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: UNICA.",
       "image": "assets/products/vtm_casual_027.jpg",
       "sizes": [
+        "Única (1 ud)",
         "Única"
       ],
       "colors": [
@@ -5908,20 +5909,18 @@
         }
       ],
       "stock": 1,
-      "total_stock": 1,
+      "total_stock": 0,
       "variants": [
         {
-          "label": "Blanco · Talla Única",
+          "label": "Blanco · Talla Única (1 ud)",
           "color": "Blanco",
           "color_name": "Blanco",
-          "color_hex": "#FAF8F5",
-          "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0161-BLANCO-NICA"
+          "size": "Única (1 ud)",
+          "stock": 0
         }
       ],
       "in_stock": true,
-      "available": true,
+      "available": false,
       "fina_skus": [
         "FINA-004C03"
       ],
