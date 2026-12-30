@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798649720718
+    "saved_at_ms": 1798649734613
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7051,9 +7051,9 @@
       "sku": "VTM-0034",
       "name": "Suéter Navideño Hoodie Verde Menta",
       "slug": "sueter-navideno-hoodie-verde-menta",
-      "category_id": 3,
-      "category_name": "Ropa Casual",
-      "category_slug": "casual",
+      "category_id": 2,
+      "category_name": "Pijamas",
+      "category_slug": "pijamas",
       "brand_line": "store",
       "whatsapp_collection": "Pijamas",
       "price_usd": 20,
@@ -7065,6 +7065,8 @@
       "description": "Sudadera con capucha en verde menta con ilustración navideña bordada. Tallas S y M.",
       "image": "assets/products_updated/sueter-navideno-hoodie-verde-menta.webp",
       "sizes": [
+        "S",
+        "M",
         "S/M"
       ],
       "colors": [
@@ -7076,18 +7078,22 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Verde · Talla S/M",
+          "label": "Verde · Talla S",
           "color": "Verde",
           "color_name": "Verde",
-          "color_hex": "#4C6E52",
-          "size": "S/M",
-          "stock": 2,
-          "sku": "VTM-0034-VERDE-SM"
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "label": "Verde · Talla M",
+          "color": "Verde",
+          "color_name": "Verde",
+          "size": "M",
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 23.28,
       "cashea_usd": 27,
       "pago_movil_usd": 22,
       "subcategory_slug": "pijamas-homewear",
@@ -7097,9 +7103,12 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 97,
-      "category": "casual",
+      "category": "pijamas",
       "stock": 2,
-      "availability_summary": "Verde · Talla S/M"
+      "availability_summary": "Verde talla S/M",
+      "images": [
+        "assets/products_updated/sueter-navideno-hoodie-verde-menta.webp"
+      ]
     },
     {
       "id": 93,
