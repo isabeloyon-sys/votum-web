@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798643061529
+    "saved_at_ms": 1798649710095
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -6923,10 +6923,10 @@
       "sku": "VTM-0097",
       "name": "Set Comfy Azul Bebé",
       "slug": "set-comfy-azul-bebe",
-      "category_id": 3,
-      "category_name": "Ropa Casual",
-      "category_slug": "casual",
-      "brand_line": "store",
+      "category_id": 4,
+      "category_name": "Otros Deportivos",
+      "category_slug": "deportivo",
+      "brand_line": "sport",
       "whatsapp_collection": "Ropa Casual",
       "price_usd": 40,
       "compare_price_usd": null,
@@ -6937,6 +6937,8 @@
       "description": "Conjunto comfy tejido acanalado de suéter crop y pantalón relajado. Azul bebé talla S/M.",
       "image": "assets/products_updated/set-comfy-azul-bebe.webp",
       "sizes": [
+        "S",
+        "M",
         "S/M"
       ],
       "colors": [
@@ -6948,18 +6950,22 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Azul Bebé · Talla S/M",
+          "label": "Azul Bebé · Talla S",
           "color": "Azul Bebé",
           "color_name": "Azul Bebé",
-          "color_hex": "#A8C6DF",
-          "size": "S/M",
-          "stock": 1,
-          "sku": "VTM-0097-AZULBEBE-SM"
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "label": "Azul Bebé · Talla M",
+          "color": "Azul Bebé",
+          "color_name": "Azul Bebé",
+          "size": "M",
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 45.69,
       "cashea_usd": 53,
       "pago_movil_usd": 44,
       "subcategory_slug": "conjuntos-sets",
@@ -6969,9 +6975,12 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 95,
-      "category": "casual",
+      "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Azul Bebé · Talla S/M"
+      "availability_summary": "Azul Bebé talla S/M",
+      "images": [
+        "assets/products_updated/set-comfy-azul-bebe.webp"
+      ]
     },
     {
       "id": 27,
