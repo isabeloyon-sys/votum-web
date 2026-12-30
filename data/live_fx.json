@@ -1,12 +1,12 @@
 {
   "euro_bcv": 1014.43,
   "cop_rate": 3500,
-  "pm_pct": 9,
-  "base_pct": 9.23,
+  "pm_pct": 10,
+  "base_pct": 9.61,
   "cushion_pct": 0.0,
   "clarity_project_id": "",
   "schedule_vet": "08:00-20:00 VET",
-  "updated_vet": "2026-12-30 08:46 VET",
-  "updated_iso": "2026-12-30T12:46:52+00:00",
+  "updated_vet": "2026-12-30 09:55 VET",
+  "updated_iso": "2026-12-30T13:55:20+00:00",
   "mode": "auto-hourly-vet"
 }
