@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798650570981
+    "saved_at_ms": 1798651340769
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -9750,7 +9750,7 @@
       "category_id": 5,
       "category_name": "Accesorios",
       "category_slug": "accesorios",
-      "brand_line": "both",
+      "brand_line": "store",
       "whatsapp_collection": "Pijamas",
       "price_usd": 20,
       "compare_price_usd": null,
@@ -9761,7 +9761,8 @@
       "description": "Pantuflas mullidas tipo borrego crema con corazones rojos tejidos y suela gruesa. Número 38-39.",
       "image": "assets/products_updated/pantuflas-corazones-rojos-38-39.webp",
       "sizes": [
-        "Única"
+        "38",
+        "39"
       ],
       "colors": [
         {
@@ -9772,18 +9773,22 @@
       "total_stock": 7,
       "variants": [
         {
-          "label": "Crema · Talla Única",
+          "label": "Crema · Talla 38",
           "color": "Crema",
           "color_name": "Crema",
-          "color_hex": "#EFE8DF",
-          "size": "Única",
-          "stock": 7,
-          "sku": "VTM-0048-CREMA-NICA"
+          "size": "38",
+          "stock": 4
+        },
+        {
+          "label": "Crema · Talla 39",
+          "color": "Crema",
+          "color_name": "Crema",
+          "size": "39",
+          "stock": 3
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 23.28,
       "cashea_usd": 27,
       "pago_movil_usd": 22,
       "subcategory_slug": "calzado-adidas",
@@ -9795,7 +9800,10 @@
       "sort_rank": 139,
       "category": "accesorios",
       "stock": 7,
-      "availability_summary": "Crema · Talla Única (7 uds)"
+      "availability_summary": "Crema · Talla 38,39",
+      "images": [
+        "assets/products_updated/pantuflas-corazones-rojos-38-39.webp"
+      ]
     },
     {
       "id": 50,
