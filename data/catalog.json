@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798650427641
+    "saved_at_ms": 1798650536992
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7951,7 +7951,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Set deportivo Green Fit de top y falda-short fluida. Color disponible: Turquesa.",
-      "image": "assets/products_updated/set-falda-short-green-fit.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-falda-short-green-fit-1-1798650535002.jpg",
       "sizes": [
         "Única"
       ],
@@ -7964,16 +7964,13 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Turquesa · Talla Única",
+          "label": "Turquesa",
           "color": "Turquesa",
           "color_name": "Turquesa",
-          "color_hex": "#3CA6A6",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0084-TURQUESA-NICA"
+          "stock": 1
         }
       ],
-      "cashea_base_usd": 26.72,
       "cashea_usd": 31,
       "pago_movil_usd": 25.3,
       "subcategory_slug": "votum-sport",
@@ -7985,9 +7982,12 @@
       "sort_rank": 111,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Turquesa · Talla Única (1 ud)",
+      "availability_summary": "Turquesa",
       "in_stock": true,
-      "available": true
+      "available": true,
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-falda-short-green-fit-1-1798650535002.jpg"
+      ]
     },
     {
       "id": 87,
