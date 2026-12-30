@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798641610287
+    "saved_at_ms": 1798641869199
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -8726,40 +8726,17 @@
           "label": "Rojo · Talla S",
           "color": "Rojo",
           "color_name": "Rojo",
-          "color_hex": "#B8252E",
           "size": "S",
-          "stock": 5,
-          "sku": "VTM-0106-ROJO-S"
-        },
-        {
-          "label": "Rojo · Talla M",
-          "color": "Rojo",
-          "color_name": "Rojo",
-          "color_hex": "#B8252E",
-          "size": "M",
-          "stock": 5,
-          "sku": "VTM-0106-ROJO-M"
-        },
-        {
-          "label": "Verde · Talla S",
-          "color": "Verde",
-          "color_name": "Verde",
-          "color_hex": "#4C6E52",
-          "size": "S",
-          "stock": 5,
-          "sku": "VTM-0106-VERDE-S"
+          "stock": 10
         },
         {
           "label": "Verde · Talla M",
           "color": "Verde",
           "color_name": "Verde",
-          "color_hex": "#4C6E52",
           "size": "M",
-          "stock": 5,
-          "sku": "VTM-0106-VERDE-M"
+          "stock": 10
         }
       ],
-      "cashea_base_usd": 28.45,
       "cashea_usd": 33,
       "pago_movil_usd": 27.5,
       "subcategory_slug": "votum-sport",
@@ -8771,9 +8748,12 @@
       "sort_rank": 124,
       "category": "deportivo",
       "stock": 20,
-      "availability_summary": "Rojo tallas S, M · Verde tallas S, M",
+      "availability_summary": "Rojo tallas S · Verde tallas, M",
       "in_stock": true,
-      "available": true
+      "available": true,
+      "images": [
+        "assets/products_updated/enterizo-sport-compresion.webp"
+      ]
     },
     {
       "id": 116,
