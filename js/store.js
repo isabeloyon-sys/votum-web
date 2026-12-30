@@ -1927,7 +1927,7 @@
   const HERO_ACTS = [
     {
       indexLabel: '01 / 03',
-      eyebrow: 'Marca Propia · Logo V',
+      eyebrow: 'Marca Propia',
       titleHtml: 'Votum <em>Sport</em>',
       sub: 'Control de abdomen y caderas · Comodidad y seguridad para acompañarte en el gym y todo tu día.',
       scarcity: 'Ediciones limitadas · Pocas unidades por talla',
@@ -1936,7 +1936,7 @@
     },
     {
       indexLabel: '02 / 03',
-      eyebrow: 'Regalo sin costo · Post parto y post operatorio',
+      eyebrow: 'Pijamas para cualquier ocasión · Presentación de regalo · Aptas para post parto y post operatorios',
       titleHtml: 'Pijamas <em>para Dama</em>',
       sub: 'Elástica suave tiro alto y tela gentil con tu piel · Presentación de regalo sin costo adicional.',
       scarcity: 'Las más buscadas en tienda · Pocas unidades por talla',

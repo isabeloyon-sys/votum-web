@@ -374,9 +374,11 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 .hero-act-eyebrow {
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  line-height: 1.5;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
   color: var(--mocha);
+  max-width: 52ch;
   margin-bottom: 14px;
 }
 
@@ -2269,8 +2271,10 @@ body.has-sticky-bag .floating-wa {
 
   .hero-act-eyebrow {
     font-size: 9.5px;
+    line-height: 1.45;
+    letter-spacing: 0.13em;
     color: var(--sand);
-    margin-bottom: 6px;
+    margin-bottom: 7px;
   }
 
   .hero-act-title {
