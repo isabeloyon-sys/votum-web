@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798641907438
+    "saved_at_ms": 1798642536335
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -9192,6 +9192,7 @@
       "description": "Legging deportivo seamless con efecto realce y cintura alta moldeadora. Talla S.",
       "image": "assets/products_updated/legging-seamless.webp",
       "sizes": [
+        "Única",
         "S"
       ],
       "colors": [
@@ -9203,16 +9204,20 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Verde Oliva · Talla S",
+          "label": "Verde Oliva",
           "color": "Verde Oliva",
           "color_name": "Verde Oliva",
-          "color_hex": "#55613B",
+          "size": "Única",
+          "stock": 1
+        },
+        {
+          "label": "Fucsia · Talla S",
+          "color": "Fucsia",
+          "color_name": "Fucsia",
           "size": "S",
-          "stock": 2,
-          "sku": "VTM-0088-VERDEOLIVA-S"
+          "stock": 1
         }
       ],
-      "cashea_base_usd": 18.1,
       "cashea_usd": 21,
       "pago_movil_usd": 17.6,
       "subcategory_slug": "votum-sport",
@@ -9224,9 +9229,12 @@
       "sort_rank": 131,
       "category": "deportivo",
       "stock": 2,
-      "availability_summary": "Verde Oliva · Talla S",
+      "availability_summary": "Verde Oliva · Fucsia Talla S",
       "in_stock": true,
-      "available": true
+      "available": true,
+      "images": [
+        "assets/products_updated/legging-seamless.webp"
+      ]
     },
     {
       "id": 110,
