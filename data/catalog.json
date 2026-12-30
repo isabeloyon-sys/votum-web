@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798659608971
+    "saved_at_ms": 1798659839676
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3775,7 +3775,7 @@
       "badge_style": "mocha",
       "is_featured": true,
       "description": "Corte recto estampado. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: 3, 5, 7, 11.",
-      "image": "assets/products/vtm_casual_018.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-straight-estampado-1-1798659835710.jpg",
       "sizes": [
         "3",
         "5",
@@ -3795,37 +3795,29 @@
           "label": "Denim Estampado · Talla 3",
           "color": "Denim Estampado",
           "color_name": "Denim Estampado",
-          "color_hex": "#3E5F8A",
           "size": "3",
-          "stock": 1,
-          "sku": "VTM-0131-DENIMESTAM-3"
+          "stock": 2
         },
         {
           "label": "Denim Estampado · Talla 5",
           "color": "Denim Estampado",
           "color_name": "Denim Estampado",
-          "color_hex": "#3E5F8A",
           "size": "5",
-          "stock": 1,
-          "sku": "VTM-0131-DENIMESTAM-5"
+          "stock": 2
         },
         {
           "label": "Denim Estampado · Talla 7",
           "color": "Denim Estampado",
           "color_name": "Denim Estampado",
-          "color_hex": "#3E5F8A",
           "size": "7",
-          "stock": 3,
-          "sku": "VTM-0131-DENIMESTAM-7"
+          "stock": 2
         },
         {
           "label": "Denim Estampado · Talla 11",
           "color": "Denim Estampado",
           "color_name": "Denim Estampado",
-          "color_hex": "#3E5F8A",
           "size": "11",
-          "stock": 2,
-          "sku": "VTM-0131-DENIMESTAM-11"
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -3836,7 +3828,11 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 50,
-      "availability_summary": "Denim Estampado: tallas 3, 5, 7, 11"
+      "availability_summary": "Denim Estampado: tallas 3, 5, 7, 11",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-straight-estampado-1-1798659835710.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-straight-estampado-2-1798659838042.jpg"
+      ]
     },
     {
       "id": 132,
