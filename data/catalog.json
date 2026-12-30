@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798643041828
+    "saved_at_ms": 1798643061529
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -9568,9 +9568,9 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Agotado temporalmente",
-          "color": "Agotado temporalmente",
-          "color_name": "Agotado temporalmente",
+          "label": "Talla Única",
+          "color": "",
+          "color_name": "Único",
           "size": "Única",
           "stock": 1
         }
@@ -9588,7 +9588,7 @@
       "sort_rank": 136,
       "category": "deportivo",
       "stock": 0,
-      "availability_summary": "Agotado temporalmente",
+      "availability_summary": "Talla Unica",
       "images": [
         "assets/products_updated/top-babalu-fit-rosa-neon.webp"
       ]
