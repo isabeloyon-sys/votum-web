@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798642585019
+    "saved_at_ms": 1798642873487
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -9576,17 +9576,27 @@
       "is_featured": false,
       "description": "Top deportivo Babalú Fit de soporte medio-alto en tela suave. Color Rosa neón, talla Única.",
       "image": "assets/products_updated/top-babalu-fit-rosa-neon.webp",
-      "sizes": [],
+      "sizes": [
+        "Única"
+      ],
       "colors": [
         {
           "name": "Rosa Neón",
           "hex": "#FF5C8D"
         }
       ],
-      "total_stock": 0,
-      "variants": [],
+      "total_stock": 5,
+      "variants": [
+        {
+          "label": "Agotado temporalmente",
+          "color": "Agotado temporalmente",
+          "color_name": "Agotado temporalmente",
+          "size": "Única",
+          "stock": 5
+        }
+      ],
       "in_stock": false,
-      "available": false,
+      "available": true,
       "cashea_base_usd": 23.28,
       "cashea_usd": 27,
       "pago_movil_usd": 22,
