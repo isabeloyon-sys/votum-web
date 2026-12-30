@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798660380345
+    "saved_at_ms": 1798660398529
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4173,7 +4173,6 @@
       "price_usd": 36,
       "compare_price_usd": null,
       "currency": "USD",
-      "cashea_base_usd": 41.38,
       "cashea_usd": 48,
       "pago_movil_usd": 39.6,
       "iva_pct": 16,
@@ -4200,28 +4199,22 @@
           "label": "Denim Claro · Talla 7",
           "color": "Denim Claro",
           "color_name": "Denim Claro",
-          "color_hex": "#8AA8C7",
           "size": "7",
-          "stock": 2,
-          "sku": "VTM-0136-DENIMCLARO-7"
+          "stock": 2
         },
         {
           "label": "Denim Claro · Talla 9",
           "color": "Denim Claro",
           "color_name": "Denim Claro",
-          "color_hex": "#8AA8C7",
           "size": "9",
-          "stock": 1,
-          "sku": "VTM-0136-DENIMCLARO-9"
+          "stock": 1
         },
         {
           "label": "Denim Claro · Talla 13",
           "color": "Denim Claro",
           "color_name": "Denim Claro",
-          "color_hex": "#8AA8C7",
           "size": "13",
-          "stock": 1,
-          "sku": "VTM-0136-DENIMCLARO-13"
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -4232,7 +4225,12 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 55,
-      "availability_summary": "Denim Claro: tallas 7, 9, 13"
+      "availability_summary": "Denim Claro: tallas 7, 9, 13",
+      "images": [
+        "assets/products/vtm_casual_013.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-balloon-claro-popsugar-ajuste-cintura-2-1798660395414.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-balloon-claro-popsugar-ajuste-cintura-3-1798660396932.jpg"
+      ]
     },
     {
       "id": 137,
