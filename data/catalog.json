@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798658911649
+    "saved_at_ms": 1798659490912
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3615,7 +3615,7 @@
       "badge_style": "mocha",
       "is_featured": true,
       "description": "Lavado oscuro con cinturón. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: 9, 11, 13.",
-      "image": "assets/products/vtm_casual_016.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-con-cinturon-1-1798659487679.jpg",
       "sizes": [
         "9",
         "11",
@@ -3634,28 +3634,22 @@
           "label": "Denim · Talla 9",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "9",
-          "stock": 1,
-          "sku": "VTM-0129-DENIM-9"
+          "stock": 1
         },
         {
           "label": "Denim · Talla 11",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "11",
-          "stock": 1,
-          "sku": "VTM-0129-DENIM-11"
+          "stock": 1
         },
         {
           "label": "Denim · Talla 13",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "13",
-          "stock": 1,
-          "sku": "VTM-0129-DENIM-13"
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -3666,7 +3660,11 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 48,
-      "availability_summary": "Denim: tallas 9, 11, 13"
+      "availability_summary": "Denim: tallas 9, 11, 13",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-con-cinturon-1-1798659487679.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-baggy-con-cinturon-2-1798659489574.jpg"
+      ]
     },
     {
       "id": 130,
