@@ -2,7 +2,7 @@
   "meta": {
     "generated_at": "2026-12-30",
     "source": "Votum Store & Sport — Catálogo Oficial Unificado (8 Categorías Limpias · 183 Prendas Verificadas: WhatsApp Business + FINA Live In-Stock Ropa Casual Los Ángeles + Luxury Carteras + Drive HD)",
-    "total_products": 183,
+    "total_products": 182,
     "total_categories": 8,
     "currency": "USD",
     "fina_last_sync_utc": "2026-12-28T20:33:42.803023+00:00",
@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798658888022
+    "saved_at_ms": 1798658911649
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4663,65 +4663,6 @@
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 61,
       "availability_summary": "Verde: tallas M, L"
-    },
-    {
-      "id": 143,
-      "sku": "VTM-0143",
-      "name": "Set Evas Verde Lino",
-      "slug": "set-evas-verde-lino",
-      "category_id": 3,
-      "category": "casual",
-      "category_slug": "casual",
-      "category_name": "Ropa Casual",
-      "subcategory_slug": "sets-casuales",
-      "subcategory_name": "Sets Casuales",
-      "brand_line": "store",
-      "brand_own": false,
-      "is_votum_sport": false,
-      "whatsapp_collection": "Ropa Casual Los Ángeles",
-      "price_usd": 40,
-      "compare_price_usd": null,
-      "currency": "USD",
-      "cashea_base_usd": 45.69,
-      "cashea_usd": 53,
-      "pago_movil_usd": 44,
-      "iva_pct": 16,
-      "badge": "Importada · Los Ángeles",
-      "badge_style": "mocha",
-      "is_featured": true,
-      "description": "Set 2 piezas verde oliva talla L. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: L.",
-      "image": "assets/products/vtm_casual_051.jpg",
-      "sizes": [
-        "L"
-      ],
-      "colors": [
-        {
-          "name": "Verde",
-          "hex": "#4C6E52"
-        }
-      ],
-      "stock": 1,
-      "total_stock": 1,
-      "variants": [
-        {
-          "label": "Verde · Talla L",
-          "color": "Verde",
-          "color_name": "Verde",
-          "color_hex": "#4C6E52",
-          "size": "L",
-          "stock": 1,
-          "sku": "VTM-0143-VERDE-L"
-        }
-      ],
-      "in_stock": true,
-      "available": true,
-      "fina_skus": [
-        "FINA-56CC6A"
-      ],
-      "merch_tier": 3,
-      "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
-      "sort_rank": 62,
-      "availability_summary": "Verde · Talla L"
     },
     {
       "id": 144,
