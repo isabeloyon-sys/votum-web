@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798659490912
+    "saved_at_ms": 1798659608971
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3691,7 +3691,7 @@
       "badge_style": "mocha",
       "is_featured": true,
       "description": "Incluye cinturón. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: 1, 5, 7, 9.",
-      "image": "assets/products/vtm_casual_015.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-balloon-con-cinturon-most-wanted-1-1798659605656.jpg",
       "sizes": [
         "1",
         "5",
@@ -3711,37 +3711,29 @@
           "label": "Denim · Talla 1",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "1",
-          "stock": 1,
-          "sku": "VTM-0130-DENIM-1"
+          "stock": 2
         },
         {
           "label": "Denim · Talla 5",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "5",
-          "stock": 1,
-          "sku": "VTM-0130-DENIM-5"
+          "stock": 1
         },
         {
           "label": "Denim · Talla 7",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "7",
-          "stock": 1,
-          "sku": "VTM-0130-DENIM-7"
+          "stock": 1
         },
         {
           "label": "Denim · Talla 9",
           "color": "Denim",
           "color_name": "Denim",
-          "color_hex": "#4C6A8C",
           "size": "9",
-          "stock": 2,
-          "sku": "VTM-0130-DENIM-9"
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -3752,7 +3744,11 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 49,
-      "availability_summary": "Denim: tallas 1, 5, 7, 9"
+      "availability_summary": "Denim: tallas 1, 5, 7, 9",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-balloon-con-cinturon-most-wanted-1-1798659605656.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-balloon-con-cinturon-most-wanted-2-1798659607723.jpg"
+      ]
     },
     {
       "id": 131,
