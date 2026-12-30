@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-29",
+    "generated_at": "2026-12-30",
     "source": "Votum Store & Sport — Catálogo Oficial Unificado (8 Categorías Limpias · 183 Prendas Verificadas: WhatsApp Business + FINA Live In-Stock Ropa Casual Los Ángeles + Luxury Carteras + Drive HD)",
     "total_products": 184,
     "total_categories": 8,
@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798584464083
+    "saved_at_ms": 1798641610287
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -173,7 +173,7 @@
       "name": "Votum Sport",
       "brand_line": "sport",
       "merch_tier": 1,
-      "description": "Marca propia Votum Sport: sets de alta compresión, enterizos, vestidos tenis, chaquetas, tops y buzos.",
+      "description": "Marca propia Votum Sport con logo V: sets de alta compresión, enterizos, vestidos tenis, chaquetas, tops y buzos.",
       "product_count": 19
     },
     {
@@ -8582,7 +8582,8 @@
       "image": "assets/products_updated/pantalones-tenfit-flare.webp",
       "sizes": [
         "S",
-        "M"
+        "M",
+        "Verde oliva"
       ],
       "colors": [
         {
@@ -8596,24 +8597,26 @@
           "label": "Rosa · Talla S",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
           "size": "S",
-          "stock": 1,
-          "sku": "VTM-0108-ROSA-S"
+          "stock": 1
         },
         {
           "label": "Rosa · Talla M",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
           "size": "M",
-          "stock": 1,
-          "sku": "VTM-0108-ROSA-M"
+          "stock": 1
+        },
+        {
+          "label": "Rosa · Talla Verde oliva",
+          "color": "Rosa",
+          "color_name": "Rosa",
+          "size": "Verde oliva",
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 30.17,
       "cashea_usd": 35,
       "pago_movil_usd": 28.6,
       "subcategory_slug": "votum-sport",
@@ -8625,7 +8628,10 @@
       "sort_rank": 122,
       "category": "deportivo",
       "stock": 2,
-      "availability_summary": "Rosa: tallas S, M"
+      "availability_summary": "Rosa tallas S, M, Verde oliva",
+      "images": [
+        "assets/products_updated/pantalones-tenfit-flare.webp"
+      ]
     },
     {
       "id": 86,
