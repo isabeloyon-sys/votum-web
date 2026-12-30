@@ -2,7 +2,7 @@
   "meta": {
     "generated_at": "2026-12-30",
     "source": "Votum Store & Sport — Catálogo Oficial Unificado (8 Categorías Limpias · 183 Prendas Verificadas: WhatsApp Business + FINA Live In-Stock Ropa Casual Los Ángeles + Luxury Carteras + Drive HD)",
-    "total_products": 184,
+    "total_products": 183,
     "total_categories": 8,
     "currency": "USD",
     "fina_last_sync_utc": "2026-12-28T20:33:42.803023+00:00",
@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798655972283
+    "saved_at_ms": 1798658888022
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -354,54 +354,6 @@
     }
   ],
   "products": [
-    {
-      "id": 184,
-      "sku": "VTM-0184",
-      "name": "Blusa manga larga",
-      "slug": "blusa-manga-larga",
-      "category_id": 3,
-      "category": "casual",
-      "category_name": "Ropa Casual",
-      "category_slug": "casual",
-      "brand_line": "store",
-      "brand_own": false,
-      "is_votum_sport": false,
-      "sort_rank": 0,
-      "price_usd": 25,
-      "cashea_usd": 33,
-      "compare_price_usd": null,
-      "currency": "USD",
-      "badge": null,
-      "badge_style": "mocha",
-      "is_featured": true,
-      "description": "Blusa manga larga. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: M.",
-      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/blusa-manga-larga-1-1798582943432.jpg",
-      "images": [
-        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/blusa-manga-larga-1-1798582943432.jpg",
-        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/blusa-manga-larga-2-1798582945230.jpg"
-      ],
-      "sizes": [
-        "M"
-      ],
-      "variants": [
-        {
-          "label": "Terracota suave · Talla M",
-          "color": "Terracota suave",
-          "color_name": "Terracota suave",
-          "size": "M",
-          "stock": 1
-        }
-      ],
-      "availability_summary": "Terracota suave talla M",
-      "colors": [
-        {
-          "name": "Único",
-          "hex": "#6A493A"
-        }
-      ],
-      "total_stock": 1,
-      "available": true
-    },
     {
       "id": 61,
       "sku": "VTM-0061",
