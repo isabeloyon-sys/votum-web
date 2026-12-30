@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798659998594
+    "saved_at_ms": 1798660023975
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4072,7 +4072,11 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 53,
-      "availability_summary": "Denim: tallas 3, 5, 7, 9, 11, 13"
+      "availability_summary": "Denim: tallas 3, 5, 7, 9, 11, 13",
+      "images": [
+        "assets/products/vtm_casual_024.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-wide-leg-most-wanted-2-1798660022477.jpg"
+      ]
     },
     {
       "id": 135,
