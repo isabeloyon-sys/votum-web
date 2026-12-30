@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798649710095
+    "saved_at_ms": 1798649720718
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -6987,9 +6987,9 @@
       "sku": "VTM-0027",
       "name": "Suéter Navideño Merry Christmas Rosa",
       "slug": "sueter-navideno-merry-christmas-rosa",
-      "category_id": 3,
-      "category_name": "Ropa Casual",
-      "category_slug": "casual",
+      "category_id": 2,
+      "category_name": "Pijamas",
+      "category_slug": "pijamas",
       "brand_line": "store",
       "whatsapp_collection": "Pijamas",
       "price_usd": 20,
@@ -7001,6 +7001,8 @@
       "description": "Suéter navideño afelpado en rosa palo con bordado Merry Christmas. Talla S/M.",
       "image": "assets/products_updated/sueter-navideno-merry-christmas-rosa.webp",
       "sizes": [
+        "S",
+        "M",
         "S/M"
       ],
       "colors": [
@@ -7012,18 +7014,22 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Rosa · Talla S/M",
+          "label": "Rosa · Talla S",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
-          "size": "S/M",
-          "stock": 2,
-          "sku": "VTM-0027-ROSA-SM"
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "label": "Rosa · Talla M",
+          "color": "Rosa",
+          "color_name": "Rosa",
+          "size": "M",
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 23.28,
       "cashea_usd": 27,
       "pago_movil_usd": 22,
       "subcategory_slug": "pijamas-homewear",
@@ -7033,9 +7039,12 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 96,
-      "category": "casual",
+      "category": "pijamas",
       "stock": 2,
-      "availability_summary": "Rosa · Talla S/M"
+      "availability_summary": "Rosa talla S/M",
+      "images": [
+        "assets/products_updated/sueter-navideno-merry-christmas-rosa.webp"
+      ]
     },
     {
       "id": 34,
