@@ -820,7 +820,7 @@
 
   const CATEGORY_VALUE_COPY = {
     all: '<strong>Marca Propia Votum Sport</strong> (control de abdomen y caderas) &middot; <strong>Pijamas</strong> (ideales para regalo, post parto y post operatorio) &middot; <strong>Ropa Casual</strong> importada de Los Ángeles.',
-    'votum-sport': '<strong>Marca Propia · Logo V</strong> — Excelente calidad con control de abdomen y caderas &middot; Comodidad y seguridad para acompañarte en el gym y durante todo tu día.',
+    'votum-sport': '<strong>Marca Propia</strong> — Excelente calidad con control de abdomen y caderas &middot; Comodidad y seguridad para acompañarte en el gym y durante todo tu día.',
     deportivo: 'Excelente calidad con control de abdomen y caderas &middot; Comodidad y seguridad para acompañarte en el gym y durante todo tu día.',
     pijamas: 'Elástica suave tiro alto y tela gentil con tu piel &middot; El regalo perfecto (presentación sin costo) y recomendadas para post parto y post operatorio.',
     casual: 'Moda femenina importada de Los Ángeles &middot; Excelente calidad en jeans, bodies, vestidos, blusas y sets.',
@@ -833,7 +833,7 @@
   const getModalValueNote = (p) => {
     const slug = p.category_slug || p.category || '';
     if (p.brand_own && slug === 'votum-sport') {
-      return 'Marca Propia · Logo V — Control de abdomen y caderas, comodidad y seguridad para el gym y todo tu día.';
+      return 'Marca Propia — Control de abdomen y caderas, comodidad y seguridad para el gym y todo tu día.';
     }
     if (slug === 'deportivo') {
       return 'Excelente calidad con control de abdomen y caderas · Comodidad y seguridad para el gym y todo tu día.';
@@ -1538,7 +1538,7 @@
     { sku: 'VTM-0061', title: 'Set Mei · Votum Sport', meta: 'Queda 1 unidad en tienda' },
     { sku: 'VTM-0018', title: 'Pijama Piel de Durazno', meta: 'La más buscada esta semana' },
     { sku: 'VTM-0054', title: 'Set Indy · Marca Propia', meta: 'Muy solicitado en San Cristóbal' },
-    { sku: 'VTM-0055', title: 'Trip Bag · Logo V', meta: 'Ideal para completar tu look' }
+    { sku: 'VTM-0055', title: 'Trip Bag Votum', meta: 'Ideal para completar tu look' }
   ];
 
   const hideSocialProofToast = () => {
