@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798651548828
+    "saved_at_ms": 1798651633569
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -9939,7 +9939,7 @@
       "category_id": 5,
       "category_name": "Accesorios",
       "category_slug": "accesorios",
-      "brand_line": "both",
+      "brand_line": "store",
       "whatsapp_collection": "Pijamas",
       "price_usd": 20,
       "compare_price_usd": null,
@@ -9950,7 +9950,8 @@
       "description": "Pantuflas peludas crema con carita feliz rosa. Número 35-36.",
       "image": "assets/products_updated/pantuflas-smiley-rosa-35-36.webp",
       "sizes": [
-        "Única"
+        "35",
+        "36"
       ],
       "colors": [
         {
@@ -9958,21 +9959,25 @@
           "hex": "#E8B7C2"
         }
       ],
-      "total_stock": 7,
+      "total_stock": 2,
       "variants": [
         {
-          "label": "Rosa · Talla Única",
+          "label": "Rosa · Talla 35",
           "color": "Rosa",
           "color_name": "Rosa",
-          "color_hex": "#E8B7C2",
-          "size": "Única",
-          "stock": 7,
-          "sku": "VTM-0053-ROSA-NICA"
+          "size": "35",
+          "stock": 1
+        },
+        {
+          "label": "Rosa · Talla 36",
+          "color": "Rosa",
+          "color_name": "Rosa",
+          "size": "36",
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 23.28,
       "cashea_usd": 27,
       "pago_movil_usd": 22,
       "subcategory_slug": "calzado-adidas",
@@ -9984,7 +9989,10 @@
       "sort_rank": 142,
       "category": "accesorios",
       "stock": 7,
-      "availability_summary": "Rosa · Talla Única (7 uds)"
+      "availability_summary": "Rosa · Talla 35,36",
+      "images": [
+        "assets/products_updated/pantuflas-smiley-rosa-35-36.webp"
+      ]
     },
     {
       "id": 70,
