@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798659934916
+    "saved_at_ms": 1798659998594
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -3927,7 +3927,7 @@
       "badge_style": "mocha",
       "is_featured": true,
       "description": "Corte wide leg tiro alto. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: 9, 11, 13.",
-      "image": "assets/products/vtm_casual_023.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-wide-leg-monday-1-1798659994783.jpg",
       "sizes": [
         "9",
         "11",
@@ -3972,7 +3972,11 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 52,
-      "availability_summary": "Denim: tallas 9, 11, 13"
+      "availability_summary": "Denim: tallas 9, 11, 13",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-wide-leg-monday-1-1798659994783.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/jean-wide-leg-monday-2-1798659996961.jpg"
+      ]
     },
     {
       "id": 134,
