@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798650536992
+    "saved_at_ms": 1798650546823
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7951,7 +7951,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Set deportivo Green Fit de top y falda-short fluida. Color disponible: Turquesa.",
-      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-falda-short-green-fit-1-1798650535002.jpg",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-falda-short-green-fit-1-1798650544962.jpg",
       "sizes": [
         "Única"
       ],
@@ -7986,7 +7986,7 @@
       "in_stock": true,
       "available": true,
       "images": [
-        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-falda-short-green-fit-1-1798650535002.jpg"
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-falda-short-green-fit-1-1798650544962.jpg"
       ]
     },
     {
