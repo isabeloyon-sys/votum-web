@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798651633569
+    "saved_at_ms": 1798654087657
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -10289,12 +10289,12 @@
     {
       "id": 36,
       "sku": "VTM-0036",
-      "name": "Medias Térmicas Peludas Pack",
+      "name": "Medias Térmicas Peludas",
       "slug": "medias-termicas-peludas-pack",
       "category_id": 5,
       "category_name": "Accesorios",
       "category_slug": "accesorios",
-      "brand_line": "both",
+      "brand_line": "store",
       "whatsapp_collection": "Pijamas",
       "price_usd": 4,
       "compare_price_usd": null,
@@ -10316,18 +10316,15 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Lila · Talla Única",
+          "label": "Lila",
           "color": "Lila",
           "color_name": "Lila",
-          "color_hex": "#BFA7CF",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0036-LILA-NICA"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 4.31,
       "cashea_usd": 5,
       "pago_movil_usd": 4.4,
       "subcategory_slug": "accesorios-belleza",
@@ -10339,7 +10336,10 @@
       "sort_rank": 145,
       "category": "accesorios",
       "stock": 1,
-      "availability_summary": "Lila · Talla Única (1 ud)"
+      "availability_summary": "Lila",
+      "images": [
+        "assets/products_updated/medias-termicas-peludas-pack.webp"
+      ]
     },
     {
       "id": 51,
