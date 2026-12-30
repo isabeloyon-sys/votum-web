@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798655957600
+    "saved_at_ms": 1798655972283
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4304,7 +4304,6 @@
       "price_usd": 36,
       "compare_price_usd": null,
       "currency": "USD",
-      "cashea_base_usd": 41.38,
       "cashea_usd": 48,
       "pago_movil_usd": 39.6,
       "iva_pct": 16,
@@ -4314,7 +4313,6 @@
       "description": "Negro barrel con cinturón dorado. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: 3, 5, 7, 9, 11, 13.",
       "image": "assets/products/vtm_casual_019.jpg",
       "sizes": [
-        "3",
         "5",
         "7",
         "9",
@@ -4331,58 +4329,39 @@
       "total_stock": 6,
       "variants": [
         {
-          "label": "Negro · Talla 3",
-          "color": "Negro",
-          "color_name": "Negro",
-          "color_hex": "#1D1B1C",
-          "size": "3",
-          "stock": 1,
-          "sku": "VTM-0137-NEGRO-3"
-        },
-        {
           "label": "Negro · Talla 5",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "5",
-          "stock": 1,
-          "sku": "VTM-0137-NEGRO-5"
+          "stock": 2
         },
         {
           "label": "Negro · Talla 7",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "7",
-          "stock": 1,
-          "sku": "VTM-0137-NEGRO-7"
+          "stock": 1
         },
         {
           "label": "Negro · Talla 9",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "9",
-          "stock": 1,
-          "sku": "VTM-0137-NEGRO-9"
+          "stock": 1
         },
         {
           "label": "Negro · Talla 11",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "11",
-          "stock": 1,
-          "sku": "VTM-0137-NEGRO-11"
+          "stock": 1
         },
         {
           "label": "Negro · Talla 13",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "13",
-          "stock": 1,
-          "sku": "VTM-0137-NEGRO-13"
+          "stock": 1
         }
       ],
       "in_stock": true,
@@ -4393,7 +4372,10 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 56,
-      "availability_summary": "Negro: tallas 3, 5, 7, 9, 11, 13"
+      "availability_summary": "Negro: tallas 5, 7, 9, 11, 13",
+      "images": [
+        "assets/products/vtm_casual_019.jpg"
+      ]
     },
     {
       "id": 138,
