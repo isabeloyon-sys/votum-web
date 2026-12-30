@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798642873487
+    "saved_at_ms": 1798642912533
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -9509,40 +9509,17 @@
           "label": "Gris · Talla M",
           "color": "Gris",
           "color_name": "Gris",
-          "color_hex": "#8A8B8E",
           "size": "M",
-          "stock": 5,
-          "sku": "VTM-0109-GRIS-M"
-        },
-        {
-          "label": "Gris · Talla XL",
-          "color": "Gris",
-          "color_name": "Gris",
-          "color_hex": "#8A8B8E",
-          "size": "XL",
-          "stock": 5,
-          "sku": "VTM-0109-GRIS-XL"
-        },
-        {
-          "label": "Gris Oscuro · Talla M",
-          "color": "Gris Oscuro",
-          "color_name": "Gris Oscuro",
-          "color_hex": "#4A4C50",
-          "size": "M",
-          "stock": 5,
-          "sku": "VTM-0109-GRISOSCURO-M"
+          "stock": 10
         },
         {
           "label": "Gris Oscuro · Talla XL",
           "color": "Gris Oscuro",
           "color_name": "Gris Oscuro",
-          "color_hex": "#4A4C50",
           "size": "XL",
-          "stock": 5,
-          "sku": "VTM-0109-GRISOSCURO-XL"
+          "stock": 10
         }
       ],
-      "cashea_base_usd": 18.1,
       "cashea_usd": 21,
       "pago_movil_usd": 17.6,
       "subcategory_slug": "linea-caballero",
@@ -9554,9 +9531,12 @@
       "sort_rank": 135,
       "category": "deportivo",
       "stock": 20,
-      "availability_summary": "Gris tallas M, XL · Gris Oscuro tallas M, XL",
+      "availability_summary": "Gris tallas M · Gris Oscuro tallas XL",
       "in_stock": true,
-      "available": true
+      "available": true,
+      "images": [
+        "assets/products_updated/franelas-deportivas-de-caballero.webp"
+      ]
     },
     {
       "id": 94,
