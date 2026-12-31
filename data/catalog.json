@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798742097529
+    "saved_at_ms": 1798742394638
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -8000,7 +8000,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Enterizo deportivo largo Fiber sin mangas de espalda descubierta y efecto scrunch. Beige talla Única.",
-      "image": "assets/products_updated/enterizo-fiber-beige.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/enterizo-fiber-beige-1-1798742391883.jpg",
       "sizes": [
         "Única"
       ],
@@ -8013,18 +8013,15 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Beige · Talla Única",
+          "label": "Beige",
           "color": "Beige",
           "color_name": "Beige",
-          "color_hex": "#D8C7B2",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0114-BEIGE-NICA"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 51.72,
       "cashea_usd": 60,
       "pago_movil_usd": 49.5,
       "subcategory_slug": "votum-sport",
@@ -8036,7 +8033,11 @@
       "sort_rank": 114,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Beige · Talla Única (1 ud)"
+      "availability_summary": "Beige",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/enterizo-fiber-beige-1-1798742391883.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/enterizo-fiber-beige-2-1798742393358.jpg"
+      ]
     },
     {
       "id": 115,
