@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798741793607
+    "saved_at_ms": 1798741860887
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7508,7 +7508,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Set deportivo KB de top tirantes finos y legging tiro alto seamless. Uva talla Única y Negro talla Única.",
-      "image": "assets/products_updated/set-kb-legging-uva-y-negro.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-kb-legging-uva-y-negro-1-1798741857942.jpg",
       "sizes": [
         "Única"
       ],
@@ -7525,27 +7525,15 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Uva · Talla Única",
-          "color": "Uva",
-          "color_name": "Uva",
-          "color_hex": "#5D3058",
+          "label": "Talla Única",
+          "color": "",
+          "color_name": "Único",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0122-UVA-NICA"
-        },
-        {
-          "label": "Negro · Talla Única",
-          "color": "Negro",
-          "color_name": "Negro",
-          "color_hex": "#1D1B1C",
-          "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0122-NEGRO-NICA"
+          "stock": 2
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 31.9,
       "cashea_usd": 37,
       "pago_movil_usd": 30.8,
       "subcategory_slug": "votum-sport",
@@ -7557,7 +7545,11 @@
       "sort_rank": 106,
       "category": "deportivo",
       "stock": 2,
-      "availability_summary": "Uva · Negro (Talla Única)"
+      "availability_summary": "Talla Única",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-kb-legging-uva-y-negro-1-1798741857942.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-kb-legging-uva-y-negro-2-1798741859552.jpg"
+      ]
     },
     {
       "id": 102,
