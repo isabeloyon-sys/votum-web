@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798738419015
+    "saved_at_ms": 1798738464172
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -6712,18 +6712,16 @@
       "price_usd": 18,
       "compare_price_usd": null,
       "currency": "USD",
-      "cashea_base_usd": 20.69,
       "cashea_usd": 24,
       "pago_movil_usd": 19.8,
       "iva_pct": 16,
       "badge": "Importada · Los Ángeles",
       "badge_style": "mocha",
       "is_featured": false,
-      "description": "Crema S/M y Vino L/XL. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: S/M, L/XL.",
+      "description": "Crema S/M y Vino L/XL. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: S/M.",
       "image": "assets/products/vtm_casual_046.jpg",
       "sizes": [
-        "S/M",
-        "L/XL"
+        "S/M"
       ],
       "colors": [
         {
@@ -6736,25 +6734,14 @@
         }
       ],
       "stock": 3,
-      "total_stock": 3,
+      "total_stock": 2,
       "variants": [
         {
-          "label": "Crema · Talla S/M",
-          "color": "Crema",
-          "color_name": "Crema",
-          "color_hex": "#EFE8DF",
+          "label": "Talla S/M",
+          "color": "",
+          "color_name": "Único",
           "size": "S/M",
-          "stock": 2,
-          "sku": "VTM-0175-CREMA-SM"
-        },
-        {
-          "label": "Vino · Talla L/XL",
-          "color": "Vino",
-          "color_name": "Vino",
-          "color_hex": "#7A1E2C",
-          "size": "L/XL",
-          "stock": 1,
-          "sku": "VTM-0175-VINO-LXL"
+          "stock": 2
         }
       ],
       "in_stock": true,
@@ -6766,7 +6753,10 @@
       "merch_tier": 3,
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 94,
-      "availability_summary": "Crema talla S/M · Vino talla L/XL"
+      "availability_summary": "Tallas: S/M",
+      "images": [
+        "assets/products/vtm_casual_046.jpg"
+      ]
     },
     {
       "id": 97,
