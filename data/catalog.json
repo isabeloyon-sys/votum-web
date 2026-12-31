@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798740303918
+    "saved_at_ms": 1798740319780
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -374,7 +374,7 @@
       "badge": null,
       "badge_style": "mocha",
       "is_featured": true,
-      "description": "Nueva prenda Body efecto varilla disponible en Votum Store & Sport.",
+      "description": "Body efecto varilla disponible en Votum Store & Sport.",
       "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/body-efecto-varilla-1-1798740300486.jpg",
       "images": [
         "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/body-efecto-varilla-1-1798740300486.jpg",
