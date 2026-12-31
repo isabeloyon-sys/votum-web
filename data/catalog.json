@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798741987856
+    "saved_at_ms": 1798742097529
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7688,7 +7688,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Vestido deportivo ESSI con detalle de nudo lateral. Azul marino (M), Gris (M), Uva (M) y Mocca (S y M).",
-      "image": "assets/products_updated/vestido-essi-nudo.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/vestido-essi-nudo-1-1798742095667.jpg",
       "sizes": [
         "S",
         "M"
@@ -7714,54 +7714,22 @@
       "total_stock": 5,
       "variants": [
         {
-          "label": "Mocca · Talla S",
-          "color": "Mocca",
-          "color_name": "Mocca",
-          "color_hex": "#6A493A",
+          "label": "Talla S",
+          "color": "",
+          "color_name": "Único",
           "size": "S",
-          "stock": 1,
-          "sku": "VTM-0119-MOCCA-S"
+          "stock": 3
         },
         {
-          "label": "Mocca · Talla M",
-          "color": "Mocca",
-          "color_name": "Mocca",
-          "color_hex": "#6A493A",
+          "label": "Talla M",
+          "color": "",
+          "color_name": "Único",
           "size": "M",
-          "stock": 1,
-          "sku": "VTM-0119-MOCCA-M"
-        },
-        {
-          "label": "Gris · Talla M",
-          "color": "Gris",
-          "color_name": "Gris",
-          "color_hex": "#8A8B8E",
-          "size": "M",
-          "stock": 1,
-          "sku": "VTM-0119-GRIS-M"
-        },
-        {
-          "label": "Uva · Talla M",
-          "color": "Uva",
-          "color_name": "Uva",
-          "color_hex": "#5D3058",
-          "size": "M",
-          "stock": 1,
-          "sku": "VTM-0119-UVA-M"
-        },
-        {
-          "label": "Azul Marino · Talla M",
-          "color": "Azul Marino",
-          "color_name": "Azul Marino",
-          "color_hex": "#1F2E4D",
-          "size": "M",
-          "stock": 1,
-          "sku": "VTM-0119-AZULMARINO-M"
+          "stock": 2
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 27.59,
       "cashea_usd": 32,
       "pago_movil_usd": 26.4,
       "subcategory_slug": "votum-sport",
@@ -7773,7 +7741,10 @@
       "sort_rank": 109,
       "category": "deportivo",
       "stock": 5,
-      "availability_summary": "Mocca tallas S, M · Gris talla M · Uva talla M · Azul Marino talla M"
+      "availability_summary": "Tallas: S, M",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/vestido-essi-nudo-1-1798742095667.jpg"
+      ]
     },
     {
       "id": 100,
