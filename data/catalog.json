@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-30",
+    "generated_at": "2026-12-31",
     "source": "Votum Store & Sport — Catálogo Oficial Unificado (8 Categorías Limpias · 183 Prendas Verificadas: WhatsApp Business + FINA Live In-Stock Ropa Casual Los Ángeles + Luxury Carteras + Drive HD)",
-    "total_products": 182,
+    "total_products": 181,
     "total_categories": 8,
     "currency": "USD",
     "fina_last_sync_utc": "2026-12-28T20:33:42.803023+00:00",
@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798669015361
+    "saved_at_ms": 1798729334102
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -4957,65 +4957,6 @@
       "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
       "sort_rank": 66,
       "availability_summary": "Rosa Viejo · Talla S"
-    },
-    {
-      "id": 148,
-      "sku": "VTM-0148",
-      "name": "Set Tejido de Short Beige",
-      "slug": "set-tejido-de-short-beige",
-      "category_id": 3,
-      "category": "casual",
-      "category_slug": "casual",
-      "category_name": "Ropa Casual",
-      "subcategory_slug": "sets-casuales",
-      "subcategory_name": "Sets Casuales",
-      "brand_line": "store",
-      "brand_own": false,
-      "is_votum_sport": false,
-      "whatsapp_collection": "Ropa Casual Los Ángeles",
-      "price_usd": 20,
-      "compare_price_usd": null,
-      "currency": "USD",
-      "cashea_base_usd": 23.28,
-      "cashea_usd": 27,
-      "pago_movil_usd": 22,
-      "iva_pct": 16,
-      "badge": "Importada · Los Ángeles",
-      "badge_style": "mocha",
-      "is_featured": false,
-      "description": "Set tejido crochet beige talla L. Prenda femenina importada de Los Ángeles en colección Ropa Casual Votum · Tallas disponibles: L.",
-      "image": "assets/products/vtm_casual_056.jpg",
-      "sizes": [
-        "L"
-      ],
-      "colors": [
-        {
-          "name": "Beige",
-          "hex": "#D8C7B2"
-        }
-      ],
-      "stock": 1,
-      "total_stock": 1,
-      "variants": [
-        {
-          "label": "Beige · Talla L",
-          "color": "Beige",
-          "color_name": "Beige",
-          "color_hex": "#D8C7B2",
-          "size": "L",
-          "stock": 1,
-          "sku": "VTM-0148-BEIGE-L"
-        }
-      ],
-      "in_stock": true,
-      "available": true,
-      "fina_skus": [
-        "FINA-56CFFF"
-      ],
-      "merch_tier": 3,
-      "merch_tier_label": "Ropa Casual · Importada de Los Ángeles",
-      "sort_rank": 67,
-      "availability_summary": "Beige · Talla L"
     },
     {
       "id": 149,
