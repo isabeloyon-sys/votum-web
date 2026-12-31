@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798741978027
+    "saved_at_ms": 1798741987856
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7632,7 +7632,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Set deportivo KB de top asimétrico de un hombro y short biker seamless. Blanco talla S.",
-      "image": "assets/products_updated/set-kb-short-blanco.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-kb-short-blanco-1-1798741986531.jpg",
       "sizes": [
         "S",
         "Única"
@@ -7666,7 +7666,10 @@
       "sort_rank": 108,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Blanco talla S"
+      "availability_summary": "Blanco talla S",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-kb-short-blanco-1-1798741986531.jpg"
+      ]
     },
     {
       "id": 119,
