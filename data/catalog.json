@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798741860887
+    "saved_at_ms": 1798741978027
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7568,8 +7568,10 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Vestido deportivo KB con tirantes dobles contrastantes y falda evasé. Color Uva talla S/M.",
-      "image": "assets/products_updated/vestido-kb-uva.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/vestido-kb-uva-1-1798741976305.jpg",
       "sizes": [
+        "S",
+        "M",
         "S/M"
       ],
       "colors": [
@@ -7581,18 +7583,22 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Uva · Talla S/M",
+          "label": "Uva · Talla S",
           "color": "Uva",
           "color_name": "Uva",
-          "color_hex": "#5D3058",
-          "size": "S/M",
-          "stock": 1,
-          "sku": "VTM-0102-UVA-SM"
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "label": "Uva · Talla M",
+          "color": "Uva",
+          "color_name": "Uva",
+          "size": "M",
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 30.17,
       "cashea_usd": 35,
       "pago_movil_usd": 29.7,
       "subcategory_slug": "votum-sport",
@@ -7604,7 +7610,10 @@
       "sort_rank": 107,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Uva · Talla S/M"
+      "availability_summary": "Uva talla S/M",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/vestido-kb-uva-1-1798741976305.jpg"
+      ]
     },
     {
       "id": 120,
