@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798740319780
+    "saved_at_ms": 1798741758892
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7015,7 +7015,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Set deportivo Fibber de top y falda tenis plisada de alto soporte. Beige talla S y Blanco talla M.",
-      "image": "assets/products_updated/set-fibber-falda-tenis.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-fibber-falda-tenis-1-1798741757081.jpg",
       "sizes": [
         "S",
         "M"
@@ -7033,27 +7033,22 @@
       "total_stock": 2,
       "variants": [
         {
-          "label": "Crema · Talla S",
-          "color": "Crema",
-          "color_name": "Crema",
-          "color_hex": "#EFE8DF",
+          "label": "Talla S",
+          "color": "",
+          "color_name": "Único",
           "size": "S",
-          "stock": 1,
-          "sku": "VTM-0093-CREMA-S"
+          "stock": 1
         },
         {
-          "label": "Blanco · Talla M",
-          "color": "Blanco",
-          "color_name": "Blanco",
-          "color_hex": "#FAF8F5",
+          "label": "Talla M",
+          "color": "",
+          "color_name": "Único",
           "size": "M",
-          "stock": 1,
-          "sku": "VTM-0093-BLANCO-M"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 62.93,
       "cashea_usd": 73,
       "pago_movil_usd": 60.5,
       "subcategory_slug": "votum-sport",
@@ -7065,7 +7060,10 @@
       "sort_rank": 98,
       "category": "deportivo",
       "stock": 2,
-      "availability_summary": "Crema talla S · Blanco talla M"
+      "availability_summary": "Tallas: S, M",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-fibber-falda-tenis-1-1798741757081.jpg"
+      ]
     },
     {
       "id": 121,
