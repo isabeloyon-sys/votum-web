@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798741766167
+    "saved_at_ms": 1798741777022
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7216,7 +7216,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Vestido deportivo Babalú de un hombro con corte cut-out en cintura y short integrado. Malva oscuro talla Única.",
-      "image": "assets/products_updated/vestido-babalu-cut-out.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/vestido-babalu-cut-out-1-1798741775336.jpg",
       "sizes": [
         "Única"
       ],
@@ -7249,7 +7249,10 @@
       "sort_rank": 101,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Morado"
+      "availability_summary": "Morado",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/vestido-babalu-cut-out-1-1798741775336.jpg"
+      ]
     },
     {
       "id": 125,
