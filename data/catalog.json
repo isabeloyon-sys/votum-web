@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798741758892
+    "saved_at_ms": 1798741766167
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7082,7 +7082,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Set deportivo Babalú de top manga larga cut-out y falda plisada negra. Talla Única.",
-      "image": "assets/products_updated/set-babalu-falda-negra.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-babalu-falda-negra-1-1798741764735.jpg",
       "sizes": [
         "Única"
       ],
@@ -7095,18 +7095,15 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Negro · Talla Única",
+          "label": "Negro",
           "color": "Negro",
           "color_name": "Negro",
-          "color_hex": "#1D1B1C",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0121-NEGRO-NICA"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 45.69,
       "cashea_usd": 53,
       "pago_movil_usd": 44,
       "subcategory_slug": "votum-sport",
@@ -7118,7 +7115,10 @@
       "sort_rank": 99,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Negro · Talla Única (1 ud)"
+      "availability_summary": "Negro",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-babalu-falda-negra-1-1798741764735.jpg"
+      ]
     },
     {
       "id": 101,
