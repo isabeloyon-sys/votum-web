@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798741777022
+    "saved_at_ms": 1798741785479
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -7271,7 +7271,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Set deportivo KB seamless de top tirantes dobles y legging compresivo. Gris talla M.",
-      "image": "assets/products_updated/set-kb-legging-gris.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-kb-legging-gris-1-1798741784015.jpg",
       "sizes": [
         "M"
       ],
@@ -7287,15 +7287,12 @@
           "label": "Gris · Talla M",
           "color": "Gris",
           "color_name": "Gris",
-          "color_hex": "#8A8B8E",
           "size": "M",
-          "stock": 1,
-          "sku": "VTM-0125-GRIS-M"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 40.52,
       "cashea_usd": 47,
       "pago_movil_usd": 38.5,
       "subcategory_slug": "votum-sport",
@@ -7307,7 +7304,10 @@
       "sort_rank": 102,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Gris · Talla M"
+      "availability_summary": "Gris talla M",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/set-kb-legging-gris-1-1798741784015.jpg"
+      ]
     },
     {
       "id": 113,
