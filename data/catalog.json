@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798742394638
+    "saved_at_ms": 1798742405248
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -8056,7 +8056,7 @@
       "badge_style": "sport",
       "is_featured": false,
       "description": "Enterizo deportivo largo Fiber con cierre frontal y espalda abierta cruzada. Azul talla Única.",
-      "image": "assets/products_updated/enterizo-fiber-azul.webp",
+      "image": "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/enterizo-fiber-azul-1-1798742402547.jpg",
       "sizes": [
         "Única"
       ],
@@ -8069,18 +8069,15 @@
       "total_stock": 1,
       "variants": [
         {
-          "label": "Azul · Talla Única",
+          "label": "Azul",
           "color": "Azul",
           "color_name": "Azul",
-          "color_hex": "#3A5F8A",
           "size": "Única",
-          "stock": 1,
-          "sku": "VTM-0115-AZUL-NICA"
+          "stock": 1
         }
       ],
       "in_stock": true,
       "available": true,
-      "cashea_base_usd": 51.72,
       "cashea_usd": 60,
       "pago_movil_usd": 49.5,
       "subcategory_slug": "votum-sport",
@@ -8092,7 +8089,11 @@
       "sort_rank": 115,
       "category": "deportivo",
       "stock": 1,
-      "availability_summary": "Azul · Talla Única (1 ud)"
+      "availability_summary": "Azul",
+      "images": [
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/enterizo-fiber-azul-1-1798742402547.jpg",
+        "https://isabeloyon-sys.github.io/votum-web/assets/products/uploads/enterizo-fiber-azul-2-1798742403863.jpg"
+      ]
     },
     {
       "id": 77,
