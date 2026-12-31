@@ -12,7 +12,7 @@
     "merchandising_order": "1: Votum Sport Marca Propia -> 2: Pijamas Dama -> 3: Ropa Casual Dama -> 4: Otros Deportivos -> 5: Franelas, Accesorios y Otros",
     "color_size_variants_enriched_utc": "2026-12-29T05:16:20.485481+00:00",
     "color_size_rule": "Disponibilidad exacta por color y talla en vivo desde FINA (cero variantes agotadas)",
-    "saved_at_ms": 1798733726765
+    "saved_at_ms": 1798738419015
   },
   "brand": {
     "name": "Votum Store & Sport",
@@ -2520,10 +2520,9 @@
       "badge": null,
       "badge_style": "blush",
       "is_featured": false,
-      "description": "Pijama pantalón largo Piel de Durazno con estampado festivo rojo y blanco. Tallas S y M.",
+      "description": "Pijama pantalón largo Piel de Durazno con estampado festivo rojo y blanco. Tallas M.",
       "image": "assets/products_updated/pijama-piel-de-durazno-pantalon-rojo-navidad.webp",
       "sizes": [
-        "S",
         "M"
       ],
       "colors": [
@@ -2532,15 +2531,8 @@
           "hex": "#9E1F29"
         }
       ],
-      "total_stock": 2,
+      "total_stock": 1,
       "variants": [
-        {
-          "label": "Rojo Flores · Talla S",
-          "color": "Rojo Flores",
-          "color_name": "Rojo Flores",
-          "size": "S",
-          "stock": 1
-        },
         {
           "label": "Rojo Flores · Talla M",
           "color": "Rojo Flores",
@@ -2562,7 +2554,10 @@
       "sort_rank": 29,
       "category": "pijamas",
       "stock": 26,
-      "availability_summary": "Rojo Flores: tallas S, M"
+      "availability_summary": "Rojo Flores talla M",
+      "images": [
+        "assets/products_updated/pijama-piel-de-durazno-pantalon-rojo-navidad.webp"
+      ]
     },
     {
       "id": 42,
