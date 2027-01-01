@@ -5,6 +5,7 @@
   "base_pct": 11.1,
   "cushion_pct": 0.0,
   "clarity_project_id": "",
+  "telemetry_endpoint": "",
   "schedule_vet": "08:00-20:00 VET",
   "updated_vet": "2027-01-01 19:29 VET",
   "updated_iso": "2027-01-01T23:29:19+00:00",

@@ -113,6 +113,48 @@
     } catch { /* ignore telemetry errors */ }
   };
 
+  /* -------------------- First-Party Micro-Batch Telemetry (Zero-Cookie, Remote Activation via live_fx.json) -------------------- */
+  let telemetryEndpoint = '';
+  let telemetryQueue = [];
+  let telemetryLifecycleBound = false;
+  let searchTrackTimer = null;
+
+  const setTelemetryEndpoint = (rawUrl) => {
+    const clean = String(rawUrl || '').trim().replace(/\/+$/, '');
+    if (!/^https:\/\/[a-z0-9.-]+/i.test(clean)) return;
+    telemetryEndpoint = clean.endsWith('/e') ? clean : `${clean}/e`;
+    if (!telemetryLifecycleBound) {
+      telemetryLifecycleBound = true;
+      setInterval(() => flushTelemetry(), 15000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushTelemetry();
+      });
+      window.addEventListener('pagehide', () => flushTelemetry());
+    }
+  };
+
+  const flushTelemetry = () => {
+    if (!telemetryEndpoint || !telemetryQueue.length) return;
+    const batch = telemetryQueue.splice(0, 30);
+    const body = JSON.stringify({ events: batch });
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+        if (navigator.sendBeacon(telemetryEndpoint, blob)) return;
+      }
+      fetch(telemetryEndpoint, { method: 'POST', body, keepalive: true, mode: 'cors' }).catch(() => {});
+    } catch { /* never break UX */ }
+  };
+
+  const trackEvent = (event, data = {}, immediate = false) => {
+    if (!event) return;
+    try {
+      if (telemetryQueue.length >= 30) telemetryQueue.shift();
+      telemetryQueue.push({ event, ...data });
+      if (immediate) flushTelemetry();
+    } catch { /* ignore */ }
+  };
+
   /* -------------------- Utilities -------------------- */
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -350,6 +392,7 @@
           : computeEffectiveLivePmPct(cached.live_pm_pct, true);
         state.liveFx = { ...cached, live_pm_pct: pct };
         if (cached.clarity_project_id) initClarity(cached.clarity_project_id);
+        if (cached.telemetry_endpoint) setTelemetryEndpoint(cached.telemetry_endpoint);
         if (state.cart.length) renderBag();
         return;
       }
@@ -368,6 +411,7 @@
         if (!res.ok) continue;
         const d = await res.json();
         if (d?.clarity_project_id) initClarity(d.clarity_project_id);
+        if (d?.telemetry_endpoint) setTelemetryEndpoint(d.telemetry_endpoint);
         const euroBcv = Number(d?.euro_bcv);
         const rawBase = d?.base_pct != null ? Number(d.base_pct) : null;
         const feedPm = Number(d?.pm_pct);
@@ -379,6 +423,7 @@
             euro_bcv: euroBcv,
             cop_rate: Number(d?.cop_rate) > 0 ? Number(d.cop_rate) : undefined,
             clarity_project_id: d?.clarity_project_id || '',
+            telemetry_endpoint: d?.telemetry_endpoint || '',
             raw_pct: rawBase != null ? round2(rawBase) : round2(feedPm),
             live_pm_pct: livePmPct,
             updated_vet: d.updated_vet || '',
@@ -804,6 +849,12 @@
     saveCart();
     renderBag();
     trackClarity('add_to_cart', 'added_sku', `${getProductCode(product)} | ${chosenSize}`);
+    trackEvent('add_to_cart', {
+      sku: getProductCode(product),
+      category: product.category_slug || product.category || '',
+      size: chosenSize,
+      value_usd: Number(product.price_usd || 0)
+    });
     showToast(`Agregado: ${product.name} (${chosenSize})`);
   };
 
@@ -1384,6 +1435,7 @@
 
     const url = `https://wa.me/${waNum}?text=${encodeURIComponent(lines.join('\n'))}`;
     trackClarity('whatsapp_checkout', 'checkout_method', `${state.paymentMode} | ${state.cart.length} items`);
+    trackEvent('whatsapp_checkout', { method: state.paymentMode, value_usd: round2(total) }, true);
     window.open(url, '_blank', 'noopener');
   };
 
@@ -1535,6 +1587,7 @@
 
     $('#modalWaBtn').href = buildSingleProductWaUrl(p, state.modalSize);
     trackClarity('product_view', 'viewed_sku', getProductCode(p));
+    trackEvent('product_view', { sku: getProductCode(p), category: p.category_slug || p.category || '' });
 
     hideSocialProofToast();
     $('#productModal').classList.add('is-open');
@@ -1649,6 +1702,7 @@
   const jumpToCategory = (slug) => {
     state.activeCategory = slug || 'all';
     trackClarity('category_filter', 'active_category', state.activeCategory);
+    trackEvent('category_view', { category: state.activeCategory });
     applyFilters(true);
     const section = $('#coleccion');
     if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1733,6 +1787,7 @@
       if (!btn) return;
       state.activeCategory = btn.dataset.cat;
       trackClarity('category_filter', 'active_category', state.activeCategory);
+      trackEvent('category_view', { category: state.activeCategory });
       applyFilters(true);
     });
 
@@ -1747,6 +1802,11 @@
         state.searchQuery = searchInput.value;
         applyFilters(true);
       }, 160);
+      clearTimeout(searchTrackTimer);
+      const q = searchInput.value.trim();
+      if (q.length >= 2) {
+        searchTrackTimer = setTimeout(() => trackEvent('search_query', { query: q }), 900);
+      }
     });
 
     clearBtn?.addEventListener('click', () => {
@@ -1763,6 +1823,9 @@
       $$('#sizeFilterGroup .size-chip').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       state.activeSize = btn.dataset.size;
+      if (state.activeSize && state.activeSize !== 'ALL') {
+        trackEvent('size_filter', { size: state.activeSize });
+      }
       applyFilters(true);
     });
 
@@ -1861,11 +1924,22 @@
     $('#modalWaBtn')?.addEventListener('click', () => {
       if (state.modalProduct) {
         trackClarity('whatsapp_inquiry', 'inquiry_sku', `${getProductCode(state.modalProduct)} | ${state.modalSize || ''}`);
+        trackEvent('whatsapp_inquiry', {
+          sku: getProductCode(state.modalProduct),
+          size: state.modalSize || '',
+          value_usd: Number(state.modalProduct.price_usd || 0)
+        }, true);
       }
     });
 
     $('#floatingWaBtn')?.addEventListener('click', () => {
       trackClarity('whatsapp_inquiry', 'inquiry_source', 'floating_wa_btn');
+      trackEvent('whatsapp_float_click', {}, true);
+    });
+
+    document.addEventListener('click', (e) => {
+      const mapLink = e.target.closest('a[href*="google.com/maps"]');
+      if (mapLink) trackEvent('maps_click', {}, true);
     });
 
     // Bag Drawer Delegation
@@ -1902,11 +1976,13 @@
       if (!btn) return;
       state.paymentMode = btn.dataset.payMode;
       trackClarity('payment_method', 'payment_mode', state.paymentMode);
+      trackEvent('payment_method', { method: state.paymentMode });
       renderBag();
     });
 
     $('#giftWrapCheck')?.addEventListener('change', (e) => {
       state.giftWrap = Boolean(e.target.checked);
+      if (state.giftWrap) trackEvent('gift_wrap_toggle', {});
     });
 
     $('#whatsappCheckoutBtn')?.addEventListener('click', openWhatsAppCheckout);
@@ -2209,8 +2285,13 @@
       applyFilters(true);
       renderBag();
 
-      // Non-blocking 1-hour live FX refresh (also checks remote clarity_project_id) & subtle social proof
+      // Non-blocking 1-hour live FX refresh (also checks remote clarity_project_id & telemetry_endpoint) & subtle social proof
       initClarity(state.pricing?.clarity_project_id);
+      setTelemetryEndpoint(state.pricing?.telemetry_endpoint);
+      trackEvent('page_view', {
+        device: window.innerWidth <= 820 ? 'mobile' : 'desktop',
+        referrer: document.referrer || 'direct'
+      });
       refreshLiveFxIfNeeded();
       scheduleSocialProof();
 
