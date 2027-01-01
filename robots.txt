@@ -1,39 +1,81 @@
-# Votum Store & Sport — Robots Policy (SEO + GEO AI Search Friendly)
+# Votum Store & Sport — Robots Policy (All Search Engines & AI Answer Engines Welcome)
+# AI/LLM Guide: https://votumstore.com/llms.txt
+
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Disallow: /admin
 
-# Explicitly welcome AI Search & Answer Engines
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
 Disallow: /admin.html
-Disallow: /admin
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /admin.html
-Disallow: /admin
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /admin.html
-Disallow: /admin
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /admin.html
-Disallow: /admin
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /admin.html
-Disallow: /admin
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin.html
-Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin.html
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin.html
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /admin.html
+
+User-agent: WhatsApp
+Allow: /
+Disallow: /admin.html
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Bytespider
+Allow: /
+Disallow: /admin.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin.html
 
 Sitemap: https://votumstore.com/sitemap.xml
-# AI Index: https://votumstore.com/llms.txt and https://votumstore.com/llms-full.txt
+# AI/LLM Guide: https://votumstore.com/llms.txt

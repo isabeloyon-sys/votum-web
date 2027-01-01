@@ -74,8 +74,17 @@
     pageLoadedAt: Date.now()
   };
 
-  /* -------------------- Microsoft Clarity Heatmap & CRO Telemetry (Remote Zero-Reupload Activation) -------------------- */
+  /* -------------------- Microsoft Clarity Heatmap & CRO Telemetry (Zaraz-Safe + Remote Fallback) -------------------- */
   const initClarity = (projectId) => {
+    // Skip double-init if Clarity is already injected (e.g. via Cloudflare Zaraz or prior tag)
+    if (window.clarity && typeof window.clarity === 'function') {
+      state.clarityLoaded = true;
+      return true;
+    }
+    if (document.querySelector('script[src*="clarity.ms/tag/"]')) {
+      state.clarityLoaded = true;
+      return true;
+    }
     const cleanId = String(projectId || '').trim();
     if (state.clarityLoaded || !/^[a-z0-9]{6,20}$/i.test(cleanId)) return false;
     state.clarityLoaded = true;
@@ -96,10 +105,11 @@
   };
 
   const trackClarity = (eventName, tagKey = null, tagVal = null) => {
-    if (typeof window.clarity !== 'function') return;
+    if (!window.clarity || typeof window.clarity !== 'function') return;
     try {
-      if (tagKey && tagVal != null) window.clarity('set', String(tagKey), String(tagVal));
-      if (eventName) window.clarity('event', String(eventName));
+      window.clarity('set', 'votum_store', 'votumstore.com');
+      if (tagKey && tagVal != null) window.clarity('set', 'votum_' + String(tagKey), String(tagVal));
+      if (eventName) window.clarity('event', 'votum_' + String(eventName));
     } catch { /* ignore telemetry errors */ }
   };
 
