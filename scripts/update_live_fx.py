@@ -187,6 +187,11 @@ def main() -> int:
         if existing_live.get("clarity_project_id") is not None
         else existing_pricing.get("clarity_project_id", "")
     ).strip()
+    telemetry_endpoint = str(
+        existing_live.get("telemetry_endpoint")
+        if existing_live.get("telemetry_endpoint") is not None
+        else existing_pricing.get("telemetry_endpoint", "")
+    ).strip()
     cushion_pct = 0.0
     min_floor = int(round(float(existing_pricing.get("pm_min_floor_pct", MIN_PM_PCT))))
     max_cap = int(round(float(existing_pricing.get("pm_max_cap_pct", MAX_PM_PCT))))
@@ -213,7 +218,7 @@ def main() -> int:
     now_utc = datetime.now(timezone.utc)
     now_vet = now_utc.astimezone(VET_TZ)
 
-    # 3. Build strictly legally-neutral public payload (preserving Isabel's manual cop_rate & clarity_project_id)
+    # 3. Build strictly legally-neutral public payload (preserving manual cop_rate, clarity_project_id & telemetry_endpoint)
     live_payload: Dict[str, Any] = {
         "euro_bcv": round(euro_bcv, 2),
         "cop_rate": cop_rate,
@@ -221,6 +226,7 @@ def main() -> int:
         "base_pct": base_pct,
         "cushion_pct": cushion_pct,
         "clarity_project_id": clarity_project_id,
+        "telemetry_endpoint": telemetry_endpoint,
         "schedule_vet": "08:00-20:00 VET",
         "updated_vet": now_vet.strftime("%Y-%m-%d %H:%M VET"),
         "updated_iso": now_utc.replace(microsecond=0).isoformat(),
@@ -242,6 +248,8 @@ def main() -> int:
         existing_pricing["cop_rate"] = cop_rate
         existing_pricing["pago_movil_factor_pct"] = pm_pct
         existing_pricing["pm_cushion_pct"] = 0.0
+        existing_pricing["clarity_project_id"] = clarity_project_id
+        existing_pricing["telemetry_endpoint"] = telemetry_endpoint
         existing_pricing["updated_at"] = now_vet.strftime("%Y-%m-%d")
         PRICING_CONFIG_PATH.write_text(
             json.dumps(existing_pricing, indent=2, ensure_ascii=False) + "\n",
